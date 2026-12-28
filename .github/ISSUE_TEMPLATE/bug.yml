@@ -1,0 +1,28 @@
+name: Report a bug
+description: Report a problem with a command, a page or the documentation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data only. For sensitive reports use the [security policy](https://github.com/alebgl77/benchflip/blob/main/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: Commit, operating system and runtime or browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or page and the smallest synthetic input that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+      description: Include the exit code or error message if available. Remove private details.
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+BenchFlip
+Copyright 2026 Alexandre Beguel
+
+The Apache License, Version 2.0 covers the original BenchFlip source code
+and synthetic examples. The Python package contains the audit software.
+
+Third-party datasets, benchmark outputs, figures and summaries derived
+from them retain their source terms. In the source repository, consult
+research/SOURCES.md and examples/LICENSE-multiverse.txt before using
+those materials. The self-contained HTML demos include benchmark data.

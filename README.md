@@ -1,10 +1,12 @@
 # BenchFlip
 
+[![Verify BenchFlip](https://github.com/alebgl77/benchflip/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/alebgl77/benchflip/actions/workflows/audit.yml) · [Roadmap](ROADMAP.md) · [Integration guide](INTEGRATION.md) · [Evidence](EVIDENCE.md) · [Contribute](CONTRIBUTING.md)
+
 **How many tasks would it take to overturn first place?**
 
-BenchFlip checks whether a rival can overtake the leader if the same disputed tasks are removed for everyone. Start with group totals. If the counts leave room for both outcomes, BenchFlip gives you a yes/no question to ask the data owner.
+BenchFlip checks whether a rival can overtake the leader if the same disputed tasks are removed for everyone. Start with group totals. If the counts leave room for both outcomes, BenchFlip tells you which yes/no question to ask.
 
-[Download the demo and source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip) · [Check the evidence](review/after.json) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
+[Download the demo and source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip) · [Try six synthetic tasks](#try-it-locally) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
 
 ## Six tasks out of 500
 
@@ -29,7 +31,17 @@ Flash won Django **185 to 182**. Those totals hide which tasks the two systems s
 
 Two hypothetical score tables agree on all 132 counts and differ in just **two of 5,500 cells**. In one, the leader cannot be overtaken under this rule. In the other, it can. Both tables can be generated locally. Neither is presented as the original run.
 
-## Check it in 30 seconds
+## Try it locally
+
+**Python 3.10+** · From the extracted folder, run one command. No installation, model or API key is needed.
+
+```sh
+python -B examples/check_integration.py
+```
+
+Two six-task tables give A the same 4–3 lead and identical group totals. In one, B cannot win. In the other, B wins in exactly one of 19 allowed subsets. The script runs both through the CLI and checks each result by recounting the remaining rows. [Inspect the six rows](INTEGRATION.md#see-why-the-overlap-matters)
+
+### Check it in 30 seconds
 
 Extract the ZIP, open `review/BenchFlip-Review.html` in your browser and choose **Reveal the archived answer**. The reader runs offline in English or French. It contains the group counts and one archived answer. It has no task IDs or individual scores.
 
@@ -40,7 +52,22 @@ node review/check.cjs review/before.json
 node review/check.cjs review/after.json
 ```
 
-The first result is `undetermined`. The second is `vulnerable`. A third outcome, `stable`, rules out a strict overtake under the chosen policy. A tie after omission does not count. The original leader must be unique.
+The [first file](review/before.json) gives `undetermined`. The [second](review/after.json) gives `vulnerable`. A third outcome, `stable`, rules out a strict overtake under the chosen policy. A tie after omission does not count. The original leader must be unique.
+
+For CI, use [`review --gate`](INTEGRATION.md#use-the-result-in-ci). A valid file alone is insufficient to pass this check. Only `stable` exits with zero.
+
+## Roadmap
+
+**Give every leaderboard a result another team can challenge and replay.** A reviewer should be able to check a ranking long after the original models and leaderboard disappear.
+
+| Target | What would demonstrate progress |
+| --- | --- |
+| 0.4 · Independent checks | Three blind comparisons by at least two outside teams, including both a stable case and an overtake. |
+| 0.5 · Ranking changes in pull requests | Replay saved lm-eval and Inspect runs. Separate changes in scores, task lists and rules. |
+| 0.6 · Disclosure controls | Let the owner see what a further answer reveals and decline it when necessary. |
+| 1.0 · Portable evidence | Three independently maintained leaderboards publishing evidence and one verifier built outside this project. |
+
+These are goals. [See the acceptance tests](ROADMAP.md) and [what has been verified so far](EVIDENCE.md). **The first independent replication is open.** [Choose a case](review/REPLICATE.md) or [propose an integration](https://github.com/alebgl77/benchflip/issues/new?template=adapter.yml).
 
 ## Audit your own benchmark
 
@@ -89,8 +116,14 @@ python -B tests/check_deletions.py
 
 The first command rebuilds the demos and compares the Python and JavaScript checkers. The second enumerates legal omissions on 2,028 small tables with a unique leader. On Linux with Google Chrome on PATH, run `python -B tests/chrome.py screenshots` to check all three pages at 390, 820 and 1440 pixels.
 
-**Independent replication wanted.** Pick an unseen binary suite, fix the groups and budget, then compare the final public verdict against a separate exhaustive search on the full table. A single conflicting definite verdict is a bug. [Replication steps](review/REPLICATE.md) · [Related work and all 108 pair comparisons](review/POSITION.md) · [CI runs](https://github.com/alebgl77/benchflip/actions/workflows/audit.yml)
+## Contribute or get help
 
-## Data credits
+- **Researchers** can [challenge a verdict](https://github.com/alebgl77/benchflip/issues/new?template=replication.yml), inspect [108 pair comparisons and prior work](review/POSITION.md) or [cite the software](CITATION.cff).
+- **Engineers** can [add a small test or a harness fixture](CONTRIBUTING.md). Check [the change history](CHANGELOG.md) before upgrading. The source version is 0.3.0 and the review format is `benchflip/1`.
+- **Users** can [get help](.github/SUPPORT.md) or [report a sensitive issue](SECURITY.md). Keep private rows and traces out of public issues.
+
+## License and data credits
+
+The original code and synthetic examples use [Apache-2.0](LICENSE). The Python wheel contains the audit software. The repository also contains third-party data, summaries and offline demos with separate terms. Check the [notice](NOTICE) and [source notes](research/SOURCES.md) before redistributing them.
 
 The SWE-bench team and leaderboard contributors supplied the original results under [CC BY-NC 4.0](https://github.com/SWE-bench/swe-bench.github.io/blob/3e09d1e57cdad5ac3aa2ff55bd38786d2e08ce4e/LICENSE). We filtered two cohorts, grouped task results by repository and computed the examples. [Source revisions and other datasets](research/SOURCES.md) · [Multiverse license](examples/LICENSE-multiverse.txt)

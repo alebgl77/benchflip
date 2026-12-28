@@ -1,0 +1,34 @@
+name: Propose an integration
+description: Describe an evaluation workflow and the first case it must handle.
+title: "[Integration] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the decision this changes for you. Please omit private files, credentials and model traces.
+  - type: input
+    id: target
+    attributes:
+      label: Tool, version or workflow
+      placeholder: Harness, revision and export format
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should the user be able to decide?
+      description: Where would you run this check? What should happen if evidence is missing?
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Scoring and task alignment
+      description: Give the scoring rule, weights, shared task identifiers and group definition if relevant.
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest useful test
+      description: Show an invented input that should work and one that should be refused. Include the expected result.
+    validations:
+      required: true

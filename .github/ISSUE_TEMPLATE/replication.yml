@@ -1,0 +1,47 @@
+name: Check or challenge a verdict
+description: Record an independent check, reproduction or counterexample.
+title: "[Recount] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use invented scores or a public source you can share.
+        For a blind check, record both verdicts separately before revealing either here.
+        [Read the procedure](https://github.com/alebgl77/benchflip/blob/main/review/REPLICATE.md).
+  - type: dropdown
+    id: design
+    attributes:
+      label: What did you check?
+      options:
+        - A new case with a blind comparison
+        - A new case after seeing the result
+        - A published example
+        - A suspected counterexample
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: BenchFlip commit and checker
+      placeholder: Full commit and Python, Node or browser version
+    validations:
+      required: true
+  - type: textarea
+    id: policy
+    attributes:
+      label: Case and policy
+      description: Give the source or synthetic case, task and system counts, groups, lead, scoring rule and removal limit. When were they fixed?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Review versus separate recount
+      description: Include the initial verdict, questions asked, final verdict, how you enumerated subsets, strict overtakes, ties and any disagreement. Explain what you could not check.
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Independence and attribution
+      description: Who chose the case and who calculated the answer? Describe any project involvement and what attribution you approve. A handle is enough.
