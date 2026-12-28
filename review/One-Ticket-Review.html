@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One Ticket • Review</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#102f28;--paper:#f8f7f0;--green:#16483b;--muted:#496259;--rule:#c8d3c9;--light:#bfee90;--warm:#ffd997;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.46 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+.wrap{margin:auto;width:min(1110px,92%)}
+header{border-bottom:1px solid var(--rule)}
+.nav,nav,.brand,.actions,.line,.foot,.switches{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.nav,.line,.foot{justify-content:space-between}
+.nav{padding:18px 0}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:750;gap:9px}
+.brand span,.source,.subtitle,th,.note,small,.eyelabel{font:14px/1.45 var(--mono)}
+.brand span{color:var(--muted);font-size:12px;padding-top:5px}
+button,select,input{font:inherit;color:inherit}
+button,select,input{border:1px solid #aabbb0;border-radius:7px;background:transparent;padding:9px 14px;font-weight:600;font-size:14px;cursor:pointer}
+button:hover{background:#e2eadd;border-color:var(--green)}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c06120;outline-offset:3px}
+nav button{border-color:transparent}
+nav{gap:4px}
+#open,.primary{background:var(--green);color:white;border-color:var(--green)}
+#open:hover,.primary:hover{background:#296456}
+#open{margin-left:8px}
+.hero{padding:34px 0 22px}
+.source,.eyelabel,.subtitle,small,.note{color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.038em;line-height:1.1;font-weight:650}
+h1{font-size:clamp(33px,4.4vw,51px);margin:11px 0}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:23px}
+.hero p{color:var(--muted);max-width:860px;font-size:17px}
+.ticket{background:var(--green);color:white;display:grid;grid-template-columns:1.18fr 1fr;border-radius:15px;position:relative}
+.ticket>div{min-width:0;padding:clamp(18px,3.2vw,34px)}
+.ticket .left{border-right:2px dashed #84a694}
+.ticket .left:before,.ticket .left:after{content:"";position:absolute;background:var(--paper);width:22px;height:22px;border-radius:100%;left:calc(54.128% - 12px)}
+.ticket .left:before{top:-11px}.ticket .left:after{bottom:-11px}
+.ticket h2{margin:14px 0 18px;max-width:520px}
+.ticket .subtitle{color:#c6dbcd}
+.ticket p{color:#e1ece5;margin:10px 0 0}
+.pill{display:inline-block;border-radius:5px;font-weight:650;font-size:14px;padding:5px 10px;color:#153c31;background:var(--warm)}
+.vulnerable{background:var(--light)}.stable{background:#cfebf7}
+.ticket button{color:var(--ink);background:var(--light);border-color:var(--light);font-size:16px;padding:11px 16px}
+.ticket button:hover{background:white;border-color:white}
+.flow{display:flex;gap:6px;margin:17px 0 10px;align-items:center;flex-wrap:wrap}
+.block{display:flex;justify-content:center;align-items:center;color:var(--green);height:35px;border-radius:5px;flex:1;min-width:23px;font:18px var(--mono);background:var(--light)}
+.free{background:transparent;border:1px dashed #e7c583;color:var(--warm)}
+.opening{background:var(--warm);font-weight:bold}
+.ticket .right{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.ticket .right p{font-size:clamp(18px,2.3vw,23px);line-height:1.32;letter-spacing:-.022em;font-weight:550;color:white;margin:11px 0 20px}
+.right small{color:#c6dbcd;display:block;margin-top:12px;font-size:12px}
+.actions{margin:18px 0 28px}
+.actions span{margin-left:auto}
+.foot,.actions span,.caption{font-size:14px;color:var(--muted)}
+.foot{padding:22px 0 30px}
+.caption{max-width:830px;margin:13px 0 0}
+.description{max-width:820px}
+#errors,#error:not(:empty){padding:12px 16px;background:#ffeadb;color:#963014;margin-top:15px}
+details{border-top:1px solid var(--rule);padding:0 2px}
+summary{font-weight:650;cursor:pointer;font-size:18px;padding:16px 0}
+details[open]{padding-bottom:20px}
+details p{max-width:900px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:18px 0}
+.half{padding:17px 19px;background:#edf1e8;border-radius:10px}
+.half p{margin-top:8px}
+.swap{display:grid;grid-template-columns:1fr 42px 42px;gap:8px;align-items:center;padding-top:10px}
+.swap b,.swap i{font-style:normal;padding:6px 10px;border:1px solid #adc4b6;text-align:center;background:white}
+.swap i{background:var(--warm);border-color:#d1a252}
+a{color:var(--green);text-underline-offset:3px}
+.table{overflow:auto;max-height:420px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+th{position:sticky;top:0;background:#eff2ea;line-height:1.25}
+td,th{border-bottom:1px solid var(--rule);padding:10px 11px;vertical-align:middle}
+td:first-child,th:first-child{text-align:left}
+td:first-child{min-width:160px}
+tr.hot{background:#e3efdb}
+.risk{border-left:3px solid #cf9650;padding-left:14px;margin:6px 0 24px;max-width:900px;font-size:14px;color:var(--muted)}
+kbd,code{font:14px var(--mono)}
+input[type=number]{width:105px;background:#fff}
+.switches{margin-top:14px}
+@media(max-width:780px){.ticket{grid-template-columns:1fr}.ticket .left{border-right:none;border-bottom:2px dashed #84a694;position:relative}.ticket .left:before,.ticket .left:after{top:auto;bottom:-12px;left:-11px}.ticket .left:after{left:auto;right:-11px}.grid{grid-template-columns:1fr}.hero{padding-top:20px}.actions span{margin-left:0}.nav{padding:13px 0}nav button{padding:7px 8px}#open{margin-left:0}nav{gap:1px}.actions{gap:8px}.flow{gap:4px}.ticket h2{margin:10px 0}.block{min-width:17px}.source{font-size:12px}.ticket .right p{font-size:18px}.brand{font-size:20px}th,td{padding:8px;font-size:13px}}
+@media print{button,nav{display:none}.ticket{print-color-adjust:exact}.table{max-height:none;overflow:visible}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><svg width="39" height="30" viewBox="0 0 46 36" aria-hidden="true"><path d="M2 2h42v10q-9 6 0 12v10H2V24q9-6 0-12Z" fill="#16483b"/><path d="M32 2v32" stroke="#faf8ed" stroke-width="1.8" stroke-dasharray="3 3"/><path d="m12 18 5 5 10-11" stroke="#bbf18d" stroke-width="3" fill="none"/></svg>One Ticket<span>0.3</span></div>
+    <nav><button id="demo">SWE-bench</button><button id="language">English</button><button id="open">Ouvrir CSV / JSON</button></nav>
+    <input type="file" id="file" accept=".csv,.json" hidden>
+  </div>
+</header>
+<main class="wrap">
+<noscript>Activez JavaScript pour lire ce fichier hors ligne.</noscript>
+<div role="alert" id="error"></div>
+<div id="body"></div>
+</main>
+<script>/* Independent reviewer for one-ticket/1. The only input is the public report.
+ * The embedded checker uses no network, DOM, storage or model runtime.
+ */
+const Verdict = (() => {
+  'use strict';
+
+  function requireThat(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  function record(value, fields, label) {
+    requireThat(value !== null && typeof value === 'object' && !Array.isArray(value) &&
+      Reflect.ownKeys(value).length === fields.length &&
+      fields.every(key => Object.prototype.hasOwnProperty.call(value, key)),
+      'Invalid fields for ' + label);
+  }
+
+  function integer(value, low, high, label) {
+    requireThat(Number.isSafeInteger(value) && value >= low && value <= high,
+      'Invalid integer for ' + label);
+  }
+
+  function name(value, label) {
+    requireThat(typeof value === 'string' && value.length > 0 && value.length <= 320 &&
+      value === value.trim() && Array.from(value).length <= 160 &&
+      !/[\p{C}\p{Z}]/u.test(value.replace(/ /g, '')),
+      'Invalid name for ' + label);
+  }
+
+  // Native parsing validates JSON syntax. Reject repeated object members, including
+  // escaped aliases, before accepting a report on a last-value-wins platform.
+  function parse(text) {
+    requireThat(typeof text === 'string', 'Expected JSON text');
+    const value = JSON.parse(text);
+    const stack = [];
+    // Every numeric field is an integer. A decimal such as 1.00000000000000001
+    // rounds to 1 in JavaScript, so reject noninteger tokens before inspecting values.
+    for (const token of text.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[{}]|(-?[0-9][0-9eE.+-]*)/g)) {
+      if (token[2] && /[eE.]/.test(token[2])) throw new Error('Expected integer tokens');
+      if (token[0] === '{') stack.push(new Set());
+      else if (token[0] === '}') stack.pop();
+      else if (token[1]) {
+        const key = JSON.parse(token[0].slice(0, -token[1].length));
+        const seen = stack[stack.length - 1];
+        requireThat(!seen.has(key), 'Duplicate JSON field');
+        seen.add(key);
+      }
+    }
+    return value;
+  }
+
+  function check(packet) {
+    record(packet, ['format', 'budget', 'systems', 'groups', 'answers'], 'report');
+    requireThat(packet.format === 'one-ticket/1', 'Unknown report format');
+    const {budget, systems, groups, answers} = packet;
+    requireThat(Array.isArray(systems) && systems.length >= 2 && systems.length <= 256,
+      'Expected 2 to 256 systems');
+    requireThat(Array.isArray(groups) && groups.length >= 1 && groups.length <= 5000,
+      'Expected 1 to 5000 groups');
+    requireThat(systems.length * groups.length <= 500000, 'Too many score cells');
+    requireThat(Array.isArray(answers) && answers.length <= groups.length * (systems.length - 1),
+      'Invalid answer list');
+
+    const bySystem = new Map(), byGroup = new Map();
+    const totals = Array(systems.length).fill(0);
+    let rows = 0;
+    for (const system of systems) {
+      name(system, 'system');
+      requireThat(!bySystem.has(system), 'Duplicate system');
+      bySystem.set(system, bySystem.size);
+    }
+    for (const g of groups) {
+      record(g, ['name', 'rows', 'passes'], 'group');
+      name(g.name, 'group');
+      requireThat(!byGroup.has(g.name), 'Duplicate group');
+      byGroup.set(g.name, byGroup.size);
+      integer(g.rows, 1, 1000000000 - rows, 'group size');
+      rows += g.rows;
+      requireThat(Array.isArray(g.passes) && g.passes.length === systems.length,
+        'Wrong pass-count width');
+      for (let j = 0; j < systems.length; j++) {
+        integer(g.passes[j], 0, g.rows, 'pass count');
+        totals[j] += g.passes[j];
+      }
+    }
+    integer(budget, 0, rows - 1, 'budget');
+    const order = Array.from(bySystem.values()).sort((i, j) =>
+      totals[j] - totals[i] || i - j);
+    const first = order[0];
+    requireThat(totals[first] > totals[order[1]], 'Baseline leader must be unique');
+
+    // 0 = unknown, 1 = confirmed absent, 2 = confirmed present. Index by
+    // integer pairs so arbitrary system and group names cannot collide.
+    const claims = new Uint8Array(systems.length * groups.length);
+    for (const item of answers) {
+      record(item, ['group', 'rival', 'yes'], 'answer');
+      const i = byGroup.get(item.group), j = bySystem.get(item.rival);
+      requireThat(i !== undefined && j !== undefined && j !== first, 'Unknown group or rival');
+      requireThat(typeof item.yes === 'boolean', 'Answer must be boolean');
+      const g = groups[i], a = g.passes[first], b = g.passes[j];
+      requireThat(a > 0 && a <= b && b < g.rows, 'Answer must concern an unresolved cell');
+      const slot = j * groups.length + i;
+      requireThat(claims[slot] === 0, 'Duplicate answer');
+      claims[slot] = item.yes ? 2 : 1;
+    }
+
+    const rivals = [];
+    let question = null, status = 'stable';
+    for (const j of order.slice(1)) {
+      const margin = totals[first] - totals[j];
+      const threshold = margin + 1;
+      const guaranteed = [], possible = [];
+      let ask = null;
+      for (let i = 0; i < groups.length; i++) {
+        const g = groups[i], a = g.passes[first], b = g.passes[j];
+        const response = claims[j * groups.length + i];
+        // If A has more successes than B, at least one A-only pass exists.
+        // Otherwise one is possible exactly when A passes and B fails somewhere.
+        if (a > b || response === 2) {
+          guaranteed.push(g.name);
+          possible.push(g.name);
+        } else if (a > 0 && b < g.rows && response === 0) {
+          possible.push(g.name);
+          if (ask === null || g.rows > ask.rows) ask = g;
+        }
+      }
+      const lower = guaranteed.length, upper = possible.length;
+      let state = 'stable';
+      if (budget >= threshold && upper >= threshold) {
+        if (lower >= threshold) {
+          state = status = 'vulnerable';
+        } else {
+          state = 'undetermined';
+          if (status === 'stable') {
+            status = state;
+            question = {group: ask.name, rival: systems[j]};
+          }
+        }
+      }
+      rivals.push({name: systems[j], margin, threshold, lower, upper, status: state,
+        guaranteed, possible});
+    }
+    if (status !== 'undetermined') question = null;
+    return {status, leader: systems[first], rows, groups: groups.length,
+      rivals, question, answers: answers.length};
+  }
+
+  return {check, parse};
+})();
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = Verdict;
+  if (require.main === module) {
+    try {
+      if (process.argv.length > 3) throw new Error('Usage: node check.cjs [report.json|-]');
+      const path = process.argv[2];
+      const bytes = require('node:fs').readFileSync(path && path !== '-' ? path : 0);
+      const report = Verdict.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes));
+      process.stdout.write(JSON.stringify(Verdict.check(report), null, 2) + '\n');
+    } catch (error) {
+      process.stderr.write('Invalid report: ' + error.message + '\n');
+      process.exitCode = 2;
+    }
+  }
+}
+
+/* Exact binary and decimal score audit. All decisions use scaled integers. */
+'use strict';
+const OneTicket = (() => {
+  const maxBytes = 5 * 1024 * 1024;
+  function fail(fr, en) { throw Object.assign(new Error(fr), {en}); }
+
+  // Quoted CSV with embedded delimiters, CRLF and escaped quotes. Reject stray quotes.
+  function records(text) {
+    if (typeof text !== 'string' || new TextEncoder().encode(text).length > maxBytes)
+      fail('Fichier vide ou trop volumineux.', 'Missing or oversized file.');
+    text = text.replace(/^\uFEFF/, '');
+    const result = [];
+    let i = 0, cells = 0;
+    while (i < text.length) {
+      const row = [];
+      while (true) {
+        let field = '';
+        if (text[i] === '"') {
+          i++;
+          while (true) {
+            const j = text.indexOf('"', i);
+            if (j < 0) fail('Guillemets non fermés.', 'Unclosed quote.');
+            field += text.slice(i, j);
+            i = j + 1;
+            if (text[i] !== '"') break;
+            field += '"';
+            i++;
+          }
+          if (i < text.length && !',\r\n'.includes(text[i]))
+            fail('Caractère après les guillemets.', 'Unexpected character after quote.');
+        } else {
+          const start = i;
+          while (i < text.length && !',\r\n'.includes(text[i])) {
+            if (text[i] === '"') fail('Guillemet isolé.', 'Stray quote.');
+            i++;
+          }
+          field = text.slice(start, i);
+        }
+        if (++cells > 350002 || row.length >= 258 || result.length > 50000)
+          fail('Tableau trop grand pour cette page.', 'This table exceeds the browser limits.');
+        row.push(field);
+        if (text[i] !== ',') break;
+        i++;
+      }
+      if (text[i] === '\r') i++;
+      if (text[i] === '\n') i++;
+      result.push(row);
+    }
+    return result;
+  }
+
+  function decimal(value, row, col) {
+    const m = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d{1,3}))?$/.exec(value);
+    if (!m || m[0] !== value || value.length > 90)
+      fail('Nombre invalide, ligne ' + row + ', colonne ' + col + '.', 'Invalid number at record ' + row + ', column ' + col + '.');
+    const fraction = m[3] || m[4] || '';
+    const digits = (m[2] || '') + fraction;
+    const places = fraction.length - Number(m[5] || 0);
+    if (digits.replace(/^0+/,'').length > 60 || Math.abs(places)>60)
+      fail('Précision ou échelle supérieure à 60.', 'Precision or scale exceeds 60.');
+    return [BigInt((m[1] === '-' ? '-' : '') + digits), places];
+  }
+
+  function parse(text) {
+    const [head, ...lines] = records(text);
+    if (!head || !head.includes('task') || !lines.length)
+      fail('En-tête attendu et au moins une ligne de données.', 'Expected a header and at least one data row.');
+    const taskIndex = head.indexOf('task'), groupIndex = head.indexOf('group');
+    const grouped = groupIndex >= 0;
+    const indices = head.map((_, i) => i).filter(i => i !== taskIndex && i !== groupIndex);
+    const names = indices.map(i=>head[i]);
+    function valid(s) {
+      return Boolean(s && s === s.trim() && Array.from(s).length <= 512 &&
+        !/[\p{C}\p{Z}]/u.test(s.replace(/ /g,'')));
+    }
+    if (names.length < 2 || names.length > 256 || names.includes('group') ||
+        !head.every(valid) || new Set(head).size !== head.length)
+      fail('Il faut de 2 à 256 systèmes aux noms uniques. Les noms task et group sont réservés.',
+           'Use 2 to 256 uniquely named systems. task and group are reserved.');
+    if (lines.length * names.length > 250000)
+      fail('Limite de 250 000 scores.', 'Limit of 250,000 scores.');
+    const ids = new Set(), groups = new Set();
+    let places = 0;
+    const rows = lines.map((line, k) => {
+      const id = line[taskIndex], group = grouped ? line[groupIndex] : 'all';
+      if (line.length !== head.length || !valid(id) || !valid(group) || ids.has(id))
+        fail('Ligne ' + (k+2) + ' incomplète, identifiant invalide ou répété.',
+             'Record ' + (k+2) + ' is incomplete or has an invalid or duplicate ID.');
+      ids.add(id);
+      groups.add(group);
+      const values = indices.map(j => {
+        const value = decimal(line[j], k+2, j+1);
+        places = Math.max(places, value[1]);
+        return value;
+      });
+      return {id, group, values};
+    });
+    const scale = 10n ** BigInt(places);
+    const totals = names.map(() => 0n);
+    for (const row of rows) {
+      row.values = row.values.map(([v, p], i) => {
+        const x = v * 10n ** BigInt(places-p);
+        totals[i] += x;
+        return x;
+      });
+    }
+    return {names, rows, grouped, groupCount:groups.size, scale, totals};
+  }
+
+  // Match the Python CLI's Unicode code point order for deterministic tie breaking.
+  function byLabel(a, b) {
+    if (a === b) return 0;
+    if (!/[\uD800-\uDBFF]/.test(a+b)) return a < b ? -1 : 1;
+    const x = Array.from(a), y = Array.from(b);
+    for (let i=0; i<Math.min(x.length,y.length); i++) {
+      const d = x[i].codePointAt(0)-y[i].codePointAt(0);
+      if (d) return d;
+    }
+    return x.length-y.length;
+  }
+
+  function audit(data, direction = 'max', cap = null) {
+    if (!['min','max'].includes(direction) ||
+        (cap !== null && (!Number.isSafeInteger(cap) || cap < 0)))
+      fail('Paramètres invalides.', 'Invalid settings.');
+    const {names, rows, totals} = data;
+    const sign = direction === 'max' ? 1n : -1n;
+    const cmp = (a,b) => a > b ? -1 : a < b ? 1 : 0;
+    const ranking = names.map((_,i) => i).sort((i,j) =>
+      cmp(sign*totals[i],sign*totals[j]) || byLabel(names[i],names[j]));
+    const leaders = ranking.filter(i => totals[i] === totals[ranking[0]]);
+    if (leaders.length !== 1)
+      return {direction, cap, ranking, leaders, minimum:null, comparisons:[]};
+    const lead = leaders[0];
+    const comparisons = ranking.slice(1).map(i => {
+      const gap = (totals[lead] - totals[i]) * sign;
+      const changes = [];
+      for (let k = 0; k < rows.length; k++) {
+        const v = rows[k].values;
+        const gain = (v[lead] - v[i]) * sign;
+        if (gain > 0n) changes.push({k, gain});
+      }
+      // A group quota keeps only its largest positive gains. The globally
+      // largest remaining gains maximize the improvement for each prefix size.
+      changes.sort((a,b) => cmp(a.gain, b.gain) || byLabel(rows[a.k].id, rows[b.k].id));
+      const removed = [], usage = new Map();
+      let improvement = 0n, leadAfter = totals[lead], otherAfter = totals[i];
+      for (const {k, gain} of changes) {
+        if (removed.length >= rows.length-1) break;
+        const {group, values} = rows[k];
+        const used = usage.get(group) || 0;
+        if (cap !== null && used >= cap) continue;
+        usage.set(group, used+1);
+        removed.push(k);
+        leadAfter -= values[lead];
+        otherAfter -= values[i];
+        improvement += gain;
+        if (improvement > gap)
+          return {i, gap, minimum:removed.length, removed, improvement, leadAfter, otherAfter};
+      }
+      return {i, gap, minimum:null, removed:[]};
+    });
+    const minimum = comparisons.reduce((best, c) => c.minimum !== null &&
+      (best === null || c.minimum < best) ? c.minimum : best, null);
+    return {direction, cap, ranking, leaders, minimum, comparisons};
+  }
+
+  return {parse, audit, maxBytes};
+})();
+if (typeof module === 'object' && module.exports) module.exports = OneTicket;
+
+/* Summarize private scores in memory. Keep the local response map out of the export. */
+const Publisher = (() => {
+  function prepare(data, budget) {
+    const {names, rows, scale, totals} = data;
+    const groups = new Map();
+    const leader = totals.reduce((best, x, i) => x>totals[best] ? i : best,0);
+    for (const row of rows) {
+      if (!groups.has(row.group)) {
+        groups.set(row.group,{name:row.group,rows:0,passes:names.map(()=>0),yes:names.map(()=>false)});
+      }
+      const g=groups.get(row.group);
+      g.rows++;
+      row.values.forEach((v,i)=>{
+        if (v !== 0n && v !== scale) throw Error('Expected binary scores (0 or 1).');
+        if (v === scale) g.passes[i]++;
+        if (v === 0n && row.values[leader]===scale) g.yes[i]=true;
+      });
+    }
+    const packet={format:'one-ticket/1',budget,systems:[...names],
+      groups:Array.from(groups.values(),g=>({name:g.name,rows:g.rows,passes:g.passes})),answers:[]};
+    const fact = q=>groups.get(q.group).yes[names.indexOf(q.rival)];
+    return {packet,fact};
+  }
+  return {prepare};
+})();
+if(typeof module!=='undefined' && module.exports)module.exports=Publisher;
+
+'use strict';
+const demoPacket = {"answers":[{"group":"django__django","rival":"Gemini 3 Flash (high)","yes":true}],"budget":6,"format":"one-ticket/1","groups":[{"name":"astropy__astropy","passes":[14,12,13,12,9,12,13,11,12,11,7],"rows":22},{"name":"django__django","passes":[182,185,183,179,181,181,173,177,174,160,142],"rows":231},{"name":"matplotlib__matplotlib","passes":[25,25,24,25,26,23,23,21,21,22,16],"rows":34},{"name":"mwaskom__seaborn","passes":[1,0,2,0,1,0,1,1,1,1,1],"rows":2},{"name":"pallets__flask","passes":[1,1,1,1,1,1,1,1,1,1,1],"rows":1},{"name":"psf__requests","passes":[7,7,5,6,8,5,6,5,4,4,6],"rows":8},{"name":"pydata__xarray","passes":[18,18,19,18,17,17,17,17,16,16,12],"rows":22},{"name":"pylint-dev__pylint","passes":[2,4,2,3,1,3,2,1,2,2,2],"rows":10},{"name":"pytest-dev__pytest","passes":[16,14,13,15,13,17,15,11,13,15,10],"rows":19},{"name":"scikit-learn__scikit-learn","passes":[31,28,27,30,27,26,28,28,29,26,24],"rows":32},{"name":"sphinx-doc__sphinx","passes":[33,30,33,31,31,31,28,31,27,26,24],"rows":44},{"name":"sympy__sympy","passes":[54,55,57,58,49,48,50,50,50,49,36],"rows":75}],"systems":["Claude 4.5 Opus (high)","Gemini 3 Flash (high)","MiniMax M2.5 (high)","Claude 4.6 Opus","GLM 5 (high)","GPT 5.2 (high)","Claude 4.5 Sonnet (high)","Kimi K2.5 (high)","DeepSeek V3.2 (high)","Claude 4.5 Haiku (high)","GPT 5 mini"]};
+const $ = id=>document.getElementById(id);
+const esc = x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const L = (frText,enText)=>fr?frText:enText;
+let fr=typeof navigator!=='undefined' && /^fr(-|$)/i.test(navigator.language);
+let mode='demo', readToken=0, fact=null, packet, original, fileName='';
+const groupLabel=s=>mode==='demo' ? s.split('__').pop() : s;
+const group=s=>esc(groupLabel(s));
+const fmt=n=>Number(n).toLocaleString(fr?'fr-FR':'en-US');
+const sizeText=(n,a,b)=>fmt(n)+' '+L(a,b)+(n>1?'s':'');
+const short=s=>esc(mode==='demo'?s.replace(' (high)',''):s);
+function setState(next,kind,answer,name=''){
+  Verdict.check(next);
+  packet=next; original=next; mode=kind; fact=answer; fileName=name;
+  $('error').textContent=''; render();
+}
+function reset(){
+  readToken++;
+  setState({...demoPacket,answers:[]},'demo',q=>{
+    const a=demoPacket.answers[0];
+    if(q.rival!==a.rival || q.group!==a.group)throw Error('Inconsistent example.');
+    return a.yes;
+  });
+}
+function stateName(s){
+  return ({stable:L('Dépassement exclu','Overtake ruled out'),vulnerable:L('Dépassement possible','Overtake possible'),
+    undetermined:L('Indéterminé','Undetermined')})[s];
+}
+function badge(s){return '<span class="pill '+s+'">'+stateName(s)+'</span>';}
+function score(i){return packet.groups.reduce((s,g)=>s+g.passes[i],0);}
+function question(q,leader){
+  return L('Dans '+group(q.group)+', '+short(leader)+' a-t-il réussi au moins une tâche que '+short(q.rival)+' a manquée ?',
+    'In '+group(q.group)+', did '+short(leader)+' pass at least one task missed by '+short(q.rival)+'?');
+}
+function exposure(){
+  const fixed=packet.groups.reduce((s,g)=>s+g.rows*g.passes.filter(v=>v===0||v===g.rows).length,0);
+  return L('Les totaux extrêmes permettent déjà de déduire '+fmt(fixed)+' résultats individuels si la composition des groupes est connue. Vérifiez les libellés et les petits groupes avant de partager le JSON.',
+    'Extreme totals alone determine '+fmt(fixed)+' individual outcomes if group membership is known. Review labels and small groups before sharing the JSON.');
+}
+function right(r,c){
+  const q=r.question;
+  if(q)return '<div class="subtitle">'+L('La prochaine question','The next question')+'</div><p>'+question(q,r.leader)+'</p>'+
+    (fact?'<button id="reveal">'+(mode==='demo'?L('Lire la réponse archivée','Reveal the archived answer'):L('Répondre depuis mon CSV','Answer from my CSV'))+' &nbsp; →</button>':
+    '<button id="request">'+L('Exporter le dossier en attente','Export pending JSON')+'</button>')+
+    '<small>'+ (mode==='demo'?L('La question est choisie à partir des seuls totaux.','Only the totals determine which question comes first.'):
+     L('Ordre fixé par les scores, puis la taille des groupes.','Question order uses totals, then group sizes.'))+'</small>';
+  const solved=r.status==='vulnerable';
+  let explanation;
+  if(solved){
+    explanation=L('Retirer une réussite propre au leader dans chacun de ces '+c.threshold+' groupes suffit à combler les '+c.margin+' points d’écart et à passer devant.',
+      'Removing one leader-only pass from each of these '+c.threshold+' groups closes the '+c.margin+'-point gap and puts the challenger ahead.');
+  }else explanation=L('Aucun concurrent ne peut dépasser strictement le premier sous ces contraintes. Une égalité peut rester possible.',
+    'No rival can strictly overtake the leader under these constraints. A tie can still be possible.');
+  return '<div class="subtitle">'+(mode==='demo'?L('Réponse pour Django · Oui','Django answer · Yes'):L('Conclusion','Conclusion'))+'</div><p>'+explanation+'</p>'+
+    (packet!==original?'<button id="restart">'+L('Revenir au départ','Reset evidence')+'</button>':'')+
+    '<small>'+L('Cette conclusion dépend des déclarations du producteur.','This conclusion depends on the reported facts.')+'</small>';
+}
+function spotlight(r){
+  const c=r.rivals.find(x=>x.status===r.status)||r.rivals[0];
+  const k=c.threshold, enough=c.lower>=k && packet.budget>=k;
+  const slots=k<=16 && r.status!=='stable' ? '<div class="flow" aria-hidden="true">'+
+    Array.from({length:k},(_,i)=>'<div class="block '+(i>=c.lower?'free':mode==='demo'&&i===5?'opening':'')+'">'+(i<c.lower?'✓':'?')+'</div>').join('')+'</div>':'';
+  const title=short(c.name)+(enough?L(' peut passer devant.',' can overtake the leader.'):
+   r.status==='stable'?L(' reste derrière ou à égalité.',' can at most tie.'):L(' a besoin de '+k+' groupes.',' needs '+k+' groups.'));
+  let copy=L('Groupes qui offrent une occasion de rattraper un point', 'Groups with a one-point opportunity');
+  const status=L(fmt(c.lower)+' garantis sur '+fmt(c.upper)+' possibles.',fmt(c.lower)+' guaranteed out of '+fmt(c.upper)+' possible.');
+  const guaranteed=c.guaranteed.slice(0,Math.min(k,16)).map(group).join(' · ');
+  return '<section class="ticket" aria-live="polite"><div class="left">'+badge(r.status)+'<h2>'+title+'</h2>'+
+   '<div class="subtitle">'+copy+'</div>'+slots+'<b>'+status+'</b>'+(guaranteed?'<p>'+guaranteed+(Math.min(c.lower,k)>16?' …':'')+'</p>':'')+
+   '</div><div class="right">'+right(r,c)+'</div></section>';
+}
+function twins(){
+  const p={...demoPacket,answers:[]};
+  const total=p.groups.reduce((n,g)=>n+g.rows*p.systems.length,0);
+  const cell=(title,first,second,why)=>'<div class="half"><h3>'+title+'</h3><div class="swap"><span>'+L('Tâches fictives','Fictional tasks')+'</span><b>α</b><b>β</b><span>Claude 4.5 Opus</span><b>1</b><b>0</b><span>Gemini 3 Flash</span><i>'+first+'</i><i>'+second+'</i></div><p>'+why+'</p></div>';
+  return '<details id="twins"><summary>'+L('Deux résultats sur '+fmt(total)+' changent. Le verdict s’inverse.','Change two of '+fmt(total)+' results and the verdict flips.')+'</summary>'+
+   '<p>'+L('Voici deux tableaux fictifs compatibles avec les totaux de départ. Dans chacun, toutes les autres occasions incertaines sont absentes. On échange seulement deux résultats de Gemini sur deux tâches Django. Les scores par dépôt ne bougent pas.',
+   'Two hypothetical matrices fit the original totals. In both, all other uncertain opportunities are absent. Swap only two Gemini outcomes on two Django tasks. Repository scores stay the same.')+'</p>'+
+   '<div class="grid">'+cell(L('A · Cinq groupes','A · Five groups'),1,0,L('Aucun concurrent ne peut dépasser le premier.','No rival can overtake the leader.'))+
+   cell(L('B · Six groupes','B · Six groups'),0,1,L('La tâche α donne à Gemini la sixième occasion.','Task α gives Gemini the sixth opportunity.'))+'</div>'+
+   '<p class="caption">'+L('1 signifie réussite et 0 échec. Ces tableaux illustrent une ambiguïté, sans simuler de nouvelles évaluations. Ils ne décrivent pas deux versions de l’archive.',
+   '1 means pass and 0 means fail. These examples illustrate ambiguity. Neither is presented as a new benchmark run.')+'</p></details>';
+}
+function details(r){
+  const cols=x=>'<tr>'+x.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+  const rivalRows=r.rivals.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+fmt(c.margin)+'</td><td>'+fmt(c.threshold)+'</td><td>'+fmt(c.lower)+'–'+fmt(c.upper)+'</td><td>'+stateName(c.status)+'</td></tr>').join('');
+  const table='<details><summary>'+L('Vérifier chaque concurrent','Review each challenger')+'</summary><div class="table"><table>'+
+    '<thead>'+cols([L('Concurrent','Challenger'),L('Écart','Gap'),L('Seuil','Needed'),L('Groupes','Groups'),L('Verdict','Verdict')])+'</thead><tbody>'+rivalRows+'</tbody></table></div>'+
+    '<p class="caption">'+L('La plage donne le minimum et le maximum de groupes où le leader a au moins une réussite que le concurrent a manquée. Le budget s’applique ensuite.','The range counts groups where the leader could have a pass missed by the rival, from guaranteed to possible. The budget then caps the total.')+'</p></details>';
+  const lead=packet.systems.indexOf(r.leader);
+  const chosen=r.question?.rival||r.rivals.find(c=>c.status===r.status)?.name||r.rivals[0].name;
+  let j=packet.systems.indexOf(chosen);
+  const groupRows=packet.groups.slice(0,150).map(g=>'<tr class="'+(g.passes[lead]>g.passes[j]?'hot':'')+'"><td>'+esc(g.name)+'</td><td>'+fmt(g.rows)+'</td><td>'+fmt(g.passes[lead])+'</td><td>'+fmt(g.passes[j])+'</td></tr>').join('');
+  return table+'<details><summary>'+L('Recompter les groupes','Count the groups')+'</summary><p>'+L('Une ligne verte garantit une réussite du premier que son concurrent a manquée, par simple différence des totaux. Les autres lignes peuvent nécessiter une question.','Each green row guarantees a leader-only pass by comparing totals alone. Other rows may require a question.')+'</p>'+
+    '<div class="table"><table><thead>'+cols([L('Groupe','Group'),L('Tâches','Tasks'),esc(r.leader),esc(chosen)])+'</thead><tbody>'+groupRows+'</tbody></table></div>'+
+    (packet.groups.length>150?'<p>'+L('150 premiers groupes affichés.','First 150 groups shown.')+'</p>':'')+'</details>'+
+    (r.answers?'<details><summary>'+L('Réponses transmises','Supplied answers')+'</summary><ol>'+packet.answers.slice(0,100).map(a=>'<li>'+question(a,r.leader)+' <b>'+(a.yes?L('Oui','Yes'):L('Non','No'))+'</b></li>').join('')+'</ol>'+
+    (r.answers>100?L('100 premières réponses.','First 100 replies.'):'')+'</details>':'');
+}
+function render(){
+  const r=Verdict.check(packet), lead=packet.systems.indexOf(r.leader);
+  const count=packet.groups.reduce((v,g)=>v+g.passes[lead],0);
+  const worst=r.status==='undetermined'?r.rivals.filter(c=>c.status==='undetermined').reduce((a,c)=>a+c.upper-c.lower,0):0;
+  document.documentElement.lang=fr?'fr':'en';
+  $('language').textContent=fr?'English':'Français';
+  $('open').textContent=L('Ouvrir CSV / JSON','Open CSV / JSON');
+  const headline=mode==='demo'?L('Six retraits suffisent-ils à dépasser le premier ?','Can six omissions change who leads?'):
+   L('Le premier peut-il être dépassé ?','Can the leader be overtaken?');
+  const caption=L('Sur les '+fmt(r.rows)+' tâches, '+short(r.leader)+' arrive en tête avec '+fmt(count)+' réussites. Retirons au plus '+fmt(packet.budget)+' tâches communes, une par groupe au maximum. Une égalité ne compte pas.',
+    short(r.leader)+' leads with '+fmt(count)+' passes on '+fmt(r.rows)+' tasks. Allow up to '+fmt(packet.budget)+' shared omissions, at most one per group. A tie does not count.');
+  const context=mode==='demo'?'SWE-bench Verified · mini-SWE-agent 2.0.0 · 2026-02-17':esc(fileName);
+  const controls=mode==='csv'?'<div class="switches"><label>'+L('Budget de retraits','Omission budget')+' <input id="budget" type="number" min="0" max="'+(r.rows-1)+'" value="'+packet.budget+'"></label><button id="setBudget">'+L('Recalculer','Recalculate')+'</button></div>':'';
+  $('body').innerHTML='<section class="hero"><div class="source">'+context+' · '+sizeText(packet.systems.length,'système','system')+' · '+sizeText(r.groups,'groupe','group')+'</div><h1>'+headline+'</h1><p>'+caption+'</p>'+controls+'</section>'+spotlight(r)+
+   '<div class="actions"><button id="save">'+L('Exporter les preuves JSON','Export JSON evidence')+'</button><span>'+L('Réponses fournies','Answers received')+' · '+r.answers+' &nbsp; '+L('Encore nécessaires au pire','Worst case remaining')+' · '+worst+'</span></div>'+
+   '<p class="risk">'+exposure()+'</p>'+(mode==='demo'?twins():'')+details(r)+
+   '<details><summary>'+L('Utiliser mes données','Use my own data')+'</summary><p>'+L('Importez un CSV binaire avec une tâche par ligne, un groupe par tâche et au moins deux systèmes. Les 1 indiquent les réussites. Les tâches doivent être les mêmes pour tous les systèmes.','Import a binary CSV with one row per task, one group per row and at least two systems. A 1 indicates a pass. Every system must face the same tasks.')+'</p><pre>task,group,A,B\nx,g1,1,0\ny,g2,1,0\nz,g2,0,1</pre>'+
+   '<p>'+L('Le producteur répond localement depuis son CSV. Un lecteur ouvre le fichier JSON reçu pour refaire le calcul. Si une question reste ouverte, il peut transmettre le JSON au producteur. Les totaux et les réponses sont déclaratifs. L’outil ne vérifie ni les notes d’origine ni leur provenance.',
+   'The publisher answers locally from a CSV. A reader opens the JSON to recompute the verdict. If a question remains, the reader can return the JSON to the publisher. Scores and answers are assertions. This tool does not authenticate grading or provenance.')+'</p>'+
+   '<p>'+L('La démo utilise uniquement des totaux et une réponse calculés depuis l’archive. Son ordre de questions a été conçu après observation des données. Ce test de sensibilité ne donne aucune probabilité de renversement.',
+   'The demo uses only totals and one answer calculated from the archive. Its query order was designed retrospectively. This sensitivity check provides no probability of a reversal.')+'</p></details>'+
+   '<div class="foot"><span>'+L('Calcul local dans votre navigateur. Aucun envoi de fichier.','Computed in your browser. No file upload.')+'</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/SWE-bench/swe-bench.github.io/blob/3e09d1e57cdad5ac3aa2ff55bd38786d2e08ce4e/data/leaderboards.json">'+L('Source de l’exemple','Example source')+' ↗</a><a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-nc/4.0/">SWE-bench · CC BY-NC 4.0</a></div>';
+}
+const MAX_BYTES=5*1024*1024;
+function download(){
+  const a=document.createElement('a');
+  const blob=new Blob([JSON.stringify(packet)],{type:'application/json'});
+  if(blob.size>MAX_BYTES)throw Error(L('Le JSON dépasse 5 Mio. Utilisez la CLI.','JSON exceeds 5 MiB. Use the CLI.'));
+  a.href=URL.createObjectURL(blob);
+  a.download='one-ticket-review.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+}
+function error(e,importing=false){
+  const failure=importing?L('Import refusé. Les données précédentes restent affichées. ','Import rejected. Previous data still shown. '):L('Échec du contrôle. ','Check failed. ');
+  $('error').textContent=failure+((!fr && e.en) || e.message);
+}
+document.addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;
+  try{
+    if(id==='demo')reset();
+    if(id==='language'){fr=!fr;render();}
+    if(id==='open')$('file').click();
+    if(id==='save'||id==='request')download();
+    if(id==='reveal' && fact){
+      const q=Verdict.check(packet).question;
+      if(!q)return;
+      const next={...packet,answers:[...packet.answers,{...q,yes:fact(q)}]};
+      Verdict.check(next); packet=next;render();
+    }
+    if(id==='restart'){packet=original;render();}
+    if(id==='setBudget')setState({...packet,budget:$('budget').valueAsNumber,answers:[]},'csv',fact,fileName);
+  }catch(err){error(err);}
+});
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  e.target.value='';
+  const ticket=++readToken;
+  try{
+    if(f.size>MAX_BYTES)throw Error('5 MiB maximum');
+    const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+    if(ticket!==readToken)return;
+    if(/\.csv$/i.test(f.name)){
+      const data=OneTicket.parse(raw);
+      if(!data.grouped)throw Error('Expected task,group,A,B,...');
+      const {packet:p,fact:fn}=Publisher.prepare(data,Math.min(6,data.rows.length-1));
+      setState(p,'csv',fn,f.name);
+    }else setState(Verdict.parse(raw),'json',null,f.name);
+  }catch(err){if(ticket===readToken)error(err,true);}
+});
+const INITIAL_PACKET = null;
+if(INITIAL_PACKET===null)reset();
+else setState(INITIAL_PACKET,'json',null,'One Ticket · JSON');
+</script>
+</body></html>

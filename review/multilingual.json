@@ -1,0 +1,717 @@
+{
+  "answers": [],
+  "budget": 3,
+  "format": "one-ticket/1",
+  "groups": [
+    {
+      "name": "apache__druid",
+      "passes": [
+        3,
+        3,
+        4,
+        3,
+        4,
+        0,
+        4,
+        3,
+        3,
+        0,
+        0
+      ],
+      "rows": 5
+    },
+    {
+      "name": "apache__lucene",
+      "passes": [
+        9,
+        7,
+        6,
+        9,
+        7,
+        9,
+        7,
+        8,
+        6,
+        6,
+        6
+      ],
+      "rows": 9
+    },
+    {
+      "name": "astral-sh__ruff",
+      "passes": [
+        4,
+        6,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
+        2
+      ],
+      "rows": 7
+    },
+    {
+      "name": "axios__axios",
+      "passes": [
+        4,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        1
+      ],
+      "rows": 6
+    },
+    {
+      "name": "babel__babel",
+      "passes": [
+        2,
+        5,
+        3,
+        4,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        1
+      ],
+      "rows": 5
+    },
+    {
+      "name": "briannesbitt__carbon",
+      "passes": [
+        7,
+        8,
+        7,
+        9,
+        7,
+        8,
+        9,
+        7,
+        8,
+        8,
+        6
+      ],
+      "rows": 10
+    },
+    {
+      "name": "burntsushi__ripgrep",
+      "passes": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "rows": 2
+    },
+    {
+      "name": "caddyserver__caddy",
+      "passes": [
+        7,
+        6,
+        6,
+        7,
+        6,
+        8,
+        8,
+        7,
+        7,
+        8,
+        4
+      ],
+      "rows": 14
+    },
+    {
+      "name": "facebook__docusaurus",
+      "passes": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2
+      ],
+      "rows": 5
+    },
+    {
+      "name": "faker-ruby__faker",
+      "passes": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "rows": 2
+    },
+    {
+      "name": "fastlane__fastlane",
+      "passes": [
+        5,
+        4,
+        5,
+        5,
+        5,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      "rows": 7
+    },
+    {
+      "name": "fluent__fluentd",
+      "passes": [
+        8,
+        9,
+        10,
+        8,
+        6,
+        9,
+        9,
+        8,
+        10,
+        8,
+        4
+      ],
+      "rows": 12
+    },
+    {
+      "name": "fmtlib__fmt",
+      "passes": [
+        10,
+        6,
+        7,
+        8,
+        8,
+        8,
+        7,
+        6,
+        7,
+        7,
+        5
+      ],
+      "rows": 11
+    },
+    {
+      "name": "gin-gonic__gin",
+      "passes": [
+        5,
+        5,
+        5,
+        4,
+        4,
+        3,
+        3,
+        5,
+        3,
+        2,
+        3
+      ],
+      "rows": 8
+    },
+    {
+      "name": "gohugoio__hugo",
+      "passes": [
+        6,
+        5,
+        6,
+        6,
+        5,
+        7,
+        5,
+        4,
+        4,
+        6,
+        3
+      ],
+      "rows": 7
+    },
+    {
+      "name": "google__gson",
+      "passes": [
+        8,
+        4,
+        8,
+        8,
+        4,
+        5,
+        6,
+        0,
+        4,
+        4,
+        3
+      ],
+      "rows": 9
+    },
+    {
+      "name": "hashicorp__terraform",
+      "passes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        1,
+        2,
+        1
+      ],
+      "rows": 5
+    },
+    {
+      "name": "immutable-js__immutable-js",
+      "passes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "rows": 2
+    },
+    {
+      "name": "javaparser__javaparser",
+      "passes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "rows": 2
+    },
+    {
+      "name": "jekyll__jekyll",
+      "passes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "rows": 5
+    },
+    {
+      "name": "jordansissel__fpm",
+      "passes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rows": 2
+    },
+    {
+      "name": "jqlang__jq",
+      "passes": [
+        6,
+        6,
+        4,
+        5,
+        7,
+        5,
+        5,
+        7,
+        5,
+        4,
+        3
+      ],
+      "rows": 9
+    },
+    {
+      "name": "laravel__framework",
+      "passes": [
+        11,
+        11,
+        10,
+        12,
+        10,
+        9,
+        12,
+        11,
+        12,
+        11,
+        8
+      ],
+      "rows": 13
+    },
+    {
+      "name": "micropython__micropython",
+      "passes": [
+        5,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1
+      ],
+      "rows": 5
+    },
+    {
+      "name": "mrdoob__three.js",
+      "passes": [
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "rows": 3
+    },
+    {
+      "name": "nlohmann__json",
+      "passes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rows": 1
+    },
+    {
+      "name": "nushell__nushell",
+      "passes": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4
+      ],
+      "rows": 5
+    },
+    {
+      "name": "php-cs-fixer__php-cs-fixer",
+      "passes": [
+        5,
+        6,
+        7,
+        6,
+        6,
+        6,
+        5,
+        5,
+        6,
+        6,
+        4
+      ],
+      "rows": 10
+    },
+    {
+      "name": "phpoffice__phpspreadsheet",
+      "passes": [
+        7,
+        8,
+        7,
+        7,
+        5,
+        7,
+        6,
+        7,
+        6,
+        5,
+        3
+      ],
+      "rows": 10
+    },
+    {
+      "name": "preactjs__preact",
+      "passes": [
+        12,
+        16,
+        15,
+        10,
+        15,
+        12,
+        11,
+        15,
+        11,
+        9,
+        6
+      ],
+      "rows": 17
+    },
+    {
+      "name": "projectlombok__lombok",
+      "passes": [
+        12,
+        14,
+        13,
+        14,
+        13,
+        14,
+        12,
+        13,
+        13,
+        12,
+        5
+      ],
+      "rows": 17
+    },
+    {
+      "name": "prometheus__prometheus",
+      "passes": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        3,
+        5,
+        3,
+        3
+      ],
+      "rows": 8
+    },
+    {
+      "name": "reactivex__rxjava",
+      "passes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rows": 1
+    },
+    {
+      "name": "redis__redis",
+      "passes": [
+        8,
+        8,
+        7,
+        7,
+        9,
+        9,
+        9,
+        9,
+        7,
+        8,
+        4
+      ],
+      "rows": 12
+    },
+    {
+      "name": "rubocop__rubocop",
+      "passes": [
+        13,
+        11,
+        9,
+        11,
+        13,
+        12,
+        9,
+        13,
+        9,
+        13,
+        6
+      ],
+      "rows": 16
+    },
+    {
+      "name": "sharkdp__bat",
+      "passes": [
+        7,
+        6,
+        7,
+        4,
+        6,
+        4,
+        5,
+        6,
+        7,
+        4,
+        2
+      ],
+      "rows": 8
+    },
+    {
+      "name": "tokio-rs__axum",
+      "passes": [
+        6,
+        6,
+        5,
+        3,
+        7,
+        5,
+        5,
+        7,
+        5,
+        4,
+        4
+      ],
+      "rows": 7
+    },
+    {
+      "name": "tokio-rs__tokio",
+      "passes": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        8,
+        5,
+        7
+      ],
+      "rows": 9
+    },
+    {
+      "name": "uutils__coreutils",
+      "passes": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "rows": 5
+    },
+    {
+      "name": "valkey-io__valkey",
+      "passes": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        3,
+        4,
+        3,
+        3,
+        2
+      ],
+      "rows": 4
+    },
+    {
+      "name": "vuejs__core",
+      "passes": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "rows": 5
+    }
+  ],
+  "systems": [
+    "Gemini 3 Flash",
+    "Claude 4.6 Opus",
+    "Claude 4.5 Opus",
+    "GLM 5",
+    "Gemini 3 Pro",
+    "Kimi K2.5",
+    "Claude 4.5 Sonnet",
+    "GPT 5.2 (high)",
+    "Claude 4.5 Haiku",
+    "DeepSeek V3.2",
+    "GPT 5 mini"
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "answers": [
+    {
+      "group": "django__django",
+      "rival": "Gemini 3 Flash (high)",
+      "yes": true
+    }
+  ],
+  "budget": 6,
+  "format": "one-ticket/1",
+  "groups": [
+    {
+      "name": "astropy__astropy",
+      "passes": [
+        14,
+        12,
+        13,
+        12,
+        9,
+        12,
+        13,
+        11,
+        12,
+        11,
+        7
+      ],
+      "rows": 22
+    },
+    {
+      "name": "django__django",
+      "passes": [
+        182,
+        185,
+        183,
+        179,
+        181,
+        181,
+        173,
+        177,
+        174,
+        160,
+        142
+      ],
+      "rows": 231
+    },
+    {
+      "name": "matplotlib__matplotlib",
+      "passes": [
+        25,
+        25,
+        24,
+        25,
+        26,
+        23,
+        23,
+        21,
+        21,
+        22,
+        16
+      ],
+      "rows": 34
+    },
+    {
+      "name": "mwaskom__seaborn",
+      "passes": [
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rows": 2
+    },
+    {
+      "name": "pallets__flask",
+      "passes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rows": 1
+    },
+    {
+      "name": "psf__requests",
+      "passes": [
+        7,
+        7,
+        5,
+        6,
+        8,
+        5,
+        6,
+        5,
+        4,
+        4,
+        6
+      ],
+      "rows": 8
+    },
+    {
+      "name": "pydata__xarray",
+      "passes": [
+        18,
+        18,
+        19,
+        18,
+        17,
+        17,
+        17,
+        17,
+        16,
+        16,
+        12
+      ],
+      "rows": 22
+    },
+    {
+      "name": "pylint-dev__pylint",
+      "passes": [
+        2,
+        4,
+        2,
+        3,
+        1,
+        3,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "rows": 10
+    },
+    {
+      "name": "pytest-dev__pytest",
+      "passes": [
+        16,
+        14,
+        13,
+        15,
+        13,
+        17,
+        15,
+        11,
+        13,
+        15,
+        10
+      ],
+      "rows": 19
+    },
+    {
+      "name": "scikit-learn__scikit-learn",
+      "passes": [
+        31,
+        28,
+        27,
+        30,
+        27,
+        26,
+        28,
+        28,
+        29,
+        26,
+        24
+      ],
+      "rows": 32
+    },
+    {
+      "name": "sphinx-doc__sphinx",
+      "passes": [
+        33,
+        30,
+        33,
+        31,
+        31,
+        31,
+        28,
+        31,
+        27,
+        26,
+        24
+      ],
+      "rows": 44
+    },
+    {
+      "name": "sympy__sympy",
+      "passes": [
+        54,
+        55,
+        57,
+        58,
+        49,
+        48,
+        50,
+        50,
+        50,
+        49,
+        36
+      ],
+      "rows": 75
+    }
+  ],
+  "systems": [
+    "Claude 4.5 Opus (high)",
+    "Gemini 3 Flash (high)",
+    "MiniMax M2.5 (high)",
+    "Claude 4.6 Opus",
+    "GLM 5 (high)",
+    "GPT 5.2 (high)",
+    "Claude 4.5 Sonnet (high)",
+    "Kimi K2.5 (high)",
+    "DeepSeek V3.2 (high)",
+    "Claude 4.5 Haiku (high)",
+    "GPT 5 mini"
+  ]
+}
