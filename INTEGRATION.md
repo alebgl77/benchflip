@@ -5,6 +5,7 @@ Use BenchFlip after scoring. It reads completed results locally. No model calls,
 | What you have | Start here |
 | --- | --- |
 | A source checkout and Python 3.10+ | Run `python -B examples/check_integration.py`. |
+| Saved lm-evaluation-harness samples or Inspect AI v2 logs | [Check two runs against an independent roster](#from-native-evaluation-logs). |
 | A published `benchflip/1` file | Run `python -m benchflip review packet.json` or `node review/check.cjs packet.json`. |
 | An aligned binary table | Use the owner workflow below. |
 | Graded scores or protected rows | Use the [full-table auditor](Reference.md). Its policy and exit codes differ. |
@@ -13,6 +14,35 @@ Use BenchFlip after scoring. It reads completed results locally. No model calls,
 ## Install or use the checkout
 
 From the repository root, `python -m benchflip --version` runs the checkout directly. To install the CLI in a clean virtual environment, run `python -m pip install .`. This builds from source and may fetch build tools. Use the existing interpreter and checkout for an offline run. Record the full Git commit you reviewed alongside the version.
+
+## From native evaluation logs
+
+These are local BenchFlip readers for completed runs. The evaluation frameworks need no patch. Only use trusted files. Choose the revision, complete task list, grouping and budget before looking at outcomes. Create a UTF-8 CSV with the header `task,group` and one row per expected ID. Use the actual IDs in the logs. Check this roster against the dataset separately. An item missing from both runs and the roster cannot be detected here.
+
+### lm-evaluation-harness
+
+Use the [per-sample export](https://github.com/EleutherAI/lm-evaluation-harness/blob/65a25f43a712bceced763bcb2a1e31e16936253f/docs/interface.md) from `--log_samples`. Pass each JSONL file with the matching summary JSON. Preserve sample order within each export for the native digest. The roster keys are decimal doc_id values. Choose an available binary mean and filter.
+
+```sh
+python -m benchflip ingest-lm roster.csv --task gsm8k_local --metric exact_match --filter strict-match --run A samples-a.jsonl results-a.json --run B samples-b.jsonl results-b.json --budget 2 -o counts.json
+```
+
+The reader checks effective size, filter coverage, ordered input digest, target and document hashes, task configuration and reported means. It supports limited runs only on the explicit effective roster. The native digest does not bind grades or prove model identity. A substitution preserving both inputs and reported means can escape detection.
+
+### Inspect AI
+
+Use [saved Inspect logs](https://inspect.aisi.org.uk/eval-logs.html) in version 2 JSON or .eval format. Supply a named scorer with default scalar accuracy. The reader accepts a single epoch with text inputs and C/I or 0/1 grades. It compares task version, scorer settings and per-ID input, choices and target fingerprints. It refuses incompatible formats, including v3. Limits are 128 MiB input, 32 MiB per archive member read and 512 MiB expanded archive size.
+
+```sh
+python -m benchflip ingest-inspect roster.csv --scorer match --run A a.eval --run B b.eval --budget 2 -o counts.json
+python -m benchflip review counts.json --markdown
+```
+
+For either reader, add `--mode ordered` to include the answers needed for a settled review. For a blind review, start with totals and keep the original logs private. The output contains chosen system and group labels, sizes, pass counts, the budget and any requested answers. Check for disclosure before sharing. The readers reject an initial tie, a changed roster or identifier reuse with different sample content. Output files must be new.
+
+### What was tested
+
+The [two public lm-eval runs](https://github.com/cadamcat/dual-radeon-vllm/tree/23c2beb2e200353fda84afa216c2cea2f7c579e9/benchmarks/vllm-54210-gsm8k/validate-20q) each scored 15/20 under both strict-match and flexible-extract. BenchFlip rejected the tied start. Two [Inspect fixtures](https://github.com/UKGovernmentBEIS/inspect_ai/tree/5795c46689666d72b9833e9e7142f8de56996947/tests/log/test_eval_log) gave matching one-item results in JSON and .eval at budget zero. These are compatibility checks. For an end-to-end comparison, [the synthetic CLI test](tests/test_ingest.py) builds matching six-task runs in both formats, changes their order and checks both the open and final packets. Neither upstream project has endorsed this integration.
 
 ## See why the overlap matters
 
