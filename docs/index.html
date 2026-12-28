@@ -3,268 +3,570 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f5">
 <title>BenchFlip · Can B overtake A?</title>
-<meta name="description" content="Two benchmarks. Identical group totals. Only one ranking can reverse. Try all 19 ways to remove up to two tasks.">
+<meta name="description" content="Change one hidden overlap in a six-task benchmark. Explore all 19 legal choices and see when removing two tasks reverses a ranking.">
 <style>
-:root{--ink:#112b36;--muted:#47616b;--green:#00695d;--rule:#d3dedd;--paper:#f6f8f6;--mint:#9aefce;--orange:#ffc186}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif}
-main,header,footer{margin:auto;width:min(1080px,92%)}
-header,footer,.line,nav,.brand,.legend,.actions,.score,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{height:74px;border-bottom:1px solid var(--rule)}
-.brand{font-size:21px;font-weight:780;letter-spacing:-.8px;gap:9px}
-nav,footer{font-size:14px;font-weight:620}
-nav{gap:24px}
-a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#8ba3a0}
-a:hover{color:var(--green);text-decoration-color:currentColor}
-button{color:inherit;cursor:pointer;background:none;font:inherit;font-weight:640;border:0;border-radius:8px;min-height:44px}
-button:focus-visible,a:focus-visible{outline:3px solid #337dda;outline-offset:3px}
-#language{font:600 14px ui-monospace,monospace;border:1px solid #b1c2c3;padding:0 12px;min-height:36px}
-#language:hover{background:#e2ece9}
-.kicker,.eyebrow,.group,.count,.label{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.35px}
-.kicker{margin:36px 0 7px;color:var(--green)}
-h1,h2,p{margin:0}
-h1{font-size:clamp(36px,4.2vw,58px);letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
-#intro{margin:13px 0 28px;color:var(--muted);max-width:790px;font-size:clamp(16px,1.5vw,19px)}
-.lab{display:grid;grid-template-columns:1.3fr 1fr;border:1px solid var(--rule);border-radius:18px;background:white;box-shadow:0 5px 16px #163c4410;min-width:0}
-.panel,aside{padding:clamp(20px,2.7vw,34px);min-width:0}
-h2{font-size:21px;letter-spacing:-.035em;line-height:1.25}
-.switch{display:flex;margin:14px 0 10px;padding:4px;background:#edf2f0;border-radius:11px;font-size:15px}
-.switch button{flex:1}
-.switch button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 5px #14232928}
-.switch button[aria-pressed=false]:hover{background:#e3ebe9}
-#explain,#rule,.legend{color:var(--muted);font-size:14px}
-#explain{min-height:3em}
-#groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:5px;border-top:2px solid #cfdbd9}
-.pair:nth-child(2){border-color:var(--green);color:var(--green)}
-.group{grid-column:span 2;margin:8px 0 3px;text-align:center;letter-spacing:.7px}
-[data-task]{display:grid;justify-items:center;gap:9px;padding:10px 0;background:#f8faf9;border:1px solid var(--rule);color:var(--ink);font:650 13px ui-monospace,Consolas,monospace;position:relative}
-[data-task]:hover:enabled{border-color:var(--green);background:#e8f4f1}
-[data-task][aria-pressed=true]{background:#fff1e8;border-color:#c25e28;color:#9e3f0e}
-[data-task][aria-pressed=true]::after{content:"";position:absolute;top:50%;width:115%;height:2px;background:#ab460e;transform:rotate(-60deg)}
-[data-task]:disabled{cursor:default;border-style:dashed;background:#f0f3f2;color:#657479}
-.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:white;border:1px solid #aebfbd;color:#536872;font:700 13px system-ui}
-.dot.pass{background:var(--green);border-color:var(--green);color:white}
-.dot:last-child.pass{background:#27587c;border-color:#27587c}
-.legend{justify-content:flex-start;gap:16px;flex-wrap:wrap;font-size:13px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.key{display:inline-block;width:11px;height:11px;border:1px solid #839695;border-radius:100%}
-.ka{background:var(--green);border-color:var(--green)}
-.kb{background:#27587c;border-color:#27587c}
-.line{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px;align-items:flex-start}
-.count{flex:none;color:var(--green);font-size:14px}
-aside{background:#102e39;color:#fff;border-radius:0 17px 17px 0;display:flex;flex-direction:column}
-.eyebrow{color:var(--mint)}
-#remaining{color:#c3d6db;font-size:14px}
-.score{gap:18px;justify-content:flex-start;margin:19px 0 14px}
-.name{font-size:21px;color:#c3d6db;font-weight:520}
-.value{font-size:68px;line-height:1;font-weight:650;letter-spacing:-3px;font-variant-numeric:tabular-nums}
-.dash{width:24px;height:3px;background:#73909a}
-#status{font-size:22px;letter-spacing:-.035em}
-#breakdown{display:flex;gap:6px;margin:20px 0 10px;height:24px}
-#breakdown span{flex:1;border-radius:3px;background:#799aa5}
-#breakdown .tie{background:var(--mint)}
-#breakdown .win{background:var(--orange)}
-#breakdown .active{outline:2px solid white;outline-offset:2px}
-.summary{display:flex;gap:5px 15px;flex-wrap:wrap;color:#daeaed;font-size:14px}
-.summary b{color:#fff;font-size:17px;padding-right:4px}
-.summary span:nth-child(2) b{color:var(--mint)}
-#wins{color:var(--orange)}
-#why{font-size:15px;color:#d4e5e8;margin:16px 0 22px}
-.actions{margin-top:auto}
-#example{background:var(--mint);color:#082e32;flex:1;padding:9px 14px}
-#example:hover{background:#c1ffe4}
-#reset{color:white;border:1px solid #6b8c96;padding:8px 15px}
-#reset:hover{background:#25434c}
-.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:26px 0}
-.lower h2{font-size:18px;margin-bottom:7px}
-.lower p{font-size:15px;color:var(--muted);max-width:60ch}
-.lower a{color:var(--green);font-weight:620}
-footer{padding:18px 0 30px;border-top:1px solid var(--rule);color:var(--muted);flex-wrap:wrap}
-@media(max-width:850px){
-.lab,.lower{grid-template-columns:1fr}
-.lab{max-width:640px;margin:auto}
-main,header,footer{width:min(640px,92%)}
-aside{border-radius:0 0 17px 17px}
-#explain{min-height:0}
-.kicker{margin-top:24px}
+:root {
+  --ink:#102f39; --slate:#51666c; --rule:#d3deda; --paper:#f6f7f5;
+  --teal:#126b5e; --tint:#e2f3ec; --mint:#91e1c7;
+  --mono:"Geist Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
 }
-@media(max-width:520px){
-header{height:58px}.brand{font-size:18px}nav{gap:13px}nav a:first-child{display:none}
-#intro{margin:10px 0 18px;font-size:15px}
-.panel,aside{padding:17px}h2{font-size:18px}#groups{gap:9px;margin:12px 0}
-.group{font-size:11px;letter-spacing:0}.legend{gap:9px}
-.switch button{font-size:14px}.line{margin-top:12px;padding-top:12px}.score{margin:10px 0;gap:14px}
-.value{font-size:51px}.actions{font-size:14px}#breakdown{gap:5px}
-#reset,#example{padding:8px}.summary{gap:4px 10px}.top{flex-wrap:wrap}
+* {box-sizing:border-box}
+body {
+  margin:0; color:var(--ink); background:var(--paper);
+  font:16px/1.5 "Geist","Satoshi","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-@media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}.dot{transition:background .2s}}
+header,main,footer {margin-inline:auto;width:min(1136px,92%)}
+h1,h2,p,ul {margin:0}
+h1,h2 {text-wrap:balance}
+h1 {font-size:clamp(37px,4.2vw,57px);line-height:1.06;letter-spacing:-.056em;font-weight:680}
+h2 {font-size:clamp(20px,2vw,24px);line-height:1.22;letter-spacing:-.036em;font-weight:660}
+p {max-width:65ch;text-wrap:pretty}
+button,a {color:inherit;touch-action:manipulation}
+a {text-decoration:none}
+a:hover {color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+button {
+  border:0;background:none;font:inherit;font-weight:620;border-radius:8px;padding:0;
+  cursor:pointer;min-height:44px;
+}
+button:disabled {cursor:default}
+button:focus-visible,a:focus-visible {outline:3px solid var(--teal);outline-offset:4px}
+aside :focus-visible {outline-color:var(--mint)}
+svg {flex:none;display:block;width:18px;height:18px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,nav,.wordmark,.row,.actions,.key,.links,footer,nav a,.links a,footer a,#reset,#language,#example {
+  display:flex;align-items:center;gap:8px
+}
+header,.row,.actions,footer {justify-content:space-between}
+header,footer {font-size:14px;font-weight:590}
+header {min-height:70px;border-bottom:1px solid var(--rule)}
+.wordmark {font-size:22px;line-height:1;letter-spacing:-1px;font-weight:730}
+.wordmark svg {width:33px;height:33px}
+nav {gap:26px}
+nav a,.links a,footer a,#language {min-height:40px}
+nav a svg,.links a svg,footer a svg {height:16px;width:16px}
+#language {font:600 14px var(--mono);border:1px solid #bfceca;padding:0 12px}
+#language:hover,#reset:enabled:hover {background:var(--tint)}
+.overline,.group,.small,.badge,#budget,#position {
+  font:600 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;
+}
+.overline {display:flex;align-items:center;gap:10px;color:var(--teal);margin-bottom:9px}
+.overline:before {content:"";width:22px;border-top:2px solid}
+.opening,.lab,.research {display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1fr)}
+.opening {padding:33px 0 27px;align-items:end}
+#intro {color:var(--slate);padding:0 0 2px 10px;max-width:49ch;font-size:clamp(15px,1.3vw,17px)}
+.lab {
+  background:#fff;border-radius:20px;
+  box-shadow:0 0 0 1px #d3ddda,0 17px 36px -24px #17383738;
+}
+.panel,aside {padding:clamp(23px,2.6vw,34px);display:flex;flex-direction:column;min-width:0}
+.switch {
+  margin:16px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:#edf1ef;border-radius:12px;padding:4px;
+}
+.switch button {display:flex;justify-content:center;align-items:center;padding:6px 10px;gap:9px;font-size:15px;line-height:1.25}
+.switch svg {width:24px;height:24px}
+.switch [aria-pressed=true] {background:white;box-shadow:0 2px 5px #0d373217,0 0 0 1px #ccdcd5;color:var(--teal)}
+.switch [aria-pressed=false]:hover {background:#e0e9e5}
+#explain,#rule,.key {font-size:14px;color:var(--slate)}
+#explain {min-height:3em}
+.matrix {display:grid;grid-template-columns:48px minmax(0,1fr);margin:13px 0 15px;gap:12px;--rh:37px;--cap:35px}
+#groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.group {
+  display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;
+  height:var(--cap);border-top:2px solid var(--rule);letter-spacing:.035em;color:var(--slate)
+}
+.group b {font-weight:600;letter-spacing:0}
+.pair:nth-child(2) .group {color:var(--teal);border-color:currentColor}
+.labels,[data-task] {display:grid;grid-template-rows:repeat(4,var(--rh));align-items:center;justify-items:center}
+.labels {align-self:end;padding-block:1px;font:650 16px var(--mono)}
+.labels span:first-child,.labels span:last-child {font:560 12px "Segoe UI",system-ui,sans-serif;color:var(--slate)}
+[data-task] {font:650 14px var(--mono);border:1px solid #d5e0dc;background:#f8faf9;position:relative}
+[data-task] .cell,.key i {
+  display:grid;place-items:center;border-radius:50%;width:25px;height:25px;
+  background:#fff;color:#718487;border:1px solid #c4d2d0;
+}
+[data-task] .pass,.key .pass {background:var(--teal);color:white;border-color:var(--teal)}
+[data-task] .pass svg,.key .pass svg {stroke-width:2.35}
+[data-task] .action {color:var(--teal);width:19px;height:19px}
+[data-task]:disabled {border-style:dashed;background:#f1f4f2}
+[data-task]:disabled .action {color:#6b7f82;width:16px;height:16px}
+[data-task][aria-pressed=true] {background:var(--tint);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+[data-task][aria-pressed=true] .number {text-decoration:line-through;text-decoration-thickness:2px}
+[data-task][aria-pressed=true] .cell {opacity:.42}
+[data-task][aria-pressed=true] .action {width:21px;height:21px}
+@media(hover:hover) {
+  [data-task]:enabled:hover {background:#e8f5ef;border-color:var(--teal)}
+}
+.key {gap:7px;font-size:13px}
+.key i {width:17px;height:17px}
+.key svg {width:13px;height:13px}
+#pass {margin-right:8px}
+#budget {letter-spacing:0;color:var(--teal);white-space:nowrap}
+#budget b {font-weight:700}
+.controls {padding-top:12px;margin-top:18px;border-top:1px solid var(--rule);gap:16px}
+#reset {justify-content:center;border:1px solid var(--rule);padding:0 14px;font-size:14px}
+#reset:disabled {color:#677c81;background:#f7f9f8}
+aside {background:var(--ink);color:#fff;border-radius:0 20px 20px 0}
+#now {display:flex;align-items:center;gap:10px;color:var(--mint)}
+#now:before {content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+#remaining,#position {color:#bed1d4;font:500 13px var(--mono);letter-spacing:0}
+.score {display:flex;align-items:center;gap:18px;margin:14px 0}
+.score strong {font:600 clamp(52px,5vw,72px)/1 var(--mono);letter-spacing:-.055em}
+.score .label {font:500 21px var(--mono);color:#c4d8db}
+.score .dash {display:block;height:2px;width:25px;background:#80a1a7}
+.score [data-winner] {color:var(--mint)}
+#status {font-size:24px;letter-spacing:-.03em}
+#why {color:#d1e1e3;font-size:15px;margin:7px 0 18px;min-height:3em}
+.distribution {border-top:1px solid #375662;margin-top:auto;padding:19px 0 23px}
+#universe {font-size:15px;letter-spacing:-.01em}
+#breakdown {display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:0;margin:6px -3px}
+#breakdown button {display:grid;place-items:center;min-width:0;position:relative;border-radius:3px}
+#breakdown button::before,.summary i {
+  content:"";background:#8aa7b0;border-radius:3px;
+}
+#breakdown button::before {display:block;width:74%;height:26px}
+#breakdown .tie::before,.summary .tie {
+  background:repeating-linear-gradient(135deg,#e7f2f3 0 2px,#67828c 2px 4px)
+}
+#breakdown .win::before,.summary .win {background:var(--mint)}
+#breakdown .active::before {outline:2px solid white;outline-offset:2px}
+#breakdown button:focus-visible {outline:2px dashed var(--mint);outline-offset:1px}
+.summary {display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#d7e5e8}
+.summary>span {display:inline-flex;align-items:center;gap:6px}
+.summary i {width:10px;height:10px;border-radius:2px;flex:none}
+.summary b {font:600 16px var(--mono);color:white}
+#wins {color:var(--mint)}
+#example {background:var(--mint);color:#112f33;justify-content:space-between;min-height:48px;padding:0 18px;font-size:16px}
+#example:hover {background:#b4efda}
+#example svg {width:22px;height:22px}
+.research {padding:42px 0 37px;align-items:start}
+.research h2 {font-size:clamp(23px,2.5vw,30px)}
+.research p:not(.overline) {color:var(--slate);max-width:51ch;margin-top:11px;font-size:15px}
+.research .story {padding-right:32px}
+.links {gap:20px;font-size:14px;font-weight:640;color:var(--teal);flex-wrap:wrap;margin-top:10px}
+.fig {padding:2px 0 0 10px}
+.fig ul {list-style:none;padding:0}
+.fig li {display:grid;grid-template-columns:10px 3ch 1fr;align-items:baseline;gap:12px;font-size:14px;padding:4px 0;line-height:1.35}
+.fig li i {width:10px;height:10px;border-radius:2px}
+.fig li b {font:600 15px var(--mono);text-align:right}
+.fig li:nth-child(3) {color:var(--teal);font-weight:630}
+.fig .track {display:flex;gap:3px;height:16px;margin:2px 0 12px}
+.track i {min-width:0;border-radius:3px}
+.fig i:nth-child(1),.fig li:nth-child(1) i {background:#90a7ad}
+.fig i:nth-child(2),.fig li:nth-child(2) i {background:var(--ink)}
+.fig i:nth-child(3),.fig li:nth-child(3) i {background:var(--teal)}
+.fig i:nth-child(4),.fig li:nth-child(4) i {background:repeating-linear-gradient(135deg,#baccc8 0 2px,#f5f7f7 2px 4px)}
+footer {border-top:1px solid var(--rule);padding:14px 0 22px;flex-wrap:wrap;color:var(--slate);font-weight:500}
+footer a {color:var(--teal);font-weight:620}
+[hidden] {display:none}
+@media(max-width:1023px) {
+  .opening,.lab,.research {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .matrix {grid-template-columns:42px 1fr;gap:6px}
+  #groups {gap:9px}
+  .group {font-size:11px}
+  .summary>span {gap:4px}
+  .switch button {font-size:14px;padding:5px;gap:5px}
+  #why {min-height:4.5em}
+}
+@media(max-width:879px) {
+  header,main,footer {width:min(640px,92%)}
+  .opening,.lab,.research {grid-template-columns:1fr}
+  .opening {gap:11px;padding:24px 0}
+  h1 {font-size:clamp(31px,7vw,43px)}
+  #intro {max-width:58ch;padding:0}
+  aside {border-radius:0 0 20px 20px}
+  .research {padding:30px 0 24px;gap:18px}
+  .research .story {padding-right:0}
+  .fig {padding:0}
+  .score {margin:9px 0}
+  #why {min-height:0}
+}
+@media(max-width:600px) {
+  header {min-height:56px}
+  .wordmark {font-size:19px;gap:6px}
+  .wordmark svg {width:27px}
+  nav {gap:14px}
+  nav a:first-child {display:none}
+  #language {min-height:34px;padding:0 9px}
+  .opening {padding:18px 0;gap:8px}
+  .overline {font-size:11px;letter-spacing:.065em;margin-bottom:6px}
+  #intro {font-size:14px}
+  .panel,aside {padding:18px}
+  .switch {margin:12px 0 9px}
+  .switch svg {width:19px}
+  #explain,#rule,.key {font-size:13px}
+  .matrix {--rh:31px;--cap:27px;margin:10px 0 12px;gap:6px;grid-template-columns:37px minmax(0,1fr)}
+  .pair {gap:4px}
+  #groups {gap:7px}
+  [data-task] .cell {width:22px;height:22px}
+  [data-task] .cell svg {width:15px;height:15px}
+  .labels span:last-child {font-size:11px}
+  .group {font-size:10px;letter-spacing:0}
+  #budget,.small {font-size:11px}
+  .controls {padding-top:10px;margin-top:12px;gap:9px}
+  #reset {font-size:13px;padding:0 9px;gap:5px}
+  #remaining {font-size:12px}
+  .score {gap:12px}
+  .score strong {font-size:46px}
+  #status {font-size:20px}
+  #why {font-size:14px;margin:6px 0 13px}
+  .distribution {padding:14px 0 16px}
+  .summary {gap:5px;font-size:12px}
+  .summary b {font-size:14px}
+  #breakdown {margin:4px -2px}
+  #breakdown button::before {height:22px;width:69%}
+  .links {gap:4px 16px}
+  footer {font-size:13px}
+}
+@media(max-width:374px) {
+  .panel,aside {padding:14px}
+  .switch svg,.summary i,#reset svg,#language svg {display:none}
+  .group {font-size:9px}
+  .key {gap:5px}
+  #pass {margin:0}
+  .labels {font-size:14px}
+  .matrix {grid-template-columns:33px minmax(0,1fr)}
+  [data-task] {font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  button,#breakdown button::before,#example svg,.cell {transition:transform .3s var(--ease),opacity .25s var(--ease)}
+  button:enabled:active {transform:scale(.97)}
+  #breakdown button:hover::before {transform:scaleY(1.24)}
+  #example:hover svg {transform:translateX(3px)}
+  #now:before {animation:pulse 3.5s ease-in-out infinite}
+  .score strong.changed {animation:roll .29s var(--ease)}
+  @keyframes pulse {50% {opacity:.56;transform:scale(.8)}}
+  @keyframes roll {from {opacity:.45;transform:translateY(6px)}}
+}
+@media(forced-colors:active) {
+  button,#breakdown button::before {border:1px solid ButtonText}
+  [aria-pressed=true] {outline:2px solid Highlight}
+  #breakdown .active::before {outline:2px solid Highlight}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="yes" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="omit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1.2 7M3.5 4v6h6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
 <header>
-<div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#27587c" d="M3 7h6l14 18h6"/><path stroke="#00695d" d="M3 25h6L23 7h6m-5-5 5 5-5 5"/></svg>BenchFlip</div>
-<nav><a id="challenge" href="https://github.com/alebgl77/benchflip/issues/8"></a><a href="https://github.com/alebgl77/benchflip">GitHub ↗</a><button id="language">FR</button></nav>
+  <div class="wordmark">
+    <svg aria-hidden="true" viewBox="0 0 32 32">
+      <path d="M3 7h5c6 0 10 18 16 18h5" style="stroke-width:3.5"/>
+      <path d="M3 25h5c6 0 10-18 16-18h5m-5-5 5 5-5 5" style="stroke:var(--teal);stroke-width:3.5"/>
+    </svg>BenchFlip
+  </div>
+  <nav>
+    <a id="challenge" href="https://github.com/alebgl77/benchflip/issues/8">Open challenge</a>
+    <a href="https://github.com/alebgl77/benchflip">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+    <button id="language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span id="langLabel">FR</span>
+    </button>
+  </nav>
 </header>
 <main>
-<p class="kicker" id="kicker"></p>
-<h1 id="title">Can B overtake A?</h1>
-<p id="intro"></p>
-<noscript>Enable JavaScript to try the six tasks, or <a href="https://github.com/alebgl77/benchflip/blob/main/review/CHALLENGE.md">run the challenge on paper</a>.</noscript>
-<section class="lab" aria-labelledby="title">
-<div class="panel">
-<h2 id="question"></h2>
-<div class="switch" role="group" aria-labelledby="question">
-<button id="same" aria-pressed="true"></button><button id="different" aria-pressed="false"></button>
-</div>
-<p id="explain"></p>
-<div id="groups"></div>
-<div class="legend"><span><i class="key ka"></i><span id="passA"></span></span><span><i class="key kb"></i><span id="passB"></span></span><span><i class="key"></i><span id="miss"></span></span></div>
-<div class="line"><p id="rule"></p><span class="count" id="budget"></span></div>
-</div>
-<aside aria-labelledby="now">
-<div class="top"><div class="eyebrow" id="now"></div><span id="remaining"></span></div>
-<div aria-live="polite" aria-atomic="true">
-<div class="score"><span class="name">A</span><strong class="value" id="a"></strong><i class="dash"></i><span class="name">B</span><strong class="value" id="b"></strong></div>
-<h2 id="status"></h2>
-</div>
-<div id="breakdown" aria-hidden="true"></div>
-<div class="summary">
-<span><b id="leads"></b><span id="aheadA"></span></span>
-<span><b id="ties"></b><span id="even"></span></span>
-<span><b id="wins"></b><span id="aheadB"></span></span>
-</div>
-<p id="why"></p>
-<div class="actions"><button id="example"></button><button id="reset"></button></div>
-</aside>
-</section>
-<section class="lower">
-<div><h2 id="totals"></h2><p id="counts"></p></div>
-<div><h2 id="next"></h2><p><a id="study" href="https://github.com/alebgl77/benchflip/blob/main/research/STUDY.md"></a> · <a id="paper" href="https://github.com/alebgl77/benchflip/blob/main/research/benchflip.pdf"></a></p></div>
-</section>
+  <div class="opening">
+    <div><p id="kicker" class="overline"></p><h1 id="title">Can B overtake A?</h1></div>
+    <p id="intro"></p>
+  </div>
+  <noscript>Enable JavaScript to try the six tasks or <a href="https://github.com/alebgl77/benchflip/blob/main/review/CHALLENGE.md">run the challenge on paper</a>.</noscript>
+  <section class="lab" aria-labelledby="title" hidden>
+    <div class="panel">
+      <h2 id="question"></h2>
+      <div class="switch" role="group" aria-labelledby="question">
+        <button id="same" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/><path d="M12 7v10" opacity=".55"/></svg>
+          <span id="sameText"></span>
+        </button>
+        <button id="different" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="12" r="4.5"/><circle cx="18" cy="12" r="4.5"/></svg>
+          <span id="differentText"></span>
+        </button>
+      </div>
+      <p id="explain"></p>
+      <div class="matrix">
+        <div class="labels" aria-hidden="true"><span id="task"></span><span>A</span><span>B</span><span id="omitLabel"></span></div>
+        <div id="groups" role="group" aria-describedby="rule" aria-labelledby="omitLabel"></div>
+      </div>
+      <div class="row">
+        <div class="key">
+          <i class="pass"><svg aria-hidden="true"><use href="#yes"/></svg></i><span id="pass"></span>
+          <i><svg aria-hidden="true"><use href="#no"/></svg></i><span id="fail"></span>
+        </div>
+        <span id="budget"></span>
+      </div>
+      <div class="actions controls">
+        <p id="rule"></p>
+        <button id="reset"><svg aria-hidden="true"><use href="#undo"/></svg><span id="resetText"></span></button>
+      </div>
+    </div>
+    <aside aria-labelledby="now">
+      <div class="row"><span id="now" class="small"></span><span id="remaining"></span></div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="score">
+          <span class="label">A</span><strong id="a"></strong>
+          <i class="dash"></i>
+          <span class="label">B</span><strong id="b"></strong>
+        </div>
+        <h2 id="status"></h2>
+        <p id="why"></p>
+      </div>
+      <div class="distribution">
+        <div class="row"><h2 id="universe"></h2><span id="position"></span></div>
+        <div id="breakdown" role="group" aria-labelledby="universe"></div>
+        <div class="summary">
+          <span><i></i><b id="leads"></b> <span id="aheadA"></span></span>
+          <span><i class="tie"></i><b id="ties"></b> <span id="even"></span></span>
+          <span><i class="win"></i><b id="wins"></b> <span id="aheadB"></span></span>
+        </div>
+      </div>
+      <button id="example"><span id="exampleText"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </aside>
+  </section>
+  <section class="research" aria-labelledby="finding">
+    <div class="story">
+      <p class="overline" id="studyLabel"></p>
+      <h2 id="finding">606 pairs, one point apart</h2>
+      <p id="context"></p>
+      <div class="links">
+        <a href="https://github.com/alebgl77/benchflip/blob/main/research/STUDY.md"><span id="study">Read the study</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/alebgl77/benchflip/blob/main/research/benchflip.pdf"><span id="paper">Research note (PDF)</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="track" aria-hidden="true"></div>
+      <ul>
+        <li><i></i><b>150</b><span id="never"></span></li>
+        <li><i></i><b>66</b><span id="known"></span></li>
+        <li><i></i><b>321</b><span id="uncounted"></span></li>
+        <li><i></i><b>69</b><span id="open"></span></li>
+      </ul>
+    </div>
+  </section>
 </main>
-<footer><span id="local"></span><a id="blind" href="https://github.com/alebgl77/benchflip/issues/8"></a></footer>
+<footer>
+  <span id="local"></span>
+  <a href="https://github.com/alebgl77/benchflip/issues/8"><span id="blind">Try the blind challenge</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+</footer>
 <script>
 'use strict'
 const $ = id => document.getElementById(id)
 const words = {
   en: {
-    title:'Can B overtake A?', kicker:'Ranking audit   /   Six synthetic tasks',
-    intro:'A leads 4 to 3. Remove up to two tasks from both scores, at most one per group. A tie doesn’t count. Just one detail decides whether B can win.',
-    question:'Which task did they pass in group 2?', same:'The same task', different:'Different tasks',
-    shared:'Both passed task 03. Only task 01 is a win for A alone. Try removing it.',
-    split:'A passed task 03 and B passed 04. Now A has two solo wins in different groups.',
-    passA:'A passed',passB:'B passed',miss:'Failed',rule:'Select a task to remove it for both systems. Select it again to restore it.',
-    now:'Live score', left:'tasks left', aheadA:'A leads',even:'ties',aheadB:'B leads',tie:'It’s a tie',overtake:'B takes the lead',
-    stable:'Across all 19 allowed choices, including no removal, the best B can do is tie. Switch to different tasks to see what changes.',
-    fragile:'Only one of the 19 choices puts B ahead. Remove the two tasks that A alone passed. Each bar represents a choice, not a probability.',
-    showTie:'Show a tie',showWin:'Show the reversal',reset:'Reset',
-    totals:'Identical totals, opposite verdicts',counts:'Group scores stay at 1–0, 1–1 and 2–2. The public totals hide whether A and B passed the same task in group 2. One yes or no answer settles it.',
-    next:'Check the archived runs',study:'Read the study',paper:'Research note (PDF)',
-    challenge:'Open challenge',blind:'Try the blind challenge ↗',local:'Synthetic data · Runs in your browser',
-    group:'Group',task:'Task',pass:'pass',fail:'fail',language:'FR'
+    kicker:'Ranking audit / Six synthetic tasks', title:'Can B overtake A?',
+    intro:'A leads 4 to 3. Remove up to two tasks from both systems, at most one per group. B must finish strictly ahead.',
+    question:'Which task did they pass in group 2?', sameText:'The same task', differentText:'Different tasks',
+    shared:'Both passed task 03. Switch to different tasks and watch the scores in each group stay the same.',
+    split:'A passed task 03 and B passed 04. Group 2 still shows one pass each, but now A has two solo wins across the table.',
+    group:'Group', task:'Task', omitLabel:'Omit', pass:'Pass', fail:'Fail', resetText:'Reset', removed:'Removed', undo:'Restore',
+    choose:'Select a column to remove that task for both systems.',
+    oneLeft:'One more task allowed in another group. Select again to restore.',
+    full:'Both slots used. Select a removed task to restore it.',
+    now:'Live score', left:'tasks left', aheadA:'A leads', even:'Ties', aheadB:'B leads', tie:'It’s a tie', overtake:'B takes the lead',
+    stable:'Only task 01 gives A a point that B missed. Removing it can bring B level, but B cannot win.',
+    fragile:'Only one choice puts B ahead. Look for the two tasks A passed and B missed in different groups.',
+    reversal:'Removing 01 and 03 costs A two points. B keeps all three. This is the only reversal.',
+    tied:'The gap is gone. A tie still doesn’t put B ahead.',
+    universe:'Explore all 19 choices', restoreAll:'No removals', showTie:'Show a tie', showWin:'Show the reversal',
+    studyLabel:'HAL / Exploratory analysis', finding:'606 pairs, one point apart',
+    context:'Across nine agent benchmarks, totals in ten groups settled 537 comparisons under the two-task rule. In 321 of those, a reversal was possible but the totals hid how many task pairs could cause it.',
+    never:'Reversal impossible', known:'Reversal possible, exact count known', uncounted:'Reversal possible, count unknown', open:'Whether a reversal is possible remains open',
+    study:'Read the study', paper:'Research note (PDF)', challenge:'Open challenge', blind:'Try the blind challenge',
+    local:'The six tasks are synthetic. All calculations run locally.', langLabel:'FR', switchTo:'Français'
   },
   fr: {
-    title:'B peut-il dépasser A ?',kicker:'Audit du classement   /   Six tâches fictives',
-    intro:'A mène 4 à 3. Retirez les mêmes tâches aux deux systèmes, deux au maximum et une seule par groupe. Une égalité ne suffit pas. Un détail change tout.',
-    question:'Dans le groupe 2, quelle tâche ont-ils réussie ?',same:'La même tâche',different:'Deux tâches différentes',
-    shared:'Les deux ont réussi la tâche 03. Seule la tâche 01 donne un point à A sans en donner à B. Essayez de la retirer.',
-    split:'A a réussi la tâche 03 et B la tâche 04. A a donc deux réussites exclusives dans deux groupes différents.',
-    passA:'A réussit',passB:'B réussit',miss:'Échec',rule:'Sélectionnez une tâche pour la retirer aux deux systèmes. Sélectionnez-la à nouveau pour la rétablir.',
-    now:'Score actuel',left:'tâches restantes',aheadA:'A devant',even:'égalités',aheadB:'B devant',tie:'Égalité',overtake:'B passe devant',
-    stable:'Sur les 19 choix autorisés, y compris ne rien retirer, B peut au mieux égaler A. Passez à deux tâches différentes pour voir ce qui change.',
-    fragile:'Un seul des 19 choix donne la victoire à B. Retirez les deux tâches que seul A a réussies. Chaque barre représente un choix, sans indiquer sa probabilité.',
-    showTie:'Voir une égalité',showWin:'Voir l’inversion',reset:'Réinitialiser',
-    totals:'Mêmes totaux, verdicts opposés',counts:'Les groupes affichent toujours 1–0, 1–1 et 2–2. Ces totaux cachent une information. Les deux systèmes ont-ils réussi la même tâche dans le groupe 2 ? La réponse suffit pour trancher.',
-    next:'Vérifiez les résultats archivés',study:'Lire l’étude',paper:'Note de recherche (PDF)',
-    challenge:'Défi ouvert',blind:'Relever le défi à l’aveugle ↗',local:'Données fictives · Calcul dans le navigateur',
-    group:'Groupe',task:'Tâche',pass:'réussite',fail:'échec',language:'EN'
+    kicker:'Audit du classement / Six tâches fictives', title:'B peut-il dépasser A ?',
+    intro:'A mène 4 à 3. Retirez aux deux systèmes jusqu’à deux tâches, une seule par groupe. Pour gagner, B doit finir devant A.',
+    question:'Dans le groupe 2, qu’ont-ils réussi ?', sameText:'La même tâche', differentText:'Deux tâches différentes',
+    shared:'Les deux ont réussi la tâche 03. Passez à deux tâches différentes et observez les totaux de chaque groupe.',
+    split:'A a réussi la tâche 03 et B la tâche 04. Le groupe 2 reste à un point partout, mais deux tâches donnent désormais un point à A seul.',
+    group:'Groupe', task:'Tâche', omitLabel:'Retirer', pass:'Réussite', fail:'Échec', resetText:'Réinitialiser', removed:'Retraits', undo:'Rétablir',
+    choose:'Sélectionnez une colonne pour retirer la tâche aux deux systèmes.',
+    oneLeft:'Un retrait reste possible dans un autre groupe. Touchez à nouveau pour annuler.',
+    full:'Limite atteinte. Sélectionnez une tâche retirée pour la rétablir.',
+    now:'Score actuel', left:'tâches restantes', aheadA:'A devant', even:'Égalités', aheadB:'B devant', tie:'Égalité', overtake:'B passe devant',
+    stable:'Seule la tâche 01 donne un point à A sans en donner à B. La retirer permet au mieux une égalité.',
+    fragile:'Un seul choix donne la victoire à B. Cherchez les deux tâches que seul A a réussies, dans deux groupes différents.',
+    reversal:'Sans les tâches 01 et 03, A perd deux points et B garde ses trois points. C’est la seule inversion.',
+    tied:'L’écart a disparu. Une égalité ne suffit pas à B pour gagner.',
+    universe:'Explorer les 19 choix', restoreAll:'Aucun retrait', showTie:'Voir une égalité', showWin:'Voir l’inversion',
+    studyLabel:'HAL / Analyse exploratoire', finding:'606 duels à un point d’écart',
+    context:'Sur neuf benchmarks d’agents, les totaux de dix groupes tranchent 537 duels avec la même règle de retrait. Dans 321 cas, l’inversion est possible mais le nombre de paires de tâches qui la provoquent reste inconnu.',
+    never:'Inversion impossible', known:'Inversion possible, nombre exact connu', uncounted:'Inversion possible, nombre inconnu', open:'Possibilité d’inversion encore indéterminée',
+    study:'Lire l’étude', paper:'Note de recherche (PDF)', challenge:'Défi ouvert', blind:'Relever le défi à l’aveugle',
+    local:'Les six tâches sont fictives. Le calcul reste local.', langLabel:'EN', switchTo:'English'
   }
 }
-let lang = 'en', split = false, removed = 0
+
 const A = [1,0,1,0,1,1]
-const tasks = A.map((_,i) => {
-  if (i%2 === 0) {
-    const group = document.createElement('div')
-    group.className = 'pair'
-    const title = document.createElement('div')
-    title.className = 'group'
-    group.append(title)
-    $('groups').append(group)
-  }
-  const button = document.createElement('button')
-  button.dataset.task = String(i+1)
-  button.onclick = () => {removed ^= 1<<i; render()}
-  $('groups').lastElementChild.append(button)
-  return button
-})
-// A two-bit block is one group. Test all 64 possible masks, including zero.
-const bits = n => n.toString(2).split('1').length-1
-const choices = Array.from({length:64},(_,i)=>i).filter(mask =>
-  bits(mask)<=2 && [3,12,48].every(pair => (mask & pair)!==pair))
+const rivals = {same:[0,0,1,0,1,1], different:[0,0,0,1,1,1]}
+const pad = n => String(n).padStart(2,'0')
+const bit = i => 1 << i
+const bits = mask => mask.toString(2).split('1').length-1
+const selected = (mask,i) => Boolean(mask & bit(i))
+const score = (column,mask) => column.reduce((n,x,i)=>n+(selected(mask,i)?0:x),0)
+const ids = mask => A.flatMap((_,i)=>selected(mask,i)?[pad(i+1)]:[]).join(' + ')
+
+// Each two-bit block is a group. Order the empty, one- and two-task choices in turn.
+const choices = Array.from({length:64},(_,i)=>i)
+  .filter(mask=>bits(mask)<=2 && [3,12,48].every(pair=>(mask & pair)!==pair))
+  .sort((x,y)=>bits(x)-bits(y)||x-y)
 function cases(B) {
-  const score = (column,mask) => column.reduce((n,x,i)=> n+((mask & (1<<i)) ? 0 : x),0)
   return choices.map(mask=>{
     const a=score(A,mask), b=score(B,mask)
     return {mask,a,b,result:b>a?'win':a===b?'tie':'lead'}
   })
 }
-function render() {
-  const w = words[lang]
-  const B = split ? [0,0,0,1,1,1] : [0,0,1,0,1,1]
-  const all = cases(B)
-  const current = all.find(x=>x.mask===removed)
-  const total = result => all.filter(x=>x.result===result).length
-  document.documentElement.lang = lang
-  document.title = 'BenchFlip · '+w.title
-  for (const [id,label] of Object.entries(w)) if ($(id)) $(id).textContent=label
-  $('language').lang = lang==='en'?'fr':'en'
-  $('same').setAttribute('aria-pressed',String(!split))
-  $('different').setAttribute('aria-pressed',String(split))
-  $('explain').textContent = split?w.split:w.shared
-  tasks.forEach((button,i)=>{
-    const bit=1<<i
-    const name=String(i+1).padStart(2,'0')
-    const group=w.group+' '+(1+Math.floor(i/2))
-    const result=x=>x?w.pass:w.fail
-    button.parentElement.firstElementChild.textContent=group
-    button.disabled=!choices.includes(removed ^ bit)
-    button.setAttribute('aria-pressed',String(Boolean(removed & bit)))
-    button.setAttribute('aria-label',[group,w.task+' '+name,'A '+result(A[i]),'B '+result(B[i])].join(', '))
-    button.textContent=name
-    for (const [label,pass] of [['A',A[i]],['B',B[i]]]) {
-      const dot=document.createElement('span')
-      dot.className=pass?'dot pass':'dot'
-      dot.textContent=pass?label:'–'
-      button.append(dot)
+const tables = {same:cases(rivals.same), different:cases(rivals.different)}
+let lang = 'en', mode = 'same', removed = 0
+
+function elem(tag,cls,parent) {
+  const node=document.createElement(tag)
+  node.className=cls
+  parent.append(node)
+  return node
+}
+function icon(parent,name,cls='') {
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg')
+  svg.setAttribute('class',cls)
+  svg.setAttribute('aria-hidden','true')
+  const use=document.createElementNS(ns,'use')
+  use.setAttribute('href','#'+name)
+  svg.append(use)
+  parent.append(svg)
+  return use
+}
+function select(mask) {
+  if (!choices.includes(mask)) return
+  removed=mask
+  render()
+}
+const tasks=A.map((pass,i)=>{
+  if (i%2===0) {
+    const pair=elem('div','pair',$('groups'))
+    const group=elem('div','group',pair)
+    elem('span','',group)
+    elem('b','',group)
+  }
+  const button=elem('button','',$('groups').lastElementChild)
+  button.dataset.task=String(i+1)
+  button.onclick=()=>select(removed ^ bit(i))
+  elem('span','number',button).textContent=pad(i+1)
+  icon(elem('span',pass?'cell pass':'cell',button),pass?'yes':'no')
+  const cell=elem('span','cell',button)
+  const bIcon=icon(cell,'no')
+  const action=icon(button,'omit','action')
+  return {button,cell,bIcon,action}
+})
+const bars=choices.map((mask,i)=>{
+  const button=elem('button','',$('breakdown'))
+  button.onclick=()=>select(mask)
+  button.onkeydown=event=>{
+    const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:choices.length-1}[event.key]
+    if (!Number.isInteger(next)) return
+    event.preventDefault()
+    const index=(next+choices.length)%choices.length
+    select(choices[index])
+    bars[index].focus()
+  }
+  return button
+})
+// Use the printed counts as the single source of the exploratory figure.
+for (const count of document.querySelectorAll('.fig li b')) {
+  const piece=elem('i','',document.querySelector('.track'))
+  piece.style.flex=String(Number(count.textContent))
+}
+function renderTable(w,B) {
+  tasks.forEach(({button,cell,bIcon,action},i)=>{
+    const belongs=w.group+' '+(1+Math.floor(i/2))
+    if (i%2===0) {
+      const header=button.parentElement.firstElementChild
+      header.firstElementChild.textContent=belongs
+      header.lastElementChild.textContent=(A[i]+A[i+1])+'–'+(B[i]+B[i+1])
     }
+    const omitted=selected(removed,i)
+    button.disabled=!choices.includes(removed ^ bit(i))
+    button.setAttribute('aria-pressed',String(omitted))
+    const label=[belongs,w.task+' '+pad(i+1),'A '+(A[i]?w.pass:w.fail),'B '+(B[i]?w.pass:w.fail)]
+    if (!button.disabled) label.push(omitted?w.undo:w.omitLabel)
+    button.setAttribute('aria-label',label.join(', '))
+    cell.className=B[i]?'cell pass':'cell'
+    bIcon.setAttribute('href',B[i]?'#yes':'#no')
+    action.setAttribute('href',omitted?'#undo':button.disabled?'#lock':'#omit')
   })
-  $('a').textContent=current.a
-  $('b').textContent=current.b
-  $('status').textContent= current.result==='lead'?w.aheadA:current.result==='win'?w.overtake:w.tie
-  $('remaining').textContent=(6-bits(removed))+' '+w.left
-  $('budget').textContent=bits(removed)+' / 2'
+  const n=bits(removed)
+  $('budget').textContent=w.removed+' '+n+' / 2'
+  $('rule').textContent=[w.choose,w.oneLeft,w.full][n]
+  $('remaining').textContent=(6-n)+' '+w.left
+  $('reset').disabled=n===0
+}
+function renderOutcome(w,current,all) {
+  const {a,b,result}=current
+  for (const key of ['a','b']) {
+    const value=$(key)
+    const fresh=String(current[key])
+    if (value.textContent!==fresh) {
+      value.textContent=fresh
+      value.classList.add('changed')
+    }
+    value.toggleAttribute('data-winner',key==='a'?a>b:b>a)
+  }
+  $('status').textContent={lead:w.aheadA,tie:w.tie,win:w.overtake}[result]
+  const total=key=>all.filter(x=>x.result===key).length
+  const canWin=total('win')>0
+  $('why').textContent=result==='win'?w.reversal:result==='tie'?w.tied:canWin?w.fragile:w.stable
+  $('exampleText').textContent=canWin?w.showWin:w.showTie
+  $('example').onclick=()=>select(all.find(x=>x.result===(canWin?'win':'tie')).mask)
   $('leads').textContent=total('lead')
   $('ties').textContent=total('tie')
   $('wins').textContent=total('win')
-  $('breakdown').replaceChildren(...all.map(x=>{
-    const bar=document.createElement('span')
-    bar.className=x.result+(x===current?' active':'')
-    return bar
-  }))
-  const canWin=total('win')>0
-  $('why').textContent=canWin?w.fragile:w.stable
-  $('example').textContent=canWin?w.showWin:w.showTie
-  $('example').onclick=()=>{
-    removed=all.find(x=>x.result===(canWin?'win':'tie')).mask
-    render()
-  }
+  $('position').textContent=pad(choices.indexOf(removed)+1)+' / '+choices.length
+  bars.forEach((button,i)=>{
+    const x=all[i]
+    const active=x===current
+    button.className=x.result+(active?' active':'')
+    button.tabIndex=active?0:-1
+    button.setAttribute('aria-pressed',String(active))
+    button.title=(x.mask?w.omitLabel+' '+ids(x.mask):w.restoreAll)+' · A '+x.a+' / B '+x.b
+    button.setAttribute('aria-label',button.title)
+  })
 }
-$('language').onclick=()=>{lang=lang==='en'?'fr':'en';render()}
-$('reset').onclick=()=>{removed=0;render()}
-for(const id of ['same','different']) $(id).onclick=()=>{split=id==='different';removed=0;render()}
-render()
+function render() {
+  const w=words[lang]
+  const all=tables[mode]
+  for (const id of ['same','different']) $(id).setAttribute('aria-pressed',String(mode===id))
+  $('explain').textContent=mode==='same'?w.shared:w.split
+  renderTable(w,rivals[mode])
+  renderOutcome(w,all[choices.indexOf(removed)],all)
+}
+function translate() {
+  const w=words[lang]
+  document.documentElement.lang=lang
+  document.title='BenchFlip · '+w.title
+  for (const [id,label] of Object.entries(w)) if ($(id)) $(id).textContent=label
+  $('language').lang=lang==='en'?'fr':'en'
+  $('language').title=w.switchTo
+  render()
+}
+for (const id of ['a','b']) $(id).onanimationend=()=>$(id).classList.remove('changed')
+for (const id of ['same','different']) $(id).onclick=()=>{
+  if (id!==mode) {mode=id; select(0)}
+}
+$('language').onclick=()=>{lang=lang==='en'?'fr':'en'; translate()}
+$('reset').onclick=()=>select(0)
+translate()
+document.querySelector('.lab').hidden=false
 </script>
 </body>
 </html>
