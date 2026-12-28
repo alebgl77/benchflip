@@ -1,0 +1,123 @@
+{
+  "fixed": [
+    "astropy__astropy-13033",
+    "matplotlib__matplotlib-20826",
+    "psf__requests-6028",
+    "pytest-dev__pytest-7490",
+    "scikit-learn__scikit-learn-26194",
+    "sympy__sympy-22456"
+  ],
+  "variants": [
+    {
+      "ticket": "django__django-12406",
+      "scores": [
+        378,
+        377,
+        377,
+        377,
+        361,
+        361,
+        355,
+        353,
+        347,
+        331,
+        280
+      ],
+      "winner": 0
+    },
+    {
+      "ticket": "django__django-11141",
+      "scores": [
+        377,
+        378,
+        377,
+        377,
+        361,
+        361,
+        355,
+        353,
+        347,
+        331,
+        280
+      ],
+      "winner": 1
+    },
+    {
+      "ticket": "django__django-16454",
+      "scores": [
+        377,
+        377,
+        378,
+        377,
+        361,
+        362,
+        355,
+        353,
+        348,
+        331,
+        280
+      ],
+      "winner": 2
+    },
+    {
+      "ticket": "django__django-10097",
+      "scores": [
+        377,
+        377,
+        377,
+        378,
+        361,
+        361,
+        355,
+        353,
+        347,
+        331,
+        280
+      ],
+      "winner": 3
+    }
+  ],
+  "full": [
+    384,
+    379,
+    379,
+    378,
+    364,
+    364,
+    357,
+    354,
+    350,
+    333,
+    281
+  ],
+  "core": [
+    377,
+    377,
+    377,
+    377,
+    361,
+    361,
+    355,
+    353,
+    347,
+    331,
+    280
+  ],
+  "maximum_core": 490,
+  "panel_size": 491,
+  "quotas": {
+    "astropy__astropy": 21,
+    "django__django": 228,
+    "matplotlib__matplotlib": 33,
+    "mwaskom__seaborn": 2,
+    "pallets__flask": 1,
+    "psf__requests": 7,
+    "pydata__xarray": 22,
+    "pylint-dev__pylint": 10,
+    "pytest-dev__pytest": 18,
+    "scikit-learn__scikit-learn": 31,
+    "sphinx-doc__sphinx": 44,
+    "sympy__sympy": 74
+  },
+  "display_candidates": 12
+}

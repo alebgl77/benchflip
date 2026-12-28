@@ -1,0 +1,974 @@
+{
+  "Verified": {
+    "full": {
+      "size": 500,
+      "matrix": [
+        [
+          0,
+          29,
+          30,
+          30,
+          39,
+          40,
+          38,
+          43,
+          49,
+          62,
+          115
+        ],
+        [
+          24,
+          0,
+          28,
+          33,
+          36,
+          37,
+          39,
+          45,
+          47,
+          58,
+          109
+        ],
+        [
+          25,
+          28,
+          0,
+          33,
+          41,
+          43,
+          42,
+          41,
+          49,
+          62,
+          111
+        ],
+        [
+          24,
+          32,
+          32,
+          0,
+          43,
+          43,
+          43,
+          45,
+          51,
+          61,
+          113
+        ],
+        [
+          19,
+          21,
+          26,
+          29,
+          0,
+          29,
+          34,
+          38,
+          37,
+          53,
+          101
+        ],
+        [
+          20,
+          22,
+          28,
+          29,
+          29,
+          0,
+          34,
+          42,
+          35,
+          55,
+          102
+        ],
+        [
+          11,
+          17,
+          20,
+          22,
+          27,
+          27,
+          0,
+          28,
+          31,
+          37,
+          89
+        ],
+        [
+          13,
+          20,
+          16,
+          21,
+          28,
+          32,
+          25,
+          0,
+          33,
+          43,
+          88
+        ],
+        [
+          15,
+          18,
+          20,
+          23,
+          23,
+          21,
+          24,
+          29,
+          0,
+          38,
+          91
+        ],
+        [
+          11,
+          12,
+          16,
+          16,
+          22,
+          24,
+          13,
+          22,
+          21,
+          0,
+          76
+        ],
+        [
+          12,
+          11,
+          13,
+          16,
+          18,
+          19,
+          13,
+          15,
+          22,
+          24,
+          0
+        ]
+      ],
+      "min_wins": 11,
+      "directions": 110,
+      "totals": [
+        384,
+        379,
+        379,
+        378,
+        364,
+        364,
+        357,
+        354,
+        350,
+        333,
+        281
+      ]
+    },
+    "panel": {
+      "search": {
+        "6": {
+          "pattern_sets": 0,
+          "subsets": 0,
+          "wide": 0,
+          "equal": {},
+          "wide_equal": {},
+          "nodes": 54978
+        },
+        "7": {
+          "pattern_sets": 1996,
+          "subsets": 2879,
+          "wide": 85,
+          "equal": {
+            "3": 137,
+            "4": 201,
+            "2": 13,
+            "5": 24
+          },
+          "wide_equal": {
+            "3": 10,
+            "4": 1,
+            "5": 1
+          },
+          "nodes": 539447
+        }
+      },
+      "minimum": 7,
+      "selected": [
+        "django__django-13925",
+        "matplotlib__matplotlib-25311",
+        "mwaskom__seaborn-3069",
+        "pytest-dev__pytest-7324",
+        "scikit-learn__scikit-learn-12682",
+        "sphinx-doc__sphinx-9281",
+        "sympy__sympy-19040"
+      ],
+      "equal": 5,
+      "scenarios": [
+        {
+          "kept": [
+            "mwaskom__seaborn-3069",
+            "pytest-dev__pytest-7324",
+            "scikit-learn__scikit-learn-12682",
+            "sphinx-doc__sphinx-9281",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            5,
+            3,
+            4,
+            3,
+            3,
+            4,
+            4,
+            3,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "matplotlib__matplotlib-25311",
+            "pytest-dev__pytest-7324",
+            "scikit-learn__scikit-learn-12682",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            3,
+            5,
+            3,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "kept": [
+            "matplotlib__matplotlib-25311",
+            "mwaskom__seaborn-3069",
+            "scikit-learn__scikit-learn-12682",
+            "sphinx-doc__sphinx-9281",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            4,
+            3,
+            5,
+            3,
+            4,
+            3,
+            4,
+            4,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "matplotlib__matplotlib-25311",
+            "pytest-dev__pytest-7324",
+            "scikit-learn__scikit-learn-12682",
+            "sphinx-doc__sphinx-9281"
+          ],
+          "scores": [
+            3,
+            4,
+            3,
+            5,
+            3,
+            4,
+            3,
+            3,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "matplotlib__matplotlib-25311",
+            "mwaskom__seaborn-3069",
+            "sphinx-doc__sphinx-9281",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            3,
+            3,
+            4,
+            3,
+            5,
+            3,
+            3,
+            4,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "pytest-dev__pytest-7324",
+            "scikit-learn__scikit-learn-12682",
+            "sphinx-doc__sphinx-9281",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            4,
+            4,
+            3,
+            4,
+            3,
+            5,
+            3,
+            3,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "kept": [
+            "matplotlib__matplotlib-25311",
+            "mwaskom__seaborn-3069",
+            "pytest-dev__pytest-7324",
+            "scikit-learn__scikit-learn-12682",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            5,
+            4,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "matplotlib__matplotlib-25311",
+            "mwaskom__seaborn-3069",
+            "scikit-learn__scikit-learn-12682",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            3,
+            4,
+            4,
+            3,
+            4,
+            3,
+            4,
+            5,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "mwaskom__seaborn-3069",
+            "pytest-dev__pytest-7324",
+            "scikit-learn__scikit-learn-12682",
+            "sympy__sympy-19040"
+          ],
+          "scores": [
+            4,
+            4,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            3,
+            3
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "matplotlib__matplotlib-25311",
+            "mwaskom__seaborn-3069",
+            "pytest-dev__pytest-7324",
+            "sphinx-doc__sphinx-9281"
+          ],
+          "scores": [
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            5,
+            4
+          ]
+        },
+        {
+          "kept": [
+            "django__django-13925",
+            "matplotlib__matplotlib-25311",
+            "mwaskom__seaborn-3069",
+            "scikit-learn__scikit-learn-12682",
+            "sphinx-doc__sphinx-9281"
+          ],
+          "scores": [
+            3,
+            3,
+            4,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "remaining": {
+        "size": 493,
+        "directions": 110,
+        "min_wins": 9
+      },
+      "other_projects": {
+        "size": 63,
+        "directions": 103
+      }
+    },
+    "rotation": {
+      "fixed": [
+        "astropy__astropy-13033",
+        "psf__requests-6028",
+        "pytest-dev__pytest-7490",
+        "scikit-learn__scikit-learn-14087",
+        "sympy__sympy-18211"
+      ],
+      "tie": [
+        379,
+        379,
+        379,
+        376,
+        363,
+        363,
+        355,
+        353,
+        350,
+        331,
+        281
+      ],
+      "scenarios": [
+        {
+          "target": 0,
+          "omit": "matplotlib__matplotlib-25311",
+          "scores": [
+            379,
+            378,
+            378,
+            375,
+            362,
+            363,
+            354,
+            352,
+            350,
+            330,
+            280
+          ]
+        },
+        {
+          "target": 1,
+          "omit": "matplotlib__matplotlib-20826",
+          "scores": [
+            378,
+            379,
+            378,
+            376,
+            362,
+            363,
+            355,
+            353,
+            350,
+            331,
+            281
+          ]
+        },
+        {
+          "target": 2,
+          "omit": "matplotlib__matplotlib-22871",
+          "scores": [
+            378,
+            378,
+            379,
+            375,
+            362,
+            362,
+            354,
+            353,
+            349,
+            330,
+            281
+          ]
+        }
+      ],
+      "minimum": 6,
+      "exactly_one_challenger": 1065363,
+      "total_subsets": 21057686727000,
+      "by_challenger": [
+        473304,
+        592059
+      ],
+      "patterns": {
+        "111": 338,
+        "100": 13,
+        "000": 80,
+        "101": 16,
+        "011": 13,
+        "110": 17,
+        "010": 11,
+        "001": 12
+      }
+    }
+  },
+  "Multilingual": {
+    "full": {
+      "size": 300,
+      "matrix": [
+        [
+          0,
+          28,
+          24,
+          27,
+          28,
+          33,
+          34,
+          34,
+          43,
+          59,
+          102
+        ],
+        [
+          26,
+          0,
+          21,
+          34,
+          29,
+          36,
+          39,
+          35,
+          43,
+          60,
+          105
+        ],
+        [
+          18,
+          17,
+          0,
+          24,
+          26,
+          31,
+          28,
+          35,
+          33,
+          52,
+          100
+        ],
+        [
+          18,
+          27,
+          21,
+          0,
+          31,
+          31,
+          27,
+          36,
+          40,
+          50,
+          99
+        ],
+        [
+          16,
+          19,
+          20,
+          28,
+          0,
+          35,
+          31,
+          26,
+          37,
+          49,
+          94
+        ],
+        [
+          17,
+          22,
+          21,
+          24,
+          31,
+          0,
+          30,
+          35,
+          31,
+          49,
+          90
+        ],
+        [
+          17,
+          24,
+          17,
+          19,
+          26,
+          29,
+          0,
+          31,
+          30,
+          42,
+          93
+        ],
+        [
+          16,
+          19,
+          23,
+          27,
+          20,
+          33,
+          30,
+          0,
+          39,
+          49,
+          94
+        ],
+        [
+          19,
+          21,
+          15,
+          25,
+          25,
+          23,
+          23,
+          33,
+          0,
+          45,
+          87
+        ],
+        [
+          18,
+          21,
+          17,
+          18,
+          20,
+          24,
+          18,
+          26,
+          28,
+          0,
+          75
+        ],
+        [
+          3,
+          8,
+          7,
+          9,
+          7,
+          7,
+          11,
+          13,
+          12,
+          17,
+          0
+        ]
+      ],
+      "min_wins": 3,
+      "directions": 110,
+      "totals": [
+        218,
+        216,
+        212,
+        209,
+        206,
+        202,
+        201,
+        200,
+        194,
+        177,
+        119
+      ]
+    },
+    "panel": {
+      "search": {
+        "6": {
+          "pattern_sets": 3,
+          "subsets": 3,
+          "wide": 3,
+          "equal": {
+            "3": 2
+          },
+          "wide_equal": {
+            "3": 2
+          },
+          "nodes": 29451
+        }
+      },
+      "minimum": 6,
+      "selected": [
+        "astral-sh__ruff-15356",
+        "briannesbitt__carbon-3005",
+        "fmtlib__fmt-3863",
+        "google__gson-1093",
+        "laravel__framework-46234",
+        "valkey-io__valkey-928"
+      ],
+      "equal": 3,
+      "scenarios": [
+        {
+          "kept": [
+            "fmtlib__fmt-3863",
+            "google__gson-1093",
+            "valkey-io__valkey-928"
+          ],
+          "scores": [
+            3,
+            1,
+            2,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "kept": [
+            "astral-sh__ruff-15356",
+            "briannesbitt__carbon-3005",
+            "valkey-io__valkey-928"
+          ],
+          "scores": [
+            1,
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "kept": [
+            "astral-sh__ruff-15356",
+            "google__gson-1093",
+            "valkey-io__valkey-928"
+          ],
+          "scores": [
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "kept": [
+            "astral-sh__ruff-15356",
+            "briannesbitt__carbon-3005",
+            "google__gson-1093"
+          ],
+          "scores": [
+            1,
+            2,
+            2,
+            3,
+            1,
+            2,
+            2,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "kept": [
+            "astral-sh__ruff-15356",
+            "fmtlib__fmt-3863",
+            "valkey-io__valkey-928"
+          ],
+          "scores": [
+            2,
+            2,
+            2,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "kept": [
+            "briannesbitt__carbon-3005",
+            "google__gson-1093",
+            "valkey-io__valkey-928"
+          ],
+          "scores": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            3,
+            2,
+            2,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "kept": [
+            "briannesbitt__carbon-3005",
+            "fmtlib__fmt-3863",
+            "google__gson-1093"
+          ],
+          "scores": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "kept": [
+            "briannesbitt__carbon-3005",
+            "laravel__framework-46234",
+            "valkey-io__valkey-928"
+          ],
+          "scores": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            2,
+            1,
+            3,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "kept": [
+            "astral-sh__ruff-15356",
+            "google__gson-1093",
+            "laravel__framework-46234"
+          ],
+          "scores": [
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "kept": [
+            "fmtlib__fmt-3863",
+            "google__gson-1093",
+            "laravel__framework-46234"
+          ],
+          "scores": [
+            2,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "kept": [
+            "google__gson-1093",
+            "laravel__framework-46234",
+            "valkey-io__valkey-928"
+          ],
+          "scores": [
+            2,
+            1,
+            2,
+            1,
+            1,
+            2,
+            1,
+            2,
+            2,
+            2,
+            3
+          ]
+        }
+      ],
+      "remaining": {
+        "size": 294,
+        "directions": 110,
+        "min_wins": 2
+      },
+      "other_projects": {
+        "size": 246,
+        "directions": 110
+      }
+    }
+  }
+}
