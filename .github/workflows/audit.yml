@@ -18,7 +18,7 @@ jobs:
           node review/check.cjs review/after.json
       - name: Check the reader, CSV auditor and original experiment in Chrome
         run: python3 -B tests/chrome.py "$RUNNER_TEMP/screenshots"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: chrome-layouts
