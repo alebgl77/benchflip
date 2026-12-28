@@ -1,0 +1,38 @@
+name: Set a blind six-task challenge
+description: Share only three pairs of pass counts. Keep your rows and verdict private until the prediction.
+title: "[Blind check] Six synthetic tasks"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Read the rules](https://github.com/alebgl77/benchflip/blob/main/review/CHALLENGE.md) first.
+        All three groups have two tasks. A leads B by exactly one pass overall. At least one group has counts 1,1.
+        Keep your six rows and the result of your 19-subset recount private. This issue is public. Use invented values only.
+  - type: input
+    id: group1
+    attributes:
+      label: g1 pass counts in A,B order
+      placeholder: "1,0"
+    validations:
+      required: true
+  - type: input
+    id: group2
+    attributes:
+      label: g2 pass counts in A,B order
+      placeholder: "1,1"
+    validations:
+      required: true
+  - type: input
+    id: group3
+    attributes:
+      label: g3 pass counts in A,B order
+      placeholder: "1,1"
+    validations:
+      required: true
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Before revealing anything
+      options:
+        - label: I made up the rows and privately recorded the outcome of all 19 choices before asking for a prediction.
+          required: true
