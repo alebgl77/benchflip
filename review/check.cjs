@@ -1,4 +1,4 @@
-/* Independent reviewer for one-ticket/1. The only input is the public report.
+/* Independent reviewer for benchflip/1. The only input is the public report.
  * The embedded checker uses no network, DOM, storage or model runtime.
  */
 const Verdict = (() => {
@@ -51,7 +51,7 @@ const Verdict = (() => {
 
   function check(packet) {
     record(packet, ['format', 'budget', 'systems', 'groups', 'answers'], 'report');
-    requireThat(packet.format === 'one-ticket/1', 'Unknown report format');
+    requireThat(packet.format === 'benchflip/1', 'Unknown report format');
     const {budget, systems, groups, answers} = packet;
     requireThat(Array.isArray(systems) && systems.length >= 2 && systems.length <= 256,
       'Expected 2 to 256 systems');

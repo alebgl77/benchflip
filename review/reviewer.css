@@ -26,24 +26,24 @@ h1{font-size:clamp(33px,4.4vw,51px);margin:11px 0}
 h2{font-size:clamp(24px,3.4vw,32px)}
 h3{font-size:23px}
 .hero p{color:var(--muted);max-width:860px;font-size:17px}
-.ticket{background:var(--green);color:white;display:grid;grid-template-columns:1.18fr 1fr;border-radius:15px;position:relative}
-.ticket>div{min-width:0;padding:clamp(18px,3.2vw,34px)}
-.ticket .left{border-right:2px dashed #84a694}
-.ticket .left:before,.ticket .left:after{content:"";position:absolute;background:var(--paper);width:22px;height:22px;border-radius:100%;left:calc(54.128% - 12px)}
-.ticket .left:before{top:-11px}.ticket .left:after{bottom:-11px}
-.ticket h2{margin:14px 0 18px;max-width:520px}
-.ticket .subtitle{color:#c6dbcd}
-.ticket p{color:#e1ece5;margin:10px 0 0}
+.verdict{background:var(--green);color:white;display:grid;grid-template-columns:1.18fr 1fr;border-radius:15px;position:relative}
+.verdict>div{min-width:0;padding:clamp(18px,3.2vw,34px)}
+.verdict .left{border-right:1px solid #679583}
+
+
+.verdict h2{margin:14px 0 18px;max-width:520px}
+.verdict .subtitle{color:#c6dbcd}
+.verdict p{color:#e1ece5;margin:10px 0 0}
 .pill{display:inline-block;border-radius:5px;font-weight:650;font-size:14px;padding:5px 10px;color:#153c31;background:var(--warm)}
 .vulnerable{background:var(--light)}.stable{background:#cfebf7}
-.ticket button{color:var(--ink);background:var(--light);border-color:var(--light);font-size:16px;padding:11px 16px}
-.ticket button:hover{background:white;border-color:white}
+.verdict button{color:var(--ink);background:var(--light);border-color:var(--light);font-size:16px;padding:11px 16px}
+.verdict button:hover{background:white;border-color:white}
 .flow{display:flex;gap:6px;margin:17px 0 10px;align-items:center;flex-wrap:wrap}
 .block{display:flex;justify-content:center;align-items:center;color:var(--green);height:35px;border-radius:5px;flex:1;min-width:23px;font:18px var(--mono);background:var(--light)}
 .free{background:transparent;border:1px dashed #e7c583;color:var(--warm)}
 .opening{background:var(--warm);font-weight:bold}
-.ticket .right{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.ticket .right p{font-size:clamp(18px,2.3vw,23px);line-height:1.32;letter-spacing:-.022em;font-weight:550;color:white;margin:11px 0 20px}
+.verdict .right{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.verdict .right p{font-size:clamp(18px,2.3vw,23px);line-height:1.32;letter-spacing:-.022em;font-weight:550;color:white;margin:11px 0 20px}
 .right small{color:#c6dbcd;display:block;margin-top:12px;font-size:12px}
 .actions{margin:18px 0 28px}
 .actions span{margin-left:auto}
@@ -74,5 +74,5 @@ tr.hot{background:#e3efdb}
 kbd,code{font:14px var(--mono)}
 input[type=number]{width:105px;background:#fff}
 .switches{margin-top:14px}
-@media(max-width:780px){.ticket{grid-template-columns:1fr}.ticket .left{border-right:none;border-bottom:2px dashed #84a694;position:relative}.ticket .left:before,.ticket .left:after{top:auto;bottom:-12px;left:-11px}.ticket .left:after{left:auto;right:-11px}.grid{grid-template-columns:1fr}.hero{padding-top:20px}.actions span{margin-left:0}.nav{padding:13px 0}nav button{padding:7px 8px}#open{margin-left:0}nav{gap:1px}.actions{gap:8px}.flow{gap:4px}.ticket h2{margin:10px 0}.block{min-width:17px}.source{font-size:12px}.ticket .right p{font-size:18px}.brand{font-size:20px}th,td{padding:8px;font-size:13px}}
-@media print{button,nav{display:none}.ticket{print-color-adjust:exact}.table{max-height:none;overflow:visible}details{break-inside:avoid}}
+@media(max-width:780px){.verdict{grid-template-columns:1fr}.verdict .left{border-right:none;border-bottom:1px solid #679583;position:relative}.grid{grid-template-columns:1fr}.hero{padding-top:20px}.actions span{margin-left:0}.nav{padding:13px 0}nav button{padding:7px 8px}#open{margin-left:0}nav{gap:1px}.actions{gap:8px}.flow{gap:4px}.verdict h2{margin:10px 0}.block{min-width:17px}.source{font-size:12px}.verdict .right p{font-size:18px}.brand{font-size:20px}th,td{padding:8px;font-size:13px}}
+@media print{button,nav{display:none}.verdict{print-color-adjust:exact}.table{max-height:none;overflow:visible}details{break-inside:avoid}}

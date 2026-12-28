@@ -9,5 +9,5 @@ if (/<\/script/i.test(js)) throw Error('unexpected script terminator');
 const html=read('reviewer.html').replace('__CSS__',()=>read('reviewer.css')).replace('__JS__',()=>js);
 if(html.includes('django__django-12406') || html.includes('django__django-11141'))
   throw Error('Demo should contain only aggregate counts and one answer');
-fs.writeFileSync(path.join(__dirname,'One-Ticket-Review.html'),html);
+fs.writeFileSync(path.join(__dirname,'BenchFlip-Review.html'),html);
 module.exports={js,html};

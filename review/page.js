@@ -5,7 +5,7 @@ const esc = x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt
 const L = (frText,enText)=>fr?frText:enText;
 let fr=typeof navigator!=='undefined' && /^fr(-|$)/i.test(navigator.language);
 let mode='demo', readToken=0, fact=null, packet, original, fileName='';
-const groupLabel=s=>mode==='demo' ? s.split('__').pop() : s;
+const groupLabel=s=>mode==='demo' ? (s==='django__django'?'Django':s.split('__').pop()) : s;
 const group=s=>esc(groupLabel(s));
 const fmt=n=>Number(n).toLocaleString(fr?'fr-FR':'en-US');
 const sizeText=(n,a,b)=>fmt(n)+' '+L(a,b)+(n>1?'s':'');
@@ -66,7 +66,7 @@ function spotlight(r){
   let copy=L('Groupes qui offrent une occasion de rattraper un point', 'Groups with a one-point opportunity');
   const status=L(fmt(c.lower)+' garantis sur '+fmt(c.upper)+' possibles.',fmt(c.lower)+' guaranteed out of '+fmt(c.upper)+' possible.');
   const guaranteed=c.guaranteed.slice(0,Math.min(k,16)).map(group).join(' · ');
-  return '<section class="ticket" aria-live="polite"><div class="left">'+badge(r.status)+'<h2>'+title+'</h2>'+
+  return '<section class="verdict" aria-live="polite"><div class="left">'+badge(r.status)+'<h2>'+title+'</h2>'+
    '<div class="subtitle">'+copy+'</div>'+slots+'<b>'+status+'</b>'+(guaranteed?'<p>'+guaranteed+(Math.min(c.lower,k)>16?' …':'')+'</p>':'')+
    '</div><div class="right">'+right(r,c)+'</div></section>';
 }
@@ -127,7 +127,7 @@ function download(){
   const blob=new Blob([JSON.stringify(packet)],{type:'application/json'});
   if(blob.size>MAX_BYTES)throw Error(L('Le JSON dépasse 5 Mio. Utilisez la CLI.','JSON exceeds 5 MiB. Use the CLI.'));
   a.href=URL.createObjectURL(blob);
-  a.download='one-ticket-review.json';a.click();
+  a.download='benchflip-review.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1200);
 }
 function error(e,importing=false){
@@ -160,7 +160,7 @@ $('file').addEventListener('change',async e=>{
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
     if(ticket!==readToken)return;
     if(/\.csv$/i.test(f.name)){
-      const data=OneTicket.parse(raw);
+      const data=BenchFlip.parse(raw);
       if(!data.grouped)throw Error('Expected task,group,A,B,...');
       const {packet:p,fact:fn}=Publisher.prepare(data,Math.min(6,data.rows.length-1));
       setState(p,'csv',fn,f.name);
@@ -169,4 +169,4 @@ $('file').addEventListener('change',async e=>{
 });
 const INITIAL_PACKET = null;
 if(INITIAL_PACKET===null)reset();
-else setState(INITIAL_PACKET,'json',null,'One Ticket · JSON');
+else setState(INITIAL_PACKET,'json',null,'BenchFlip · JSON');

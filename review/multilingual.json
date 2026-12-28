@@ -1,7 +1,7 @@
 {
   "answers": [],
   "budget": 3,
-  "format": "one-ticket/1",
+  "format": "benchflip/1",
   "groups": [
     {
       "name": "apache__druid",

@@ -4,8 +4,10 @@ A benchmark publisher has the full matrix. A reviewer has pass counts by categor
 
 ## Related work
 
-| Source | What it already covers | Practical boundary for One Ticket |
+| Source | What it already covers | Practical boundary for BenchFlip |
 | --- | --- | --- |
+| [Leaderboard orderings](https://github.com/Rajveer-code/leaderboard-orderings) | Uncertainty about the verifier used to grade a response | Keep the grades fixed and change which tasks remain. |
+| [Sensitivity of preference rankings](https://arxiv.org/abs/2508.11847) | Removing influential pairwise preferences in ranking systems | Use a common roster of binary tasks and reason from group counts. |
 | [itemaudit](https://github.com/Ubaid0786/itemaudit) | Statistical and psychometric checks on a complete outcome matrix | Start the independent review with a common roster and aggregate counts only. |
 | [EquiCert](https://arxiv.org/abs/2612.33486) and [its implementation](https://github.com/Pukcuas/EquiCert) | Equality archives, rank reversals after grading revision including withdrawal, and a one-bit result under its own assumptions | Hold grades fixed. Audit strict overtaking under shared omissions in distinct groups. Explain unresolved evidence with two minimal-distance completions. |
 | [Decision Reliability Profiles](https://www.mdpi.com/1999-4893/19/8/676) | Pairwise sensitivity to targeted case removals under additive metrics | Determine which conclusions follow from a specific public release, then quantify the additional questions. |
