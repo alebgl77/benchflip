@@ -16,7 +16,7 @@ const Publisher = (() => {
         if (v === 0n && row.values[leader]===scale) g.yes[i]=true;
       });
     }
-    const packet={format:'one-ticket/1',budget,systems:[...names],
+    const packet={format:'benchflip/1',budget,systems:[...names],
       groups:Array.from(groups.values(),g=>({name:g.name,rows:g.rows,passes:g.passes})),answers:[]};
     const fact = q=>groups.get(q.group).yes[names.indexOf(q.rival)];
     return {packet,fact};

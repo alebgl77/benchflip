@@ -1,4 +1,4 @@
-"""Run with python -m oneticket. Every operation is local and deterministic."""
+"""Run with python -m benchflip. Every operation is local and deterministic."""
 import argparse
 import csv
 import json
@@ -13,11 +13,11 @@ from .table import decode, read, require
 
 
 def parser():
-    cli = argparse.ArgumentParser(prog="oneticket", description="Exact audits of benchmark selection")
+    cli = argparse.ArgumentParser(prog="benchflip", description="Exact audits of benchmark selection")
     cli.add_argument("--version", action="version", version=__version__)
     parts = cli.add_subparsers(dest="op", required=True)
     for name, title in (
-        ("publish", "Create a local one-ticket/1 file. No network activity"),
+        ("publish", "Create a local benchflip/1 file. No network activity"),
         ("review", "Check an aggregate file without task results"),
         ("twins", "Construct opposite synthetic completions of undecided aggregates"),
         ("answer", "Add the next answer using the original table"),

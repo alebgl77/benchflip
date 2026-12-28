@@ -8,7 +8,7 @@ from copy import deepcopy
 
 from .table import require, label
 
-FORMAT = "one-ticket/1"
+FORMAT = "benchflip/1"
 MAX_CELLS = 500_000
 
 
@@ -252,7 +252,7 @@ def markdown(packet):
     info = cost(packet)
     msg = {"vulnerable":"A strict overtake is possible", "stable":"No strict overtake is possible",
            "undetermined":"The supplied counts do not decide the claim"}[report["status"]]
-    rows = [f"### One Ticket - {msg}","",
+    rows = [f"### BenchFlip - {msg}","",
             f"Leader **{_text(report['leader'])}** / {report['rows']} tasks / {report['groups']} groups.",
             f"At most {packet['budget']} removals, at most one per group. A tie does not count.",
             "", "| Rival | Lead | Needed | Guaranteed groups | Possible groups | Status |",

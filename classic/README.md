@@ -1,4 +1,4 @@
-# Original One Ticket experiment
+# Original BenchFlip experiment
 
 Open index.html for the bilingual interactive example of 490 common tasks and 4 possible winners. This directory preserves the first research demonstration, its 15 regression tests and its original binary inputs. Use the project-level auditor for new datasets. The classic scripts use a different input convention and do not take a group column.
 

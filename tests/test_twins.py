@@ -9,9 +9,9 @@ from copy import deepcopy
 from itertools import combinations, product
 from pathlib import Path
 
-from oneticket.engine import audit
-from oneticket.table import from_rows, read
-from oneticket.verdict import answer, publish, twins
+from benchflip.engine import audit
+from benchflip.table import from_rows, read
+from benchflip.verdict import answer, publish, twins
 
 
 NAMES = ["Z", "A", "B"]
@@ -116,7 +116,7 @@ class TwinOracle(unittest.TestCase):
                             if all((k in facts)==yes for k,yes in disclosed.items())}
                 if len(verdicts) != 2:
                     continue
-                packet = dict(format="one-ticket/1",budget=2,systems=NAMES.copy(),groups=groups,
+                packet = dict(format="benchflip/1",budget=2,systems=NAMES.copy(),groups=groups,
                               answers=[dict(group=g,rival=NAMES[j],yes=b)
                                        for (g,j),b in disclosed.items()])
                 self.check_twins(packet)
@@ -127,7 +127,7 @@ class TwinOracle(unittest.TestCase):
     def test_multiple_extra_cells_and_fixed_answers(self):
         # Margin two comes from a single group, so reaching the strict
         # threshold of three requires two more groups for the chosen rival.
-        packet = dict(format="one-ticket/1",budget=3,systems=NAMES.copy(),
+        packet = dict(format="benchflip/1",budget=3,systems=NAMES.copy(),
                       groups=[dict(name="base",rows=2,passes=[0,2,0]),
                               *[dict(name=g,rows=2,passes=[1,1,1]) for g in "abcd"]],
                       answers=[dict(group="c",rival="B",yes=True),
@@ -142,7 +142,7 @@ class TwinOracle(unittest.TestCase):
             twins(packet)
 
     def test_large_group_and_nonidentical_ambiguous_counts(self):
-        packet = dict(format="one-ticket/1",budget=3,systems=["A","Z"],
+        packet = dict(format="benchflip/1",budget=3,systems=["A","Z"],
                       groups=[dict(name="base",rows=3,passes=[3,0]),
                               dict(name="other",rows=2,passes=[1,1]),
                               dict(name="pivot",rows=4,passes=[2,3])],answers=[])

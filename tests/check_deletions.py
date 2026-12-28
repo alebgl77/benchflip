@@ -6,12 +6,12 @@ import sys
 
 sys.dont_write_bytecode = True
 SOURCE = Path(__file__).resolve().parents[1]
-if not (SOURCE / "oneticket" / "verdict.py").is_file():
+if not (SOURCE / "benchflip" / "verdict.py").is_file():
     raise SystemExit(f"Release sources missing in {SOURCE}")
 sys.path.insert(0, str(SOURCE))
 
-from oneticket.table import from_rows
-from oneticket.verdict import answer, check_source, complete, evaluate, publish
+from benchflip.table import from_rows
+from benchflip.verdict import answer, check_source, complete, evaluate, publish
 
 
 def brute_force(scores, groups, budget, leader):

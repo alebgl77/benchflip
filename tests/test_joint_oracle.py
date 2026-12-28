@@ -8,8 +8,8 @@ from pathlib import Path
 import random
 import unittest
 
-from oneticket import joint
-from oneticket.table import from_rows, read
+from benchflip import joint
+from benchflip.table import from_rows, read
 
 
 def build(groups):

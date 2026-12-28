@@ -28,7 +28,7 @@ async function load(name,raw){
   await handlers.filechange(event);
 }
 (async()=>{
-  assert(body().includes('Indéterminé') && body().includes('django'));
+  assert(body().includes('Indéterminé') && body().includes('Django'));
   click('reveal');
   assert(body().includes('Dépassement possible'));
   click('save');

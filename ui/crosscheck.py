@@ -5,9 +5,9 @@ import sys
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
-PROJECT = UI.parent if (UI.parent / "oneticket").is_dir() else UI.parent / "ot"
+PROJECT = UI.parent if (UI.parent / "benchflip").is_dir() else UI.parent / "ot"
 sys.path.insert(0, str(PROJECT))
-from oneticket import engine, table
+from benchflip import engine, table
 
 NODE = r"""
 const fs = require('node:fs');

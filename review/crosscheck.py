@@ -10,8 +10,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from oneticket.table import decode, from_rows, read
-from oneticket.verdict import answer, complete, evaluate, publish
+from benchflip.table import decode, from_rows, read
+from benchflip.verdict import answer, complete, evaluate, publish
 
 
 # Pass only untrusted text and compare the complete verdict, including question order.
@@ -92,7 +92,7 @@ def malformed():
     p = decode(raw)
     a = p["answers"][0]
     for change in (
-        {"format": "one-ticket/2"}, {"extra": True}, {"budget": True},
+        {"format": "benchflip/2"}, {"extra": True}, {"budget": True},
         {"budget": -1}, {"budget": 500}, {"systems": ["A", "A"]},
         {"groups": p["groups"] * 2}, {"groups": []}, {"answers": [a, a]},
         {"answers": [a, dict(a, yes=False)]}, {"answers": [dict(a, yes=1)]},

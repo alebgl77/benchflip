@@ -11,7 +11,7 @@ from .table import label, require
 
 PIVOTS = (8, 4, 2, 1)
 SIGNS = tuple((-1)**p.bit_count() for p in range(16))
-FORMAT = "one-ticket/triples-v1"
+FORMAT = "benchflip/triples-v1"
 MAX_ROWS = 6000
 
 

@@ -1,5 +1,9 @@
-name: Verify One Ticket
-on: [push, pull_request, workflow_dispatch]
+name: Verify BenchFlip
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -10,11 +14,17 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Install and smoke-test the benchflip command
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cli"
+          "$RUNNER_TEMP/cli/bin/python" -m pip install --no-deps .
+          "$RUNNER_TEMP/cli/bin/benchflip" review review/before.json --markdown
+          "$RUNNER_TEMP/cli/bin/benchflip" review review/after.json --markdown
       - run: python3 -B validate.py --ui
       - run: python3 -B tests/check_deletions.py
       - name: Recompute example from aggregates only
         run: |
-          python3 -B -m oneticket review review/after.json --markdown >> "$GITHUB_STEP_SUMMARY"
+          python3 -B -m benchflip review review/after.json --markdown >> "$GITHUB_STEP_SUMMARY"
           node review/check.cjs review/after.json
       - name: Check the reader, CSV auditor and original experiment in Chrome
         run: python3 -B tests/chrome.py "$RUNNER_TEMP/screenshots"

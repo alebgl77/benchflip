@@ -6,13 +6,13 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
-from oneticket.table import decode
-from oneticket.verdict import evaluate
+from benchflip.table import decode
+from benchflip.verdict import evaluate
 
 
 def render(packet):
     evaluate(packet)
-    template = (HERE/"One-Ticket-Review.html").read_text(encoding="utf8")
+    template = (HERE/"BenchFlip-Review.html").read_text(encoding="utf8")
     marker = "const INITIAL_PACKET = null;"
     if template.count(marker)!=1:
         raise ValueError("unexpected HTML template")

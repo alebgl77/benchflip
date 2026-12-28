@@ -1,5 +1,5 @@
 {
-  "format": "one-ticket/triples-v1",
+  "format": "benchflip/triples-v1",
   "groups": {
     "astropy__astropy": {
       "omit": [

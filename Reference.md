@@ -1,22 +1,22 @@
-# One Ticket
+# BenchFlip
 
 **How many benchmark rows can disappear before a different system takes the lead? Can a reader check that claim using only the summaries you publish?**
 
-One Ticket audits a completed score matrix. It operates offline with exact integer comparisons. It needs neither a model endpoint nor training data.
+BenchFlip audits a completed score matrix. It operates offline with exact integer comparisons. It needs neither a model endpoint nor training data.
 
-[Open the bilingual CSV auditor](ui/One-Ticket-Audit.html) · [Replay the original 491-task example](classic/index.html) · [Methods and proof](research/METHODS.md) · [Prior work](research/PRIOR-ART.md)
+[Open the bilingual CSV auditor](ui/BenchFlip-Audit.html) · [Replay the original 491-task example](classic/index.html) · [Methods and proof](research/METHODS.md) · [Prior work](research/PRIOR-ART.md)
 
 
 ## Try it in a minute
 
-Download the archive and extract it. Open `ui/One-Ticket-Audit.html` in a modern browser or run the commands below from the extracted directory with Python 3.10+. The browser uses JavaScript and accepts CSV. Python needs only the standard library and supports the entire research workflow.
+Download the archive and extract it. Open `ui/BenchFlip-Audit.html` in a modern browser or run the commands below from the extracted directory with Python 3.10+. The browser uses JavaScript and accepts CSV. Python needs only the standard library and supports the entire research workflow.
 
 ```sh
-python -B -m oneticket audit examples/verified.csv --budget 6 --cap 1 --locks
-python -B -m oneticket verify examples/verified.csv research/audit.json
-python -B -m oneticket switch examples/verified.csv
-python -B -m oneticket identify research/triples.json
-python -B -m oneticket identify research/plus-one.json
+python -B -m benchflip audit examples/verified.csv --budget 6 --cap 1 --locks
+python -B -m benchflip verify examples/verified.csv research/audit.json
+python -B -m benchflip switch examples/verified.csv
+python -B -m benchflip identify research/triples.json
+python -B -m benchflip identify research/plus-one.json
 ```
 
 The last two calls read aggregate counts only. The first permits **0, 3,450 or 39,744** four-way switches at the maximum common core size. Adding a single count, **159**, pins the answer to **3,450**. Only the middle count is observed. These are constructions, each defined by a common core and one additional task per potential winner. Multiple constructions can share the same core.
@@ -33,8 +33,8 @@ case-3,math,0.2,0.8
 ```
 
 ```sh
-python -B -m oneticket audit scores.csv --budget 1 -o audit.json
-python -B -m oneticket verify scores.csv audit.json
+python -B -m benchflip audit scores.csv --budget 1 -o audit.json
+python -B -m benchflip verify scores.csv audit.json
 ```
 
 For this example A leads by 0.5 in total. Removing case-1 gives B a 0.3 lead. A is vulnerable with budget one. Scores are parsed as exact decimal strings, including scientific notation. The parser rejects missing cells, duplicate keys, repeated task identifiers, nonfinite numbers and precision or absolute decimal scales above 60. Keep identifiers nonempty, printable, trimmed and at most 512 characters. Never encode missing outcomes as failures without an explicit scoring rule.
@@ -76,7 +76,7 @@ python -B performance.py
 The full validation also requires Node.js, tested with version 22. It rebuilds the three HTML files, checks byte equality and compares Python and JavaScript. The included workflow runs the full check when installed in a GitHub repository. It has not been run remotely. From a checked-out project, CI can also use the following policy check, with a budget chosen in advance.
 
 ```sh
-python -B -m oneticket audit examples/verified.csv --budget 5 --gate
+python -B -m benchflip audit examples/verified.csv --budget 5 --gate
 ```
 
 [Data and exact revisions](research/SOURCES.md) · [Full sweep](research/quartets.csv) · [Graded external control](examples/MULTIVERSE.md) · [Future study protocol](research/PROTOCOL.md)

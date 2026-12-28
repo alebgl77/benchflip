@@ -2,7 +2,7 @@
   "from_triples": {
     "compatible_histograms": 3,
     "core_ceiling": 490,
-    "format": "one-ticket/triples-v1",
+    "format": "benchflip/triples-v1",
     "identified": false,
     "maximum": 39744,
     "minimum": 0,

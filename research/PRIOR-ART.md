@@ -10,7 +10,7 @@ This is a targeted technical search across public papers, source repositories an
 | [Decision Reliability Profiles](https://www.mdpi.com/1999-4893/19/8/676) | Targeted case removal under additive metrics, ties, strict reversals and random removal controls | The ordinary pairwise threshold is a baseline. Do not claim invention of this calculation. |
 | [State-of-the-Art Claims Require State-of-the-Art Evidence](https://arxiv.org/abs/2605.17273) | Benchmark breakdown under task removal | The four related winner choices with shared counts are a different observable. |
 | [Unified Perturbation Framework](https://arxiv.org/abs/2605.15761) | Structured perturbations of fitted leaderboards | Exact additive deletions solve a narrower problem. |
-| [How Hard Is It to Rig a Benchmark?](https://arxiv.org/abs/2605.23628) and [source](https://github.com/polinamgordienko-glitch/How-Hard-is-it-to-Rig-a-Benchmark-A-Social-Choice-Analysis-of-Leaderboard-Robustness) | Strategic intervention and social-choice perspective | The intervention there is targeted training. One Ticket holds outcomes fixed when choosing rows. |
+| [How Hard Is It to Rig a Benchmark?](https://arxiv.org/abs/2605.23628) and [source](https://github.com/polinamgordienko-glitch/How-Hard-is-it-to-Rig-a-Benchmark-A-Social-Choice-Analysis-of-Leaderboard-Robustness) | Strategic intervention and social-choice perspective | The intervention there is targeted training. BenchFlip holds outcomes fixed when choosing rows. |
 
 ## Pass 2 · What does existing software already do?
 
@@ -21,7 +21,7 @@ This is a targeted technical search across public papers, source repositories an
 | [Near-tie robustness paper](https://arxiv.org/abs/2609.00482) and [code](https://github.com/qiaoyuan667/near-tie-robustness) | Recomposition under controlled comparisons and matching. Holding composition fixed is insufficient as a novelty claim. |
 | [EquiCert](https://arxiv.org/abs/2612.33486) and [source](https://github.com/Pukcuas/EquiCert/tree/ba34f2d9703711a22cbf52f302a75ecfa0f187ee) | Crucial neighboring work on what extra evidence certifies a reversal under grading revision and withdrawal. It exploits canonical-answer equality. Our released evidence consists of anonymous joint pass counts, the target is a four-way selection property under fixed grades. |
 | [leaderboard-orderings](https://github.com/Rajveer-code/leaderboard-orderings) | Grader swaps and partial identification of comparisons. Do not claim priority for identification in benchmark auditing. |
-| [evalstats](https://github.com/clavis-systems/evalstats) | Significance analysis, paired tests and rating methods. One Ticket does not replace sampling uncertainty analysis. |
+| [evalstats](https://github.com/clavis-systems/evalstats) | Significance analysis, paired tests and rating methods. BenchFlip does not replace sampling uncertainty analysis. |
 
 ## Pass 3 · Could this be known under another name?
 

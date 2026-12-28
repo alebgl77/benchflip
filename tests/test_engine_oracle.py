@@ -6,8 +6,8 @@ from collections import Counter
 from itertools import combinations
 from unittest.mock import patch
 
-from oneticket.engine import audit
-from oneticket.table import from_rows, read
+from benchflip.engine import audit
+from benchflip.table import from_rows, read
 
 
 def panels(raw, cap):

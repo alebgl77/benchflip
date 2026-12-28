@@ -83,6 +83,6 @@ for(const lang of ['fr','en']){
  }
  click({lang:'1'});
 }
-const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Ticket · SWE-bench</title><style>'+read('style.css')+'</style></head><body><main id="app">'+start+'</main><script>'+script+'</script></body></html>';
+const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BenchFlip · SWE-bench</title><style>'+read('style.css')+'</style></head><body><main id="app">'+start+'</main><script>'+script+'</script></body></html>';
 fs.writeFileSync('index.html',html);
 console.log('3,450 cores, 13,800 wins, two languages, 290 menu changes, 12 leaderboard and 88 small-panel states checked.');
