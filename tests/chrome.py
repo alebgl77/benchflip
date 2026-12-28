@@ -1,4 +1,4 @@
-"""Render the three standalone pages with headless Chrome on a Linux test runner."""
+"""Exercise the standalone pages with headless Chrome on a Linux test runner."""
 import argparse
 from pathlib import Path
 import shutil
@@ -7,10 +7,68 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
+    "demo": "docs/index.html",
     "reader": "review/BenchFlip-Review.html",
     "audit": "ui/BenchFlip-Audit.html",
     "classic": "classic/index.html",
 }
+DEMO_PROBE = r"""
+    const byId = id => document.getElementById(id)
+    const pressed = (button, value) => button.getAttribute('aria-pressed') === String(value)
+    const tasks = () => [...document.querySelectorAll('button[data-task]')]
+    const score = (bits, removed) =>
+      [...bits].reduce((sum, bit, i) => sum + (removed.includes(i) ? 0 : Number(bit)), 0)
+    const sameGroup = (i, j) => Math.floor(i / 2) === Math.floor(j / 2)
+    const choices = [[]]
+    // Enumerate the legal subsets independently of the page's controls.
+    for (let i = 0; i < 6; i++) {
+      choices.push([i])
+      for (let j = i + 1; j < 6; j++) {
+        if (!sameGroup(i, j)) choices.push([i, j])
+      }
+    }
+    check(choices.length === 19, 'expected 19 legal subsets')
+    check(pressed(byId('same'), true), 'expected shared passes on load')
+    for (const [mode, b, wins] of [['same', '001011', 0], ['different', '000111', 1]]) {
+      const state = removed => {
+        const label = mode + ' minus ' + (removed.map(i => i + 1).join(',') || 'none')
+        check(pressed(byId('same'), mode === 'same') &&
+              pressed(byId('different'), mode === 'different'), label + ': mode')
+        check(byId('a').textContent.trim() === String(score('101011', removed)), label + ': A')
+        check(byId('b').textContent.trim() === String(score(b, removed)), label + ': B')
+        check(byId('wins').textContent.trim() === String(wins), label + ': total overtakes')
+        const buttons = tasks()
+        check(buttons.length === 6, label + ': task count')
+        buttons.forEach((button, i) => {
+          const selected = removed.includes(i)
+          const blocked = !selected && (removed.length === 2 || removed.some(j => sameGroup(i, j)))
+          check(button.dataset.task === String(i + 1) && pressed(button, selected) &&
+                button.disabled === blocked, label + ': task ' + (i + 1))
+        })
+      }
+      if (mode === 'different') byId(mode).click()
+      byId('reset').click()
+      let overtakes = 0
+      for (const removed of choices) {
+        for (const i of removed) tasks()[i].click()
+        state(removed)
+        if (Number(byId('b').textContent) > Number(byId('a').textContent)) overtakes++
+        byId('reset').click()
+        state([])
+      }
+      check(overtakes === wins, mode + ': observed overtake count')
+      byId('example').click()
+      const example = tasks().flatMap((button, i) => pressed(button, true) ? [i] : [])
+      check(choices.some(c => c.join() === example.join()), mode + ': illegal example')
+      state(example)
+      check(score(b, example) - score('101011', example) === wins, mode + ': example result')
+      layout()
+      byId('reset').click()
+      state([])
+    }
+    byId('same').click()
+    check(pressed(byId('same'), true), 'restore shared passes')
+"""
 # Run after the production page has initialized. Only the temporary copy is instrumented.
 PROBE = r"""
 <script>
@@ -43,6 +101,7 @@ PROBE = r"""
       check(text().includes('Undetermined'), 'reset')
       if (__REVEAL__) document.querySelector('#reveal').click()
     } else check(!__READER__, 'missing demo')
+    __DEMO__
     document.documentElement.dataset.check = 'passed'
   } catch (e) {
     document.documentElement.dataset.check = 'failed ' + e.message
@@ -55,6 +114,7 @@ def render(chrome, target, temp, name, width, height, reveal=False):
     source = (ROOT / PAGES[name]).read_text("utf-8")
     probe = PROBE.replace("__READER__", str(name == "reader").lower())
     probe = probe.replace("__REVEAL__", str(reveal).lower())
+    probe = probe.replace("__DEMO__", DEMO_PROBE if name == "demo" else "")
     page = temp / f"{name}.html"
     page.write_text(source.replace("</body>", probe + "</body>"), "utf-8")
     image = target / f"{name}-{width}{'-answer' if reveal else ''}.png"
