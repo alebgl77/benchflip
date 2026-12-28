@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,8 +7,16 @@ name = "benchflip"
 version = "0.3.0"
 requires-python = ">=3.10"
 description = "Exact deletion sensitivity and disclosure audits for fixed additive benchmarks"
-readme = "README.md"
+readme = {text = "Audit a fixed benchmark or review published group totals from the command line. See the [integration guide](https://github.com/alebgl77/benchflip/blob/main/INTEGRATION.md) for the packet format, exit codes and a synthetic example.", content-type = "text/markdown"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/alebgl77/benchflip"
+Documentation = "https://github.com/alebgl77/benchflip/blob/main/INTEGRATION.md"
+Issues = "https://github.com/alebgl77/benchflip/issues"
+Roadmap = "https://github.com/alebgl77/benchflip/blob/main/ROADMAP.md"
 
 [project.scripts]
 benchflip = "benchflip.__main__:main"

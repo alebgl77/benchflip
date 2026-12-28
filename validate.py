@@ -25,6 +25,7 @@ def archived(name):
 
 
 def main(ui):
+    run([*PY, "examples/check_integration.py"])
     run([*PY,"-m","unittest","discover","-s","tests","-q"])
     run([*PY,"-m","unittest","discover","-s","classic","-q"])
     run([*PY,"-m","benchflip","verify","examples/verified.csv","research/audit.json"])
