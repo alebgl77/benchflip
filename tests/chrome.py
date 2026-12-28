@@ -37,6 +37,11 @@ DEMO_PROBE = r"""
         check(byId('a').textContent.trim() === String(score('101011', removed)), label + ': A')
         check(byId('b').textContent.trim() === String(score(b, removed)), label + ': B')
         check(byId('wins').textContent.trim() === String(wins), label + ': total overtakes')
+        const bars = [...byId('breakdown').children]
+        check(bars.length === choices.length && bars.every(bar =>
+              bar.offsetWidth > 0 && bar.offsetHeight >= 16), label + ': invisible outcome')
+        check(bars.filter(bar => bar.classList.contains('active')).length === 1,
+              label + ': current selection')
         const buttons = tasks()
         check(buttons.length === 6, label + ': task count')
         buttons.forEach((button, i) => {
