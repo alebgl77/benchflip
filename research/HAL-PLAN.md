@@ -1,0 +1,7 @@
+# Extension to agent runs
+
+Freeze this extension after reviewing the ten-cohort results and before computing any HAL pair verdicts. The main analysis and its denominators stay unchanged. This extension asks whether the absence of unresolved one-point cases at ten blocks persists on much smaller agent tasks.
+
+Use all nine benchmarks in the [HAL response matrix](https://github.com/hardy-education/scaffold_eval/blob/896328ccf1dab76d0e40a1b1e500d4cc0253e673/data/hal_response_matrix.csv) at Git blob bf43b73c4810d211e844b9b792447eae6dfe6e5e. The source documentation, including descriptive summaries, and coverage by run were available at design time. Treat each run as a separate system. Keep only runs with a single agent, model and reasoning effort, one binary observation per task and complete coverage of the union of task IDs within the benchmark. Report exclusions. Never combine repeated runs or treat them as independent models.
+
+Use the same endpoints as [the main plan](PLAN-10.md). Assign zero-based ranks to sorted task IDs (lexicographic string order) within each benchmark and group by rank modulo ten. Alias sorted run IDs as r000, r001 and so on after selection. Repeat with five and twenty groups. Retain initial ties as such. If there are fewer than two complete runs, skip the comparison and disclose why. Describe this stratum separately. A mechanical grouping stress-tests the audit rule. It has no claim to reflect actual task disputes or official agent rankings.
