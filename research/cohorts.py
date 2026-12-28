@@ -130,6 +130,17 @@ def compare(t, packets=None):
     return dict(out, **totals)
 
 
+def cross_check(packets):
+    program = """
+const fs = require('node:fs'), assert = require('node:assert/strict')
+const verifier = require('./review/check.cjs')
+for (const [packet, result] of JSON.parse(fs.readFileSync(0,'utf8'))) {
+  assert.deepStrictEqual(verifier.check(packet), result)
+}
+"""
+    subprocess.run(['node', '-e', program], cwd=ROOT, input=compact(packets), check=True)
+
+
 def run(folder, node=False):
     packets = [] if node else None
     results = {}
@@ -142,14 +153,7 @@ def run(folder, node=False):
     for name, table in development(folder):
         results[name] = compare(table, packets)
     if node:
-        program = """
-const fs = require('node:fs'), assert = require('node:assert/strict')
-const verifier = require('./review/check.cjs')
-for (const [packet, result] of JSON.parse(fs.readFileSync(0,'utf8'))) {
-  assert.deepStrictEqual(verifier.check(packet), result)
-}
-"""
-        subprocess.run(['node', '-e', program], cwd=ROOT, input=compact(packets), check=True)
+        cross_check(packets)
         print(f'{len(packets)} packet evaluations matched in Node.', file=sys.stderr)
     return results
 
