@@ -10,9 +10,9 @@ let french = typeof navigator==='undefined' || /^fr(-|$)/i.test(navigator.langua
 const tr = (fr, en) => french ? fr : en;
 const plural = (n, fr, en) => n+' '+tr(fr,en)+(n > 1 ? 's' : '');
 const count = n => n.toLocaleString(french ? 'fr-FR' : 'en-US');
-let key = 'verified', fileName = '', data = OneTicket.parse(samples.verified);
+let key = 'verified', fileName = '', data = BenchFlip.parse(samples.verified);
 let direction = 'max', cap = null, budget = 6, chosen = null, slot = 1;
-let result = OneTicket.audit(data), request = 0;
+let result = BenchFlip.audit(data), request = 0;
 const source = () => key === 'custom' ? fileName : builtins[key];
 function exact(value, scale) {
   if (value < 0n) return '-'+exact(-value, scale);
@@ -178,7 +178,7 @@ function witness(c,lead,n){
 }
 function download(){
   const report = {
-    schema:'one-ticket-browser-v1', source:source(), direction, cap, budget,
+    schema:'benchflip-browser-v1', source:source(), direction, cap, budget,
     rows:data.rows.length, groups:data.groupCount, score:'unweighted mean', condition:'strictly outrank original unique leader',
     totals:result.ranking.map(i=>({system:data.names[i],sum:exact(data.totals[i],data.scale)})),
     leaders:result.leaders.map(i=>data.names[i]), minimum:result.minimum,
@@ -190,14 +190,14 @@ function download(){
   const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='one-ticket-results.json';
+  a.download='benchflip-results.json';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function apply(next,tag,file=''){
   data=next;key=tag;fileName=file;direction='max';cap=null;chosen=null;
   budget=Math.min(tag==='verified'?6:tag==='multiverse'?2:3,data.rows.length-1);
-  result=OneTicket.audit(data);
+  result=BenchFlip.audit(data);
   $('error').textContent='';
   start();
 }
@@ -216,7 +216,7 @@ function update(){
   budget=b.valueAsNumber;
   if(newCap!==cap || newDir!==direction){
     cap=newCap;direction=newDir;chosen=null;
-    result=OneTicket.audit(data,direction,cap);
+    result=BenchFlip.audit(data,direction,cap);
   }
   paint();
 }
@@ -226,11 +226,11 @@ document.addEventListener('change',async e=>{
     const file=el.files[0];el.value='';
     const token=++request;
     try {
-      if(file.size>OneTicket.maxBytes) throw Error(tr('Limite de 5 Mio.','5 MiB limit.'));
+      if(file.size>BenchFlip.maxBytes) throw Error(tr('Limite de 5 Mio.','5 MiB limit.'));
       const raw=await file.arrayBuffer();
       if(token!==request)return;
       const text=new TextDecoder('utf-8',{fatal:true}).decode(raw);
-      apply(OneTicket.parse(text),'custom',file.name);
+      apply(BenchFlip.parse(text),'custom',file.name);
       $('results').hidden=false;
     } catch(err){
       if(token!==request)return;
@@ -238,7 +238,7 @@ document.addEventListener('change',async e=>{
         (french?err.message:err.en||err.message);
     }
   } else if(el.id==='dataset' && builtins[el.value]){
-    request++;apply(OneTicket.parse(samples[el.value]),el.value);$('results').hidden=false;
+    request++;apply(BenchFlip.parse(samples[el.value]),el.value);$('results').hidden=false;
   } else if(el.id==='direction')update();
 });
 document.addEventListener('input',e=>{

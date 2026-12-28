@@ -13,7 +13,7 @@ if(/<\/script/i.test(js)) throw Error('unexpected script terminator');
 const html = read('template.html')
   .replace('__STYLES__',()=>read('style.css'))
   .replace('__SCRIPT__',()=>js);
-const target = path.join(__dirname,'One-Ticket-Audit.html');
+const target = path.join(__dirname,'BenchFlip-Audit.html');
 fs.writeFileSync(target,html);
-console.log('Built One-Ticket-Audit.html, '+fs.statSync(target).size+' bytes.');
+console.log('Built BenchFlip-Audit.html, '+fs.statSync(target).size+' bytes.');
 module.exports = {html, js, datasets};

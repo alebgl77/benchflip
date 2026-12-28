@@ -1,6 +1,6 @@
 /* Exact binary and decimal score audit. All decisions use scaled integers. */
 'use strict';
-const OneTicket = (() => {
+const BenchFlip = (() => {
   const maxBytes = 5 * 1024 * 1024;
   function fail(fr, en) { throw Object.assign(new Error(fr), {en}); }
 
@@ -167,4 +167,4 @@ const OneTicket = (() => {
 
   return {parse, audit, maxBytes};
 })();
-if (typeof module === 'object' && module.exports) module.exports = OneTicket;
+if (typeof module === 'object' && module.exports) module.exports = BenchFlip;
