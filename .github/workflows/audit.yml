@@ -1,0 +1,26 @@
+name: Verify One Ticket
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -B validate.py --ui
+      - run: python3 -B tests/check_deletions.py
+      - name: Recompute example from aggregates only
+        run: |
+          python3 -B -m oneticket review review/after.json --markdown >> "$GITHUB_STEP_SUMMARY"
+          node review/check.cjs review/after.json
+      - name: Check the reader, CSV auditor and original experiment in Chrome
+        run: python3 -B tests/chrome.py "$RUNNER_TEMP/screenshots"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chrome-layouts
+          path: ${{ runner.temp }}/screenshots/*.png
+          retention-days: 7
