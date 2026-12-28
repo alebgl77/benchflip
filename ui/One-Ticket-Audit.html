@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>One Ticket · Benchmark audit</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f6f6ef;--ink:#182e2b;--line:#c5d0c3;--gray:#4b625e;--mint:#c9f699;--sea:#006151;--white:#fffffa;--type:"Cascadia Mono",Consolas,"SFMono-Regular","Liberation Mono",monospace;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0}
+.wrap{width:min(1112px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.mast,.brand,.launch,.context,.out,.after>div{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mast{min-height:72px}
+.brand{font-size:1.48rem;font-weight:740;letter-spacing:-.065em;gap:11px}
+#privacy{font-size:.82rem;margin-left:auto;color:var(--gray)}
+button,input,select{font:inherit;color:inherit;background:transparent}
+button,select,summary{cursor:pointer}
+button{padding:0;border:0}
+button:hover{text-decoration:underline}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd642e;outline-offset:3px}
+button:disabled{cursor:default}
+#language,#export{font-size:.86rem;padding:8px 14px;border:1px solid var(--line);border-radius:4px;font-weight:600;white-space:nowrap}
+#language:hover,#export:hover{background:var(--white);text-decoration:none}
+.launch{padding:38px 0 25px}
+#pick{background:var(--ink);color:var(--white);font-weight:630;padding:15px 20px;border-radius:5px;display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:.96rem}
+#pick:hover{background:var(--sea);text-decoration:none}
+h1,h2,p{margin:0}
+h1,h2{font-weight:650;line-height:1.08;letter-spacing:-.047em;text-wrap:balance}
+h1{max-width:810px;font-size:clamp(2rem,4.2vw,3.45rem)}
+h2{font-size:clamp(1.32rem,2.35vw,1.85rem)}
+#intro{max-width:705px;margin-top:13px;color:var(--gray);font-size:1.04rem}
+.controls{display:grid;grid-template-columns:minmax(0,1.55fr) repeat(3,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;color:var(--gray);font-size:.86rem;font-weight:610}
+input,select{width:100%;min-width:0;height:45px;padding:7px 11px;background:var(--white);border:1px solid #a3b3ab;border-radius:4px;color:var(--ink);font-size:.99rem;font-weight:500}
+input:invalid{border-color:#a63e16}
+input::placeholder{color:#536963}
+.guide{font-size:.88rem;margin:12px 0 20px;color:var(--sea)}
+summary{font-weight:620;max-width:fit-content}
+.guidebody{display:grid;grid-template-columns:1fr 3fr;gap:26px;padding:22px;background:var(--white);margin-top:12px;color:var(--ink);border:1px solid var(--line)}
+.guidebody p+p,#credit p{margin-top:10px}
+pre,code,.label,td:not(:nth-child(2)),.spread b,.after b,.counter b,.budget b,ol,.worlds b,.worlds span{font-family:var(--type)}
+pre{margin:0}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+#error:not(:empty),#disclosure:not(:empty){font-size:.89rem;border-left:3px solid #9a4018;background:#fff2dc;color:#783410;padding:11px 16px;margin:16px 0}
+.context{flex-wrap:wrap;padding:13px 0;font-size:.91rem;border-top:1px solid var(--line);gap:4px}
+.context strong{overflow-wrap:anywhere}
+.context span,.muted{color:var(--gray)}
+.hero{display:grid;align-items:center;grid-template-columns:1fr 3fr 1.15fr;color:var(--paper);background:var(--ink);border-radius:7px;padding:26px 0}
+.counter{display:grid;justify-items:center;gap:8px;color:var(--mint);padding:0 16px}
+.counter b{font-size:clamp(2.75rem,5vw,4.35rem);line-height:1;letter-spacing:-.075em}
+.counter span,.budget span{font-size:.84rem;text-align:center}
+.finding{padding:3px 30px;border-left:1px dashed #81928a;overflow-wrap:anywhere}
+.finding h2{font-size:clamp(1.4rem,2.75vw,2.15rem)}
+.finding p{font-size:.96rem;margin-top:7px;color:#dbebe4}
+.budget{padding-right:28px;display:grid;gap:4px}
+.budget b{font-size:1.4rem}
+.budget span{text-align:left;color:#c9d9d2}
+.track{height:7px;border-radius:2px;background:#48645c;position:relative;margin:10px 0}
+.track>div{height:100%;background:var(--mint)}
+.track>i{position:absolute;top:-5px;height:17px;border-right:2px solid var(--white)}
+#board{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:28px;margin-top:30px}
+.tablebox h2{font-size:1.53rem}
+.tablebox>p,aside>p,.out p{font-size:.9rem;color:var(--gray);margin:7px 0 14px}
+.scroll{max-height:470px;overflow:auto;background:var(--white);border:1px solid var(--line);border-radius:4px}
+table{font-size:.91rem;width:100%;text-align:right;border-collapse:separate;border-spacing:0}
+th,td{border-bottom:1px solid #dae1d9;padding:10px 11px;white-space:nowrap;vertical-align:middle}
+th{background:#e4e9df;font-size:.78rem;position:sticky;top:0}
+td:first-child,th:first-child{width:40px;color:var(--gray);text-align:center}
+td:nth-child(2),th:nth-child(2){text-align:left;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+td button{display:block;text-align:left;width:100%;color:var(--sea);overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+tr.selected td{background:#e3f4d5}
+tr.selected td:first-child{box-shadow:inset 4px 0 0 #357441}
+.mincell.within{color:var(--sea);font-weight:700}
+aside{border:1px solid var(--line);background:var(--white);padding:26px;border-radius:5px;overflow-wrap:anywhere}
+.label{font-size:.81rem;color:var(--gray)}
+aside h2{margin-top:8px}
+.after{border-block:1px solid var(--line);padding:14px 0}
+.after small{color:var(--gray)}
+.after>div{gap:13px;margin-top:7px;font-size:.89rem}
+.after b{font-weight:600;text-align:right;max-width:55%}
+.spread{font-size:.83rem;color:var(--gray);margin:16px 0 20px}
+.spread b{color:var(--sea);font-size:1rem}
+ol{font-size:.81rem;max-height:191px;overflow:auto;padding-left:32px;margin:9px 0 0}
+li{margin:4px 0}
+li::marker{color:#61716c}
+.out{margin:23px 0 47px}
+.out p{max-width:740px;margin:0}
+.research{padding:35px 0;border-block:1px solid var(--line)}
+.research h2{font-size:clamp(1.78rem,3.4vw,2.65rem);margin-top:12px}
+.research p{max-width:865px;margin-top:14px}
+.worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 14px}
+.worlds button{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-radius:5px;background:var(--white);padding:22px}
+.worlds button:hover{border-color:var(--sea);text-decoration:none}
+.worlds button[aria-pressed=true]{background:var(--mint);border-color:#6e915a}
+.worlds span{font-size:clamp(2rem,3.9vw,3.5rem);font-weight:650;letter-spacing:-.06em;line-height:1.15}
+.worlds b{font-weight:500;margin-top:14px;font-size:.85rem}
+.equation{font-size:.95rem;color:var(--sea)}
+.muted,#credit{font-size:.87rem}
+#credit{padding:27px 0 45px;color:var(--gray)}
+#credit pre{margin-top:20px;font-size:.78rem}
+@media(max-width:870px){
+.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.launch{align-items:start;flex-direction:column;padding:25px 0}
+#board{grid-template-columns:1fr}
+.hero{grid-template-columns:1fr 3fr;row-gap:16px}
+.budget{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 23px}
+.budget b{font-size:1rem}
+.track{flex:1}
+.out{flex-wrap:wrap}
+}
+@media(max-width:600px){
+#privacy{display:none}
+.mast{min-height:59px}
+.brand{font-size:1.24rem}
+.brand svg{width:32px}
+#pick{padding:11px 14px}
+#intro{font-size:.96rem}
+.controls{gap:11px}
+label,.guide{font-size:.79rem}
+input,select{font-size:1rem;padding:7px}
+.guidebody{grid-template-columns:1fr;gap:11px}
+.hero{grid-template-columns:1fr;padding:20px;gap:12px}
+.counter{display:flex;padding:0;gap:16px}
+.finding{padding:15px 0 0;border-left:none;border-top:1px dashed #81928a}
+.budget{padding:0}
+.budget span{display:none}
+.context{display:grid}
+table{font-size:.81rem}
+td,th{padding:10px 7px}
+th{font-size:.73rem}
+td:first-child,th:first-child{display:none}
+aside{padding:19px}
+.worlds{grid-template-columns:1fr;gap:8px}
+.worlds button{grid-template-columns:1fr 1fr;align-items:center;padding:13px}
+.worlds span{grid-row:1/3;grid-column:2;text-align:right;font-size:1.85rem}
+.worlds small:nth-child(3){display:none}
+.worlds b{margin:0;font-size:.77rem}
+}
+@media print{
+:root{font-size:11pt;background:white}
+#pick,#language,#export,summary,footer,.guide{display:none}
+.scroll,ol{max-height:none;overflow:visible}
+.hero,.worlds,.selected,.after{print-color-adjust:exact}
+#board{grid-template-columns:1fr}
+aside,.research,.hero{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg aria-hidden="true" width="39" height="32" viewBox="0 0 46 38" fill="none">
+        <path d="M2 3H44V13a6 6 0 0 0 0 12V35H2V25a6 6 0 0 0 0-12Z" fill="currentColor"/>
+        <path d="M32 3V35" stroke="#fffdf5" stroke-width="2" stroke-dasharray="3 3"/>
+        <path d="M12 19l5 5 9-11" stroke="#c9f699" stroke-width="3"/>
+      </svg>One Ticket
+    </div>
+    <span id="privacy"></span>
+    <button type="button" id="language">English</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Active JavaScript pour exécuter l’analyse locale. Enable JavaScript to run the local audit.</noscript>
+  <div class="launch">
+    <div><h1 id="headline"></h1><p id="intro"></p></div>
+    <button type="button" id="pick"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V3M6 9l6-6 6 6M3 16v5h18v-5"/></svg><span id="filetext"></span></button>
+    <input id="upload" type="file" hidden accept=".csv,text/csv">
+  </div>
+  <div id="settings"></div>
+  <div role="alert" id="error"></div>
+  <div id="results">
+    <div id="metric" role="status" aria-live="polite"></div>
+    <div id="disclosure"></div>
+    <div id="board"></div>
+    <div class="out"><p id="note"></p><button type="button" id="export"></button></div>
+  </div>
+  <div id="story"></div>
+  <footer id="credit"></footer>
+</main>
+<script>/* Exact binary and decimal score audit. All decisions use scaled integers. */
+'use strict';
+const OneTicket = (() => {
+  const maxBytes = 5 * 1024 * 1024;
+  function fail(fr, en) { throw Object.assign(new Error(fr), {en}); }
+
+  // Quoted CSV with embedded delimiters, CRLF and escaped quotes. Reject stray quotes.
+  function records(text) {
+    if (typeof text !== 'string' || new TextEncoder().encode(text).length > maxBytes)
+      fail('Fichier vide ou trop volumineux.', 'Missing or oversized file.');
+    text = text.replace(/^\uFEFF/, '');
+    const result = [];
+    let i = 0, cells = 0;
+    while (i < text.length) {
+      const row = [];
+      while (true) {
+        let field = '';
+        if (text[i] === '"') {
+          i++;
+          while (true) {
+            const j = text.indexOf('"', i);
+            if (j < 0) fail('Guillemets non fermés.', 'Unclosed quote.');
+            field += text.slice(i, j);
+            i = j + 1;
+            if (text[i] !== '"') break;
+            field += '"';
+            i++;
+          }
+          if (i < text.length && !',\r\n'.includes(text[i]))
+            fail('Caractère après les guillemets.', 'Unexpected character after quote.');
+        } else {
+          const start = i;
+          while (i < text.length && !',\r\n'.includes(text[i])) {
+            if (text[i] === '"') fail('Guillemet isolé.', 'Stray quote.');
+            i++;
+          }
+          field = text.slice(start, i);
+        }
+        if (++cells > 350002 || row.length >= 258 || result.length > 50000)
+          fail('Tableau trop grand pour cette page.', 'This table exceeds the browser limits.');
+        row.push(field);
+        if (text[i] !== ',') break;
+        i++;
+      }
+      if (text[i] === '\r') i++;
+      if (text[i] === '\n') i++;
+      result.push(row);
+    }
+    return result;
+  }
+
+  function decimal(value, row, col) {
+    const m = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d{1,3}))?$/.exec(value);
+    if (!m || m[0] !== value || value.length > 90)
+      fail('Nombre invalide, ligne ' + row + ', colonne ' + col + '.', 'Invalid number at record ' + row + ', column ' + col + '.');
+    const fraction = m[3] || m[4] || '';
+    const digits = (m[2] || '') + fraction;
+    const places = fraction.length - Number(m[5] || 0);
+    if (digits.replace(/^0+/,'').length > 60 || Math.abs(places)>60)
+      fail('Précision ou échelle supérieure à 60.', 'Precision or scale exceeds 60.');
+    return [BigInt((m[1] === '-' ? '-' : '') + digits), places];
+  }
+
+  function parse(text) {
+    const [head, ...lines] = records(text);
+    if (!head || !head.includes('task') || !lines.length)
+      fail('En-tête attendu et au moins une ligne de données.', 'Expected a header and at least one data row.');
+    const taskIndex = head.indexOf('task'), groupIndex = head.indexOf('group');
+    const grouped = groupIndex >= 0;
+    const indices = head.map((_, i) => i).filter(i => i !== taskIndex && i !== groupIndex);
+    const names = indices.map(i=>head[i]);
+    function valid(s) {
+      return Boolean(s && s === s.trim() && Array.from(s).length <= 512 &&
+        !/[\p{C}\p{Z}]/u.test(s.replace(/ /g,'')));
+    }
+    if (names.length < 2 || names.length > 256 || names.includes('group') ||
+        !head.every(valid) || new Set(head).size !== head.length)
+      fail('Il faut de 2 à 256 systèmes aux noms uniques. Les noms task et group sont réservés.',
+           'Use 2 to 256 uniquely named systems. task and group are reserved.');
+    if (lines.length * names.length > 250000)
+      fail('Limite de 250 000 scores.', 'Limit of 250,000 scores.');
+    const ids = new Set(), groups = new Set();
+    let places = 0;
+    const rows = lines.map((line, k) => {
+      const id = line[taskIndex], group = grouped ? line[groupIndex] : 'all';
+      if (line.length !== head.length || !valid(id) || !valid(group) || ids.has(id))
+        fail('Ligne ' + (k+2) + ' incomplète, identifiant invalide ou répété.',
+             'Record ' + (k+2) + ' is incomplete or has an invalid or duplicate ID.');
+      ids.add(id);
+      groups.add(group);
+      const values = indices.map(j => {
+        const value = decimal(line[j], k+2, j+1);
+        places = Math.max(places, value[1]);
+        return value;
+      });
+      return {id, group, values};
+    });
+    const scale = 10n ** BigInt(places);
+    const totals = names.map(() => 0n);
+    for (const row of rows) {
+      row.values = row.values.map(([v, p], i) => {
+        const x = v * 10n ** BigInt(places-p);
+        totals[i] += x;
+        return x;
+      });
+    }
+    return {names, rows, grouped, groupCount:groups.size, scale, totals};
+  }
+
+  // Match the Python CLI's Unicode code point order for deterministic tie breaking.
+  function byLabel(a, b) {
+    if (a === b) return 0;
+    if (!/[\uD800-\uDBFF]/.test(a+b)) return a < b ? -1 : 1;
+    const x = Array.from(a), y = Array.from(b);
+    for (let i=0; i<Math.min(x.length,y.length); i++) {
+      const d = x[i].codePointAt(0)-y[i].codePointAt(0);
+      if (d) return d;
+    }
+    return x.length-y.length;
+  }
+
+  function audit(data, direction = 'max', cap = null) {
+    if (!['min','max'].includes(direction) ||
+        (cap !== null && (!Number.isSafeInteger(cap) || cap < 0)))
+      fail('Paramètres invalides.', 'Invalid settings.');
+    const {names, rows, totals} = data;
+    const sign = direction === 'max' ? 1n : -1n;
+    const cmp = (a,b) => a > b ? -1 : a < b ? 1 : 0;
+    const ranking = names.map((_,i) => i).sort((i,j) =>
+      cmp(sign*totals[i],sign*totals[j]) || byLabel(names[i],names[j]));
+    const leaders = ranking.filter(i => totals[i] === totals[ranking[0]]);
+    if (leaders.length !== 1)
+      return {direction, cap, ranking, leaders, minimum:null, comparisons:[]};
+    const lead = leaders[0];
+    const comparisons = ranking.slice(1).map(i => {
+      const gap = (totals[lead] - totals[i]) * sign;
+      const changes = [];
+      for (let k = 0; k < rows.length; k++) {
+        const v = rows[k].values;
+        const gain = (v[lead] - v[i]) * sign;
+        if (gain > 0n) changes.push({k, gain});
+      }
+      // A group quota keeps only its largest positive gains. The globally
+      // largest remaining gains maximize the improvement for each prefix size.
+      changes.sort((a,b) => cmp(a.gain, b.gain) || byLabel(rows[a.k].id, rows[b.k].id));
+      const removed = [], usage = new Map();
+      let improvement = 0n, leadAfter = totals[lead], otherAfter = totals[i];
+      for (const {k, gain} of changes) {
+        if (removed.length >= rows.length-1) break;
+        const {group, values} = rows[k];
+        const used = usage.get(group) || 0;
+        if (cap !== null && used >= cap) continue;
+        usage.set(group, used+1);
+        removed.push(k);
+        leadAfter -= values[lead];
+        otherAfter -= values[i];
+        improvement += gain;
+        if (improvement > gap)
+          return {i, gap, minimum:removed.length, removed, improvement, leadAfter, otherAfter};
+      }
+      return {i, gap, minimum:null, removed:[]};
+    });
+    const minimum = comparisons.reduce((best, c) => c.minimum !== null &&
+      (best === null || c.minimum < best) ? c.minimum : best, null);
+    return {direction, cap, ranking, leaders, minimum, comparisons};
+  }
+
+  return {parse, audit, maxBytes};
+})();
+if (typeof module === 'object' && module.exports) module.exports = OneTicket;
+
+'use strict';
+const $ = id => document.getElementById(id);
+const escapeText = x => String(x).replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+}[c]));
+const builtins = {verified:'SWE-bench Verified', multilingual:'SWE-bench Multilingual', multiverse:'Multiverse'};
+const samples = {"verified":"task,group,Claude 4.5 Opus (high),Gemini 3 Flash (high),MiniMax M2.5 (high),Claude 4.6 Opus,GLM 5 (high),GPT 5.2 (high),Claude 4.5 Sonnet (high),Kimi K2.5 (high),DeepSeek V3.2 (high),Claude 4.5 Haiku (high),GPT 5 mini\nastropy__astropy-12907,astropy__astropy,1,1,1,1,0,1,1,1,1,1,1\nastropy__astropy-13033,astropy__astropy,1,0,0,0,0,0,0,0,0,0,0\nastropy__astropy-13236,astropy__astropy,0,0,0,0,0,0,0,0,0,0,0\nastropy__astropy-13398,astropy__astropy,0,0,0,0,0,0,0,0,0,0,0\nastropy__astropy-13453,astropy__astropy,1,1,1,1,0,1,1,1,1,1,0\nastropy__astropy-13579,astropy__astropy,1,1,1,1,1,1,1,1,1,1,1\nastropy__astropy-13977,astropy__astropy,1,0,0,0,1,0,0,0,0,0,0\nastropy__astropy-14096,astropy__astropy,1,1,1,1,1,1,1,1,1,1,0\nastropy__astropy-14182,astropy__astropy,1,0,1,0,1,1,1,0,1,0,0\nastropy__astropy-14309,astropy__astropy,1,1,1,1,1,1,1,1,1,1,1\nastropy__astropy-14365,astropy__astropy,0,1,1,1,0,0,0,0,0,0,0\nastropy__astropy-14369,astropy__astropy,0,0,0,0,0,0,1,0,0,0,0\nastropy__astropy-14508,astropy__astropy,1,1,1,1,0,1,1,1,1,1,1\nastropy__astropy-14539,astropy__astropy,1,1,1,1,1,1,1,1,1,1,0\nastropy__astropy-14598,astropy__astropy,0,0,0,0,0,0,0,0,0,0,0\nastropy__astropy-14995,astropy__astropy,1,1,1,1,0,1,1,1,1,1,1\nastropy__astropy-7166,astropy__astropy,1,1,1,1,1,1,1,1,1,1,0\nastropy__astropy-7336,astropy__astropy,1,1,1,1,1,1,1,1,1,1,1\nastropy__astropy-7606,astropy__astropy,0,0,0,0,0,0,0,0,0,0,0\nastropy__astropy-7671,astropy__astropy,1,1,1,1,1,1,1,1,1,1,1\nastropy__astropy-8707,astropy__astropy,0,0,0,0,0,0,0,0,0,0,0\nastropy__astropy-8872,astropy__astropy,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-10097,django__django,0,0,0,1,0,0,0,0,0,0,0\ndjango__django-10554,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-10880,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-10914,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-10973,django__django,1,1,1,0,0,0,1,0,0,1,0\ndjango__django-10999,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-11066,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11087,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-11095,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11099,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11119,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11133,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11138,django__django,1,1,0,1,1,1,0,1,0,0,0\ndjango__django-11141,django__django,0,1,0,0,0,0,0,0,0,0,0\ndjango__django-11149,django__django,1,1,1,1,1,0,1,1,1,1,1\ndjango__django-11163,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11179,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11206,django__django,1,1,1,1,1,1,1,1,1,0,1\ndjango__django-11211,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11239,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11265,django__django,0,0,0,0,1,1,0,1,1,1,0\ndjango__django-11276,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11292,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11299,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11333,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11400,django__django,0,1,0,0,0,0,0,0,0,0,0\ndjango__django-11433,django__django,1,0,0,1,0,1,1,0,1,0,0\ndjango__django-11451,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11477,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-11490,django__django,1,1,1,1,1,1,1,1,0,1,1\ndjango__django-11532,django__django,1,1,1,1,1,1,0,1,0,0,0\ndjango__django-11551,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11555,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-11603,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11728,django__django,1,1,0,1,1,1,1,0,0,0,0\ndjango__django-11734,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-11740,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11749,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11790,django__django,1,0,0,1,0,0,0,0,0,0,0\ndjango__django-11815,django__django,0,0,1,1,1,1,1,1,1,1,1\ndjango__django-11820,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-11848,django__django,1,1,1,1,1,1,1,1,1,0,1\ndjango__django-11880,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11885,django__django,0,1,0,0,0,1,0,0,0,1,0\ndjango__django-11951,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-11964,django__django,1,1,0,0,0,1,0,0,0,0,1\ndjango__django-11999,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12039,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12050,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12125,django__django,1,1,1,1,1,1,1,0,1,1,0\ndjango__django-12143,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12155,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12193,django__django,1,1,0,1,1,1,1,1,1,1,1\ndjango__django-12209,django__django,1,1,1,0,1,1,1,1,1,1,1\ndjango__django-12262,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12273,django__django,0,0,0,1,0,0,0,0,0,0,0\ndjango__django-12276,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12304,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12308,django__django,0,0,0,0,0,0,0,0,0,0,1\ndjango__django-12325,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-12406,django__django,1,0,0,0,0,0,0,0,0,0,0\ndjango__django-12419,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12663,django__django,0,1,1,0,1,1,0,1,0,0,0\ndjango__django-12708,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12713,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12741,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12754,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12774,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12858,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-12965,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-13012,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13023,django__django,1,1,1,1,1,0,1,1,1,1,0\ndjango__django-13028,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13033,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13089,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13109,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13112,django__django,1,0,1,1,1,1,1,1,1,1,0\ndjango__django-13121,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-13128,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13158,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-13195,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-13212,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-13279,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13297,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13315,django__django,1,1,1,0,1,1,1,1,1,1,0\ndjango__django-13343,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-13344,django__django,0,0,0,0,1,0,0,0,0,0,0\ndjango__django-13346,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-13363,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13401,django__django,1,1,1,0,1,1,1,1,0,0,1\ndjango__django-13406,django__django,1,0,0,1,0,0,0,1,0,0,0\ndjango__django-13410,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13417,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13449,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-13512,django__django,0,1,0,0,1,0,0,0,0,0,1\ndjango__django-13513,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-13516,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13551,django__django,1,1,1,1,1,1,0,1,1,0,0\ndjango__django-13568,django__django,1,1,1,1,1,1,1,1,1,0,1\ndjango__django-13569,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13590,django__django,1,1,1,0,1,1,1,1,1,1,1\ndjango__django-13658,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13670,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13741,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13786,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13794,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-13807,django__django,1,1,1,0,1,1,1,1,1,1,1\ndjango__django-13809,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13810,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13820,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13821,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13837,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13925,django__django,0,1,0,1,1,1,0,1,1,1,1\ndjango__django-13933,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-13964,django__django,1,1,1,1,1,1,1,1,1,0,0\ndjango__django-14007,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-14011,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-14017,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-14034,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-14053,django__django,0,1,1,1,1,1,0,1,1,1,0\ndjango__django-14089,django__django,1,1,1,1,0,1,1,1,1,1,1\ndjango__django-14122,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14140,django__django,0,0,0,0,0,0,1,1,0,0,0\ndjango__django-14155,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-14170,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-14238,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14311,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14315,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-14349,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-14351,django__django,1,1,1,1,1,1,1,0,0,1,0\ndjango__django-14373,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14376,django__django,1,1,1,0,1,0,0,0,1,0,0\ndjango__django-14404,django__django,0,1,0,1,1,1,1,0,1,0,1\ndjango__django-14434,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14493,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14500,django__django,1,1,1,1,1,1,1,1,0,1,0\ndjango__django-14534,django__django,1,0,1,1,0,0,0,1,0,0,0\ndjango__django-14539,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14559,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14580,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14608,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14631,django__django,1,1,1,1,1,1,1,0,1,1,0\ndjango__django-14672,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14725,django__django,0,0,1,1,0,0,0,1,0,0,0\ndjango__django-14752,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14765,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14771,django__django,1,1,1,1,1,0,1,1,1,1,0\ndjango__django-14787,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-14792,django__django,0,0,0,0,0,0,0,0,1,0,0\ndjango__django-14855,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14915,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-14999,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15022,django__django,0,1,1,0,0,0,0,1,0,0,1\ndjango__django-15037,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15098,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-15103,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15104,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15127,django__django,1,1,1,1,1,1,0,0,1,0,0\ndjango__django-15128,django__django,1,1,1,1,1,1,1,1,1,0,1\ndjango__django-15161,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15252,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-15268,django__django,1,1,1,1,0,1,1,1,1,1,0\ndjango__django-15277,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15278,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15280,django__django,1,1,1,1,1,1,1,0,0,0,0\ndjango__django-15315,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15368,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15375,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15380,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15382,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15467,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15499,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15503,django__django,1,1,1,1,1,0,1,1,0,1,0\ndjango__django-15525,django__django,1,1,1,1,0,1,1,1,1,1,0\ndjango__django-15554,django__django,0,1,1,0,1,1,1,1,1,0,0\ndjango__django-15561,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-15563,django__django,0,1,0,1,1,0,0,0,1,0,0\ndjango__django-15569,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15572,django__django,1,1,1,0,1,1,1,1,1,1,1\ndjango__django-15629,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-15695,django__django,1,0,1,0,0,0,0,0,0,0,0\ndjango__django-15731,django__django,1,0,1,1,1,1,1,1,1,1,1\ndjango__django-15732,django__django,0,0,0,0,1,1,1,0,0,0,0\ndjango__django-15741,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15814,django__django,1,0,1,1,1,1,1,1,1,1,1\ndjango__django-15851,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15863,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15916,django__django,1,1,1,0,0,1,1,0,0,0,0\ndjango__django-15930,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-15957,django__django,0,0,1,1,1,0,1,0,0,0,0\ndjango__django-15973,django__django,0,0,0,1,0,0,0,0,1,0,0\ndjango__django-15987,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16032,django__django,1,1,1,1,1,1,1,1,1,0,0\ndjango__django-16082,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16100,django__django,1,1,1,1,1,1,1,1,0,0,1\ndjango__django-16116,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16136,django__django,1,1,1,1,1,1,1,1,1,0,1\ndjango__django-16139,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16145,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16255,django__django,1,1,1,1,0,1,1,1,1,1,1\ndjango__django-16256,django__django,0,1,0,0,0,0,0,0,0,0,0\ndjango__django-16263,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-16315,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16333,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16429,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16454,django__django,0,0,1,0,0,1,0,0,1,0,0\ndjango__django-16485,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16493,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16502,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-16527,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16560,django__django,0,0,1,0,1,1,0,0,1,0,0\ndjango__django-16569,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16595,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16612,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16631,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-16642,django__django,1,1,1,1,0,1,0,1,0,0,0\ndjango__django-16661,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-16662,django__django,1,1,1,1,1,1,0,1,1,1,1\ndjango__django-16667,django__django,0,0,0,0,0,0,0,0,0,0,0\ndjango__django-16801,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16819,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16877,django__django,1,1,1,1,1,1,1,1,1,0,1\ndjango__django-16899,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-16901,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-16938,django__django,1,1,1,0,1,1,0,1,1,0,0\ndjango__django-16950,django__django,1,1,1,1,1,0,0,1,1,1,0\ndjango__django-17029,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-17084,django__django,1,1,1,1,1,1,1,1,1,1,0\ndjango__django-17087,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-7530,django__django,1,1,1,1,1,1,1,1,1,1,1\ndjango__django-9296,django__django,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-13989,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-14623,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,0\nmatplotlib__matplotlib-20488,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,0\nmatplotlib__matplotlib-20676,matplotlib__matplotlib,0,0,0,0,0,0,0,1,0,0,0\nmatplotlib__matplotlib-20826,matplotlib__matplotlib,1,0,1,0,1,0,0,0,0,0,0\nmatplotlib__matplotlib-20859,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-21568,matplotlib__matplotlib,0,0,0,0,0,0,0,0,0,0,0\nmatplotlib__matplotlib-22719,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-22865,matplotlib__matplotlib,1,1,1,1,1,1,0,1,1,0,0\nmatplotlib__matplotlib-22871,matplotlib__matplotlib,1,1,0,1,1,1,1,0,1,1,0\nmatplotlib__matplotlib-23299,matplotlib__matplotlib,0,0,0,0,0,0,0,0,0,0,0\nmatplotlib__matplotlib-23314,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-23412,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,0\nmatplotlib__matplotlib-23476,matplotlib__matplotlib,0,0,0,0,0,0,0,0,0,0,0\nmatplotlib__matplotlib-24026,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-24149,matplotlib__matplotlib,1,1,1,1,1,1,1,0,1,1,1\nmatplotlib__matplotlib-24177,matplotlib__matplotlib,1,1,0,1,1,1,1,1,0,1,0\nmatplotlib__matplotlib-24570,matplotlib__matplotlib,1,1,1,1,1,1,1,0,1,1,1\nmatplotlib__matplotlib-24627,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-24637,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-24870,matplotlib__matplotlib,0,0,0,0,0,0,0,0,0,0,0\nmatplotlib__matplotlib-24970,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-25122,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-25287,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-25311,matplotlib__matplotlib,0,1,1,1,1,0,1,1,0,1,1\nmatplotlib__matplotlib-25332,matplotlib__matplotlib,1,1,1,1,1,1,1,0,1,1,1\nmatplotlib__matplotlib-25479,matplotlib__matplotlib,0,0,0,0,0,0,0,0,0,0,0\nmatplotlib__matplotlib-25775,matplotlib__matplotlib,1,1,1,1,1,1,1,1,0,0,0\nmatplotlib__matplotlib-25960,matplotlib__matplotlib,1,1,1,1,1,0,0,1,0,0,0\nmatplotlib__matplotlib-26113,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-26208,matplotlib__matplotlib,0,0,0,0,0,0,0,0,0,0,0\nmatplotlib__matplotlib-26291,matplotlib__matplotlib,1,1,1,1,1,1,1,0,1,1,0\nmatplotlib__matplotlib-26342,matplotlib__matplotlib,1,1,1,1,1,1,1,1,1,1,1\nmatplotlib__matplotlib-26466,matplotlib__matplotlib,0,0,0,0,0,0,0,0,0,0,0\nmwaskom__seaborn-3069,mwaskom__seaborn,1,0,1,0,1,0,1,1,1,1,1\nmwaskom__seaborn-3187,mwaskom__seaborn,0,0,1,0,0,0,0,0,0,0,0\npallets__flask-5014,pallets__flask,1,1,1,1,1,1,1,1,1,1,1\npsf__requests-1142,psf__requests,1,1,1,1,1,1,1,1,1,1,1\npsf__requests-1724,psf__requests,1,1,1,1,1,1,1,1,0,1,1\npsf__requests-1766,psf__requests,1,1,1,1,1,1,1,1,1,1,1\npsf__requests-1921,psf__requests,1,1,1,1,1,1,1,1,1,0,1\npsf__requests-2317,psf__requests,1,1,1,1,1,1,1,1,1,0,1\npsf__requests-2931,psf__requests,1,1,0,0,1,0,1,0,0,0,0\npsf__requests-5414,psf__requests,0,1,0,1,1,0,0,0,0,1,1\npsf__requests-6028,psf__requests,1,0,0,0,1,0,0,0,0,0,0\npydata__xarray-2905,pydata__xarray,1,1,1,1,1,1,1,1,1,1,0\npydata__xarray-3095,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-3151,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-3305,pydata__xarray,1,1,1,1,1,1,1,1,1,1,0\npydata__xarray-3677,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-3993,pydata__xarray,1,0,1,1,1,1,1,1,1,0,0\npydata__xarray-4075,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-4094,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-4356,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-4629,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-4687,pydata__xarray,0,0,0,1,0,1,0,0,0,0,0\npydata__xarray-4695,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-4966,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-6461,pydata__xarray,1,1,1,1,1,0,1,1,1,1,0\npydata__xarray-6599,pydata__xarray,0,1,1,0,0,0,0,0,0,0,0\npydata__xarray-6721,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-6744,pydata__xarray,1,1,1,1,1,1,1,1,1,1,0\npydata__xarray-6938,pydata__xarray,1,1,1,0,0,0,0,0,0,0,0\npydata__xarray-6992,pydata__xarray,0,0,0,0,0,0,0,0,0,0,0\npydata__xarray-7229,pydata__xarray,0,0,0,0,0,0,0,0,0,0,0\npydata__xarray-7233,pydata__xarray,1,1,1,1,1,1,1,1,1,1,1\npydata__xarray-7393,pydata__xarray,1,1,1,1,1,1,1,1,0,1,1\npylint-dev__pylint-4551,pylint-dev__pylint,0,0,0,0,0,0,0,0,0,0,0\npylint-dev__pylint-4604,pylint-dev__pylint,0,0,0,0,0,0,0,0,0,0,0\npylint-dev__pylint-4661,pylint-dev__pylint,0,0,0,0,0,0,0,0,0,0,0\npylint-dev__pylint-4970,pylint-dev__pylint,1,1,0,0,0,0,0,0,0,0,0\npylint-dev__pylint-6386,pylint-dev__pylint,0,1,0,0,0,1,1,0,1,0,0\npylint-dev__pylint-6528,pylint-dev__pylint,0,0,0,1,0,0,0,0,0,0,0\npylint-dev__pylint-6903,pylint-dev__pylint,1,1,1,1,1,1,1,1,1,1,1\npylint-dev__pylint-7080,pylint-dev__pylint,0,1,1,0,0,0,0,0,0,1,1\npylint-dev__pylint-7277,pylint-dev__pylint,0,0,0,1,0,0,0,0,0,0,0\npylint-dev__pylint-8898,pylint-dev__pylint,0,0,0,0,0,1,0,0,0,0,0\npytest-dev__pytest-10051,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,0\npytest-dev__pytest-10081,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,0\npytest-dev__pytest-10356,pytest-dev__pytest,0,0,1,0,0,0,0,0,0,0,0\npytest-dev__pytest-5262,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,1\npytest-dev__pytest-5631,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,1\npytest-dev__pytest-5787,pytest-dev__pytest,0,0,0,0,0,1,0,0,0,0,0\npytest-dev__pytest-5809,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,1\npytest-dev__pytest-5840,pytest-dev__pytest,0,0,0,0,0,0,0,0,0,0,0\npytest-dev__pytest-6197,pytest-dev__pytest,1,1,0,1,1,1,0,0,0,0,0\npytest-dev__pytest-6202,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,1\npytest-dev__pytest-7205,pytest-dev__pytest,1,0,1,1,0,1,1,1,0,1,1\npytest-dev__pytest-7236,pytest-dev__pytest,1,1,1,1,1,1,1,0,1,1,0\npytest-dev__pytest-7324,pytest-dev__pytest,1,1,0,1,0,1,1,0,1,1,0\npytest-dev__pytest-7432,pytest-dev__pytest,1,1,0,1,1,1,1,1,1,1,1\npytest-dev__pytest-7490,pytest-dev__pytest,1,0,0,0,0,1,1,0,0,1,0\npytest-dev__pytest-7521,pytest-dev__pytest,1,1,1,1,1,1,1,0,1,1,1\npytest-dev__pytest-7571,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,1\npytest-dev__pytest-7982,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,1\npytest-dev__pytest-8399,pytest-dev__pytest,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-10297,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-10844,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-10908,scikit-learn__scikit-learn,1,1,1,1,1,0,1,1,1,1,1\nscikit-learn__scikit-learn-11310,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-11578,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-12585,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-12682,scikit-learn__scikit-learn,1,1,1,1,0,1,1,1,1,0,1\nscikit-learn__scikit-learn-12973,scikit-learn__scikit-learn,1,1,1,0,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-13124,scikit-learn__scikit-learn,1,1,1,1,1,1,1,0,1,1,1\nscikit-learn__scikit-learn-13135,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-13142,scikit-learn__scikit-learn,1,1,1,1,1,0,1,1,0,1,1\nscikit-learn__scikit-learn-13328,scikit-learn__scikit-learn,1,1,0,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-13439,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-13496,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-13779,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-14053,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-14087,scikit-learn__scikit-learn,1,0,0,1,0,0,0,0,0,0,0\nscikit-learn__scikit-learn-14141,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-14496,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-14629,scikit-learn__scikit-learn,1,1,1,1,1,1,0,1,1,0,0\nscikit-learn__scikit-learn-14710,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,0\nscikit-learn__scikit-learn-14894,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-14983,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,0\nscikit-learn__scikit-learn-15100,scikit-learn__scikit-learn,1,1,0,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-25102,scikit-learn__scikit-learn,1,0,0,1,0,0,1,1,1,0,0\nscikit-learn__scikit-learn-25232,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-25747,scikit-learn__scikit-learn,0,0,1,1,0,0,0,0,0,0,0\nscikit-learn__scikit-learn-25931,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-25973,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,0\nscikit-learn__scikit-learn-26194,scikit-learn__scikit-learn,1,0,0,0,0,0,0,0,1,0,0\nscikit-learn__scikit-learn-26323,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nscikit-learn__scikit-learn-9288,scikit-learn__scikit-learn,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-10323,sphinx-doc__sphinx,1,1,1,1,1,0,1,1,0,0,1\nsphinx-doc__sphinx-10435,sphinx-doc__sphinx,0,0,0,0,1,1,0,0,0,0,0\nsphinx-doc__sphinx-10449,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-10466,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-10614,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-10673,sphinx-doc__sphinx,1,1,0,1,1,0,1,1,0,1,1\nsphinx-doc__sphinx-11445,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,0\nsphinx-doc__sphinx-11510,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-7440,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-7454,sphinx-doc__sphinx,1,0,1,1,1,1,0,1,1,1,0\nsphinx-doc__sphinx-7462,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-7590,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-7748,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-7757,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,0\nsphinx-doc__sphinx-7889,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-7910,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-7985,sphinx-doc__sphinx,0,1,1,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-8035,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,0\nsphinx-doc__sphinx-8056,sphinx-doc__sphinx,1,0,1,0,0,0,0,1,0,0,1\nsphinx-doc__sphinx-8120,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-8265,sphinx-doc__sphinx,1,1,1,1,1,1,0,0,1,0,0\nsphinx-doc__sphinx-8269,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-8459,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-8475,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-8548,sphinx-doc__sphinx,0,0,0,1,0,0,0,1,0,0,1\nsphinx-doc__sphinx-8551,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-8593,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-8595,sphinx-doc__sphinx,1,1,1,0,1,1,1,1,1,1,1\nsphinx-doc__sphinx-8621,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,0,0\nsphinx-doc__sphinx-8638,sphinx-doc__sphinx,1,0,1,1,0,1,0,0,0,0,0\nsphinx-doc__sphinx-8721,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-9229,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-9230,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,0\nsphinx-doc__sphinx-9258,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,0,0,1\nsphinx-doc__sphinx-9281,sphinx-doc__sphinx,1,0,1,1,1,1,0,0,0,1,1\nsphinx-doc__sphinx-9320,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-9367,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-9461,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-9591,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,0\nsphinx-doc__sphinx-9602,sphinx-doc__sphinx,0,0,0,0,0,0,0,0,0,0,0\nsphinx-doc__sphinx-9658,sphinx-doc__sphinx,1,1,1,1,0,1,1,1,1,0,1\nsphinx-doc__sphinx-9673,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,0\nsphinx-doc__sphinx-9698,sphinx-doc__sphinx,1,1,1,1,1,1,1,1,1,1,1\nsphinx-doc__sphinx-9711,sphinx-doc__sphinx,1,1,1,0,1,1,1,1,1,1,1\nsympy__sympy-11618,sympy__sympy,1,1,1,1,1,0,1,1,1,1,0\nsympy__sympy-12096,sympy__sympy,1,1,1,1,0,0,1,1,1,1,0\nsympy__sympy-12419,sympy__sympy,1,1,1,1,1,0,1,1,1,1,0\nsympy__sympy-12481,sympy__sympy,1,1,1,1,1,0,1,1,1,1,1\nsympy__sympy-12489,sympy__sympy,1,1,0,1,0,1,0,0,0,0,0\nsympy__sympy-13031,sympy__sympy,0,1,0,0,0,1,0,0,1,1,0\nsympy__sympy-13091,sympy__sympy,1,1,1,1,1,1,1,1,0,0,0\nsympy__sympy-13372,sympy__sympy,1,1,1,1,1,0,1,1,1,1,1\nsympy__sympy-13480,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-13551,sympy__sympy,1,1,1,1,1,1,1,1,1,1,0\nsympy__sympy-13615,sympy__sympy,1,1,1,1,1,1,1,0,1,1,1\nsympy__sympy-13647,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-13757,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-13798,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-13852,sympy__sympy,0,0,1,0,0,0,0,0,0,0,0\nsympy__sympy-13877,sympy__sympy,0,1,1,1,0,1,0,0,0,0,1\nsympy__sympy-13878,sympy__sympy,1,1,1,1,0,0,1,1,1,1,1\nsympy__sympy-13974,sympy__sympy,0,0,0,0,0,0,0,0,1,0,0\nsympy__sympy-14248,sympy__sympy,0,1,1,1,0,0,0,0,0,0,0\nsympy__sympy-14531,sympy__sympy,1,1,1,1,1,1,1,1,1,1,0\nsympy__sympy-14711,sympy__sympy,1,1,1,1,1,1,1,1,1,0,0\nsympy__sympy-14976,sympy__sympy,0,0,1,1,0,0,1,0,0,0,1\nsympy__sympy-15017,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-15345,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-15349,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-15599,sympy__sympy,0,1,1,0,1,1,0,0,0,0,0\nsympy__sympy-15809,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-15875,sympy__sympy,0,0,1,0,0,0,0,1,0,0,0\nsympy__sympy-15976,sympy__sympy,1,1,1,1,0,0,1,1,0,1,0\nsympy__sympy-16450,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-16597,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-16766,sympy__sympy,1,1,1,1,1,1,1,1,1,1,0\nsympy__sympy-16792,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-16886,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-17139,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-17318,sympy__sympy,0,0,0,1,0,0,0,0,0,0,0\nsympy__sympy-17630,sympy__sympy,0,0,0,0,1,0,0,0,0,0,0\nsympy__sympy-17655,sympy__sympy,1,1,1,1,1,1,1,1,1,1,0\nsympy__sympy-18189,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-18199,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-18211,sympy__sympy,1,0,0,1,0,0,1,1,0,1,0\nsympy__sympy-18698,sympy__sympy,1,0,1,1,1,1,0,1,1,0,1\nsympy__sympy-18763,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-19040,sympy__sympy,1,1,1,0,1,1,1,1,1,0,0\nsympy__sympy-19346,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-19495,sympy__sympy,0,1,1,1,1,1,1,0,1,1,0\nsympy__sympy-19637,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-19783,sympy__sympy,1,1,1,1,1,1,1,1,1,1,0\nsympy__sympy-19954,sympy__sympy,1,1,1,1,0,1,1,1,1,1,1\nsympy__sympy-20154,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-20428,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-20438,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-20590,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-20801,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-20916,sympy__sympy,1,0,1,1,0,0,0,0,0,0,0\nsympy__sympy-21379,sympy__sympy,1,1,0,1,1,1,0,0,1,0,0\nsympy__sympy-21596,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-21612,sympy__sympy,1,0,0,1,1,1,0,0,0,0,0\nsympy__sympy-21847,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-21930,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-22080,sympy__sympy,0,0,0,0,0,0,0,0,0,0,0\nsympy__sympy-22456,sympy__sympy,1,1,0,0,1,1,1,1,1,1,1\nsympy__sympy-22714,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-22914,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-23262,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-23413,sympy__sympy,1,1,1,1,1,1,0,1,1,1,0\nsympy__sympy-23534,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-23824,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-23950,sympy__sympy,0,0,1,1,0,0,0,0,0,1,0\nsympy__sympy-24066,sympy__sympy,1,1,1,1,1,1,1,1,1,1,0\nsympy__sympy-24213,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-24443,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-24539,sympy__sympy,1,1,1,1,1,1,1,1,1,1,1\nsympy__sympy-24562,sympy__sympy,1,1,1,1,0,1,1,1,0,1,0\nsympy__sympy-24661,sympy__sympy,1,1,1,1,1,0,1,1,1,1,1\n","multilingual":"task,group,Gemini 3 Flash,Claude 4.6 Opus,Claude 4.5 Opus,GLM 5,Gemini 3 Pro,Kimi K2.5,Claude 4.5 Sonnet,GPT 5.2 (high),Claude 4.5 Haiku,DeepSeek V3.2,GPT 5 mini\napache__druid-13704,apache__druid,1,1,1,1,1,0,1,1,1,0,0\napache__druid-14092,apache__druid,1,0,0,0,1,0,0,1,0,0,0\napache__druid-14136,apache__druid,0,0,1,0,0,0,1,1,0,0,0\napache__druid-15402,apache__druid,0,1,1,1,1,0,1,0,1,0,0\napache__druid-16875,apache__druid,1,1,1,1,1,0,1,0,1,0,0\napache__lucene-11760,apache__lucene,1,1,1,1,1,1,1,1,1,1,1\napache__lucene-12022,apache__lucene,1,0,0,1,0,1,0,1,0,0,0\napache__lucene-12196,apache__lucene,1,0,1,1,1,1,1,1,1,1,1\napache__lucene-12212,apache__lucene,1,1,0,1,1,1,1,1,1,0,1\napache__lucene-12626,apache__lucene,1,1,1,1,1,1,1,1,1,1,1\napache__lucene-13170,apache__lucene,1,1,1,1,1,1,0,1,0,1,1\napache__lucene-13301,apache__lucene,1,1,1,1,0,1,1,0,1,1,1\napache__lucene-13494,apache__lucene,1,1,1,1,1,1,1,1,1,0,0\napache__lucene-13704,apache__lucene,1,1,0,1,1,1,1,1,0,1,0\nastral-sh__ruff-15309,astral-sh__ruff,0,1,0,0,0,0,0,0,0,0,0\nastral-sh__ruff-15330,astral-sh__ruff,1,1,1,1,1,1,1,1,1,1,0\nastral-sh__ruff-15356,astral-sh__ruff,0,1,1,1,1,0,0,0,1,0,0\nastral-sh__ruff-15394,astral-sh__ruff,0,0,0,0,0,0,0,0,0,0,0\nastral-sh__ruff-15443,astral-sh__ruff,1,1,1,1,1,1,1,1,1,1,1\nastral-sh__ruff-15543,astral-sh__ruff,1,1,1,1,1,1,1,1,0,1,1\nastral-sh__ruff-15626,astral-sh__ruff,1,1,1,1,1,1,1,1,1,0,0\naxios__axios-4731,axios__axios,1,1,1,1,1,1,1,1,1,1,0\naxios__axios-4738,axios__axios,1,1,1,1,1,1,1,0,1,0,0\naxios__axios-5085,axios__axios,1,1,1,1,1,1,1,1,1,1,0\naxios__axios-5316,axios__axios,0,0,0,0,0,0,0,0,0,0,0\naxios__axios-5892,axios__axios,1,1,1,1,1,1,1,1,1,1,1\naxios__axios-6539,axios__axios,0,1,1,0,0,0,0,0,0,0,0\nbabel__babel-13928,babel__babel,1,1,1,1,1,1,1,1,1,0,1\nbabel__babel-14532,babel__babel,1,1,1,1,1,1,1,1,1,0,0\nbabel__babel-15445,babel__babel,0,1,1,1,0,0,1,0,0,1,0\nbabel__babel-15649,babel__babel,0,1,0,1,0,0,0,0,0,1,0\nbabel__babel-16130,babel__babel,0,1,0,0,0,0,0,1,0,0,0\nbriannesbitt__carbon-2665,briannesbitt__carbon,1,1,1,1,1,1,1,1,1,1,1\nbriannesbitt__carbon-2752,briannesbitt__carbon,1,1,1,1,1,1,1,1,1,1,0\nbriannesbitt__carbon-2762,briannesbitt__carbon,1,1,1,1,1,1,1,0,1,1,1\nbriannesbitt__carbon-2813,briannesbitt__carbon,0,0,0,0,0,0,1,0,0,1,0\nbriannesbitt__carbon-2981,briannesbitt__carbon,1,1,1,1,1,1,1,1,1,1,1\nbriannesbitt__carbon-3005,briannesbitt__carbon,0,1,0,1,0,1,1,1,0,0,0\nbriannesbitt__carbon-3041,briannesbitt__carbon,0,0,0,1,0,0,0,0,1,0,0\nbriannesbitt__carbon-3073,briannesbitt__carbon,1,1,1,1,1,1,1,1,1,1,1\nbriannesbitt__carbon-3098,briannesbitt__carbon,1,1,1,1,1,1,1,1,1,1,1\nbriannesbitt__carbon-3103,briannesbitt__carbon,1,1,1,1,1,1,1,1,1,1,1\nburntsushi__ripgrep-2209,burntsushi__ripgrep,1,1,1,1,0,1,1,1,1,0,0\nburntsushi__ripgrep-2576,burntsushi__ripgrep,1,1,1,1,1,1,1,1,1,0,0\ncaddyserver__caddy-4774,caddyserver__caddy,0,0,0,1,1,0,1,1,0,1,0\ncaddyserver__caddy-4943,caddyserver__caddy,0,0,0,0,0,0,0,0,0,0,0\ncaddyserver__caddy-5404,caddyserver__caddy,0,0,0,0,0,0,0,0,0,0,0\ncaddyserver__caddy-5626,caddyserver__caddy,1,1,1,1,1,1,1,1,1,1,0\ncaddyserver__caddy-5761,caddyserver__caddy,0,0,0,0,0,0,0,0,0,0,0\ncaddyserver__caddy-5870,caddyserver__caddy,1,1,1,1,0,1,1,1,1,1,1\ncaddyserver__caddy-5995,caddyserver__caddy,1,1,1,0,1,1,1,1,1,1,1\ncaddyserver__caddy-6051,caddyserver__caddy,0,0,0,0,0,1,0,0,0,1,0\ncaddyserver__caddy-6115,caddyserver__caddy,0,0,0,1,0,0,0,0,1,1,0\ncaddyserver__caddy-6288,caddyserver__caddy,1,1,1,1,1,0,1,1,0,1,1\ncaddyserver__caddy-6345,caddyserver__caddy,1,0,0,0,0,1,1,0,1,0,0\ncaddyserver__caddy-6350,caddyserver__caddy,1,1,1,1,1,1,1,1,1,0,0\ncaddyserver__caddy-6370,caddyserver__caddy,1,1,1,1,1,1,1,1,1,1,0\ncaddyserver__caddy-6411,caddyserver__caddy,0,0,0,0,0,1,0,0,0,0,1\nfacebook__docusaurus-10130,facebook__docusaurus,1,1,1,1,1,1,1,1,1,1,1\nfacebook__docusaurus-10309,facebook__docusaurus,1,1,1,1,1,1,1,1,1,1,1\nfacebook__docusaurus-8927,facebook__docusaurus,0,0,0,0,0,0,0,0,0,0,0\nfacebook__docusaurus-9183,facebook__docusaurus,0,0,0,0,0,0,0,0,0,0,0\nfacebook__docusaurus-9897,facebook__docusaurus,1,0,1,1,1,0,1,1,0,1,0\nfaker-ruby__faker-2705,faker-ruby__faker,1,1,1,0,0,1,1,0,1,0,0\nfaker-ruby__faker-2970,faker-ruby__faker,0,1,1,1,1,1,1,1,1,1,0\nfastlane__fastlane-19207,fastlane__fastlane,0,0,0,0,0,1,0,0,0,0,0\nfastlane__fastlane-19304,fastlane__fastlane,1,0,1,1,1,0,1,1,1,1,0\nfastlane__fastlane-19765,fastlane__fastlane,1,1,1,1,1,1,1,0,1,1,1\nfastlane__fastlane-20642,fastlane__fastlane,0,0,0,0,0,0,0,0,0,0,0\nfastlane__fastlane-20958,fastlane__fastlane,1,1,1,1,1,1,1,0,1,1,1\nfastlane__fastlane-20975,fastlane__fastlane,1,1,1,1,1,1,0,1,1,1,1\nfastlane__fastlane-21857,fastlane__fastlane,1,1,1,1,1,0,1,1,0,0,1\nfluent__fluentd-3328,fluent__fluentd,1,0,1,0,1,0,1,1,0,1,0\nfluent__fluentd-3466,fluent__fluentd,0,0,0,0,0,0,0,0,1,0,0\nfluent__fluentd-3608,fluent__fluentd,1,1,1,1,1,1,1,1,1,1,1\nfluent__fluentd-3616,fluent__fluentd,1,1,1,1,1,1,1,1,1,1,1\nfluent__fluentd-3631,fluent__fluentd,1,1,1,1,1,1,1,1,1,1,0\nfluent__fluentd-3640,fluent__fluentd,0,1,1,0,0,1,0,0,1,0,0\nfluent__fluentd-3641,fluent__fluentd,0,0,0,0,0,0,0,0,0,0,0\nfluent__fluentd-3917,fluent__fluentd,1,1,1,1,0,1,1,1,1,1,0\nfluent__fluentd-4030,fluent__fluentd,1,1,1,1,0,1,1,1,1,1,0\nfluent__fluentd-4311,fluent__fluentd,0,1,1,1,0,1,1,0,1,0,0\nfluent__fluentd-4598,fluent__fluentd,1,1,1,1,1,1,1,1,1,1,1\nfluent__fluentd-4655,fluent__fluentd,1,1,1,1,1,1,1,1,1,1,1\nfmtlib__fmt-1683,fmtlib__fmt,1,0,1,1,1,1,0,0,1,0,0\nfmtlib__fmt-2310,fmtlib__fmt,1,0,0,1,0,0,0,0,0,0,0\nfmtlib__fmt-2317,fmtlib__fmt,1,1,1,1,1,1,1,1,1,1,1\nfmtlib__fmt-2457,fmtlib__fmt,1,1,1,1,1,1,1,1,1,1,0\nfmtlib__fmt-3158,fmtlib__fmt,1,0,0,0,1,0,0,0,0,0,1\nfmtlib__fmt-3248,fmtlib__fmt,1,1,1,1,1,1,1,1,1,1,1\nfmtlib__fmt-3272,fmtlib__fmt,1,1,1,1,0,1,1,1,1,1,0\nfmtlib__fmt-3729,fmtlib__fmt,1,1,1,1,1,1,1,1,1,1,1\nfmtlib__fmt-3750,fmtlib__fmt,0,0,0,0,0,1,0,0,0,0,0\nfmtlib__fmt-3863,fmtlib__fmt,1,0,0,0,1,0,1,0,0,1,0\nfmtlib__fmt-3901,fmtlib__fmt,1,1,1,1,1,1,1,1,1,1,1\ngin-gonic__gin-1805,gin-gonic__gin,1,1,1,1,1,1,1,1,1,0,0\ngin-gonic__gin-1957,gin-gonic__gin,1,1,1,0,0,0,0,1,0,0,0\ngin-gonic__gin-2121,gin-gonic__gin,1,1,1,1,1,1,1,1,1,1,1\ngin-gonic__gin-2755,gin-gonic__gin,0,0,0,0,0,0,0,0,0,0,0\ngin-gonic__gin-3227,gin-gonic__gin,0,0,0,0,0,0,0,0,0,0,0\ngin-gonic__gin-3741,gin-gonic__gin,1,1,1,1,1,0,0,1,0,0,1\ngin-gonic__gin-3820,gin-gonic__gin,0,0,0,0,0,0,0,0,0,0,0\ngin-gonic__gin-4003,gin-gonic__gin,1,1,1,1,1,1,1,1,1,1,1\ngohugoio__hugo-12171,gohugoio__hugo,1,1,1,1,1,1,1,1,1,1,0\ngohugoio__hugo-12204,gohugoio__hugo,0,0,1,1,0,1,1,0,0,1,0\ngohugoio__hugo-12343,gohugoio__hugo,1,1,1,1,1,1,0,1,0,1,1\ngohugoio__hugo-12448,gohugoio__hugo,1,0,0,0,0,1,0,0,0,0,0\ngohugoio__hugo-12562,gohugoio__hugo,1,1,1,1,1,1,1,0,1,1,0\ngohugoio__hugo-12579,gohugoio__hugo,1,1,1,1,1,1,1,1,1,1,1\ngohugoio__hugo-12768,gohugoio__hugo,1,1,1,1,1,1,1,1,1,1,1\ngoogle__gson-1014,google__gson,1,0,1,1,0,1,1,0,1,0,1\ngoogle__gson-1093,google__gson,1,0,1,1,0,1,1,0,1,1,1\ngoogle__gson-1100,google__gson,1,0,0,1,0,0,0,0,0,0,0\ngoogle__gson-2024,google__gson,1,0,1,1,1,1,1,0,1,0,1\ngoogle__gson-2061,google__gson,1,0,1,1,0,0,1,0,0,1,0\ngoogle__gson-2134,google__gson,1,1,1,1,1,1,1,0,1,1,0\ngoogle__gson-2158,google__gson,1,1,1,1,1,0,0,0,0,0,0\ngoogle__gson-2311,google__gson,1,1,1,1,1,1,1,0,0,1,0\ngoogle__gson-2479,google__gson,0,1,1,0,0,0,0,0,0,0,0\nhashicorp__terraform-34580,hashicorp__terraform,1,1,1,1,1,1,1,1,1,1,1\nhashicorp__terraform-34814,hashicorp__terraform,1,1,1,1,1,1,1,1,0,1,0\nhashicorp__terraform-34900,hashicorp__terraform,0,0,0,0,0,0,0,0,0,0,0\nhashicorp__terraform-35543,hashicorp__terraform,0,0,0,0,0,0,0,0,0,0,0\nhashicorp__terraform-35611,hashicorp__terraform,1,1,1,1,1,1,0,1,0,0,0\nimmutable-js__immutable-js-2005,immutable-js__immutable-js,1,1,1,1,1,1,1,1,1,1,0\nimmutable-js__immutable-js-2006,immutable-js__immutable-js,1,1,1,1,1,1,1,1,1,1,1\njavaparser__javaparser-4538,javaparser__javaparser,1,1,1,1,1,1,1,1,1,1,1\njavaparser__javaparser-4561,javaparser__javaparser,1,1,1,1,1,1,1,1,1,1,1\njekyll__jekyll-8047,jekyll__jekyll,1,1,1,1,1,1,1,1,0,1,0\njekyll__jekyll-8167,jekyll__jekyll,1,1,1,1,1,1,1,1,1,1,1\njekyll__jekyll-8761,jekyll__jekyll,0,0,0,0,0,0,0,0,0,0,0\njekyll__jekyll-8771,jekyll__jekyll,0,0,0,0,0,0,0,0,0,0,0\njekyll__jekyll-9141,jekyll__jekyll,0,0,0,0,0,0,0,0,0,0,0\njordansissel__fpm-1829,jordansissel__fpm,0,0,0,0,0,0,0,0,0,0,0\njordansissel__fpm-1850,jordansissel__fpm,1,1,1,1,1,1,1,1,1,0,1\njqlang__jq-2235,jqlang__jq,0,0,0,1,0,1,0,0,0,0,0\njqlang__jq-2598,jqlang__jq,1,1,1,1,1,1,1,1,1,1,1\njqlang__jq-2650,jqlang__jq,1,1,0,0,1,1,0,1,0,0,0\njqlang__jq-2658,jqlang__jq,1,1,0,1,1,1,1,1,1,1,1\njqlang__jq-2681,jqlang__jq,1,1,1,0,1,0,1,1,1,0,1\njqlang__jq-2728,jqlang__jq,0,0,0,0,1,0,0,0,0,0,0\njqlang__jq-2750,jqlang__jq,0,0,0,0,0,0,0,1,1,0,0\njqlang__jq-2839,jqlang__jq,1,1,1,1,1,0,1,1,0,1,0\njqlang__jq-2919,jqlang__jq,1,1,1,1,1,1,1,1,1,1,0\nlaravel__framework-46234,laravel__framework,0,0,0,0,0,0,0,1,1,1,1\nlaravel__framework-48573,laravel__framework,1,1,0,1,0,0,1,0,0,0,0\nlaravel__framework-48636,laravel__framework,1,1,1,1,1,1,1,1,1,1,1\nlaravel__framework-51195,laravel__framework,0,0,0,1,0,0,1,1,1,0,0\nlaravel__framework-51890,laravel__framework,1,1,1,1,1,1,1,0,1,1,0\nlaravel__framework-52451,laravel__framework,1,1,1,1,1,1,1,1,1,1,0\nlaravel__framework-52680,laravel__framework,1,1,1,1,1,0,1,1,1,1,0\nlaravel__framework-52684,laravel__framework,1,1,1,1,1,1,1,1,1,1,1\nlaravel__framework-52866,laravel__framework,1,1,1,1,1,1,1,1,1,1,1\nlaravel__framework-53206,laravel__framework,1,1,1,1,1,1,1,1,1,1,1\nlaravel__framework-53696,laravel__framework,1,1,1,1,1,1,1,1,1,1,1\nlaravel__framework-53914,laravel__framework,1,1,1,1,1,1,1,1,1,1,1\nlaravel__framework-53949,laravel__framework,1,1,1,1,1,1,1,1,1,1,1\nmicropython__micropython-10095,micropython__micropython,1,1,1,1,1,1,1,1,1,1,0\nmicropython__micropython-12158,micropython__micropython,1,0,0,1,0,0,0,0,0,0,0\nmicropython__micropython-13039,micropython__micropython,1,1,1,1,1,1,1,1,1,1,1\nmicropython__micropython-13569,micropython__micropython,1,1,1,1,1,1,1,1,1,0,0\nmicropython__micropython-15898,micropython__micropython,1,1,1,1,1,1,1,1,1,1,0\nmrdoob__three.js-25687,mrdoob__three.js,0,1,0,0,0,0,0,0,0,1,0\nmrdoob__three.js-26589,mrdoob__three.js,1,1,1,1,1,1,1,1,1,1,1\nmrdoob__three.js-27395,mrdoob__three.js,1,1,1,1,1,1,1,1,1,1,1\nnlohmann__json-4237,nlohmann__json,1,1,1,1,1,1,1,1,1,1,1\nnushell__nushell-12901,nushell__nushell,1,1,1,1,1,1,1,1,1,1,1\nnushell__nushell-12950,nushell__nushell,1,1,1,1,1,1,1,1,1,1,1\nnushell__nushell-13246,nushell__nushell,1,1,1,1,1,1,1,1,1,1,1\nnushell__nushell-13605,nushell__nushell,1,1,1,1,0,1,1,1,1,1,1\nnushell__nushell-13831,nushell__nushell,1,1,1,1,1,1,1,0,1,1,0\nphp-cs-fixer__php-cs-fixer-7523,php-cs-fixer__php-cs-fixer,1,1,1,1,1,1,1,1,1,1,1\nphp-cs-fixer__php-cs-fixer-7635,php-cs-fixer__php-cs-fixer,0,0,0,0,0,0,0,0,0,0,0\nphp-cs-fixer__php-cs-fixer-7663,php-cs-fixer__php-cs-fixer,0,0,0,0,0,0,0,0,0,0,0\nphp-cs-fixer__php-cs-fixer-7875,php-cs-fixer__php-cs-fixer,0,0,1,0,0,0,0,0,0,0,0\nphp-cs-fixer__php-cs-fixer-7998,php-cs-fixer__php-cs-fixer,0,0,0,1,0,0,0,0,0,0,0\nphp-cs-fixer__php-cs-fixer-8064,php-cs-fixer__php-cs-fixer,1,1,1,1,1,1,1,1,1,1,1\nphp-cs-fixer__php-cs-fixer-8075,php-cs-fixer__php-cs-fixer,0,1,1,0,1,1,0,0,1,1,0\nphp-cs-fixer__php-cs-fixer-8256,php-cs-fixer__php-cs-fixer,1,1,1,1,1,1,1,1,1,1,0\nphp-cs-fixer__php-cs-fixer-8331,php-cs-fixer__php-cs-fixer,1,1,1,1,1,1,1,1,1,1,1\nphp-cs-fixer__php-cs-fixer-8367,php-cs-fixer__php-cs-fixer,1,1,1,1,1,1,1,1,1,1,1\nphpoffice__phpspreadsheet-3463,phpoffice__phpspreadsheet,1,1,1,1,0,1,1,1,1,1,0\nphpoffice__phpspreadsheet-3469,phpoffice__phpspreadsheet,0,0,0,0,0,0,0,0,0,0,0\nphpoffice__phpspreadsheet-3570,phpoffice__phpspreadsheet,0,1,0,0,0,0,0,0,0,0,0\nphpoffice__phpspreadsheet-3659,phpoffice__phpspreadsheet,0,0,0,0,0,0,0,0,0,0,0\nphpoffice__phpspreadsheet-3903,phpoffice__phpspreadsheet,1,1,1,1,1,1,1,1,1,1,1\nphpoffice__phpspreadsheet-3940,phpoffice__phpspreadsheet,1,1,1,1,1,1,1,1,1,1,1\nphpoffice__phpspreadsheet-4114,phpoffice__phpspreadsheet,1,1,1,1,1,1,0,1,1,0,0\nphpoffice__phpspreadsheet-4186,phpoffice__phpspreadsheet,1,1,1,1,1,1,1,1,1,1,1\nphpoffice__phpspreadsheet-4214,phpoffice__phpspreadsheet,1,1,1,1,1,1,1,1,1,1,0\nphpoffice__phpspreadsheet-4313,phpoffice__phpspreadsheet,1,1,1,1,0,1,1,1,0,0,0\npreactjs__preact-2757,preactjs__preact,0,1,1,1,1,0,0,1,0,1,0\npreactjs__preact-2896,preactjs__preact,1,1,1,1,1,1,1,1,0,1,0\npreactjs__preact-2927,preactjs__preact,1,0,1,1,1,1,1,1,1,1,0\npreactjs__preact-3010,preactjs__preact,1,1,1,1,1,1,1,1,1,1,1\npreactjs__preact-3062,preactjs__preact,1,1,1,0,1,1,1,1,1,0,1\npreactjs__preact-3345,preactjs__preact,0,1,0,0,0,0,0,0,0,0,0\npreactjs__preact-3454,preactjs__preact,0,1,1,1,1,1,1,1,1,1,1\npreactjs__preact-3562,preactjs__preact,1,1,1,0,1,1,0,1,1,1,0\npreactjs__preact-3567,preactjs__preact,0,1,0,0,0,0,0,1,0,0,0\npreactjs__preact-3689,preactjs__preact,1,1,1,1,1,1,1,1,1,1,1\npreactjs__preact-3739,preactjs__preact,1,1,1,1,1,1,0,1,1,0,0\npreactjs__preact-3763,preactjs__preact,1,1,1,1,1,1,1,1,1,0,1\npreactjs__preact-4152,preactjs__preact,1,1,1,1,1,1,1,1,1,1,1\npreactjs__preact-4182,preactjs__preact,1,1,1,1,1,0,1,1,0,0,0\npreactjs__preact-4245,preactjs__preact,1,1,1,0,1,0,1,1,1,0,0\npreactjs__preact-4316,preactjs__preact,1,1,1,0,1,1,1,1,1,1,0\npreactjs__preact-4436,preactjs__preact,0,1,1,0,1,1,0,0,0,0,0\nprojectlombok__lombok-2792,projectlombok__lombok,1,0,0,1,0,1,0,1,0,0,0\nprojectlombok__lombok-3009,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,0\nprojectlombok__lombok-3042,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,1\nprojectlombok__lombok-3052,projectlombok__lombok,0,1,0,0,0,0,0,0,0,0,0\nprojectlombok__lombok-3215,projectlombok__lombok,0,0,0,0,0,0,0,0,1,0,0\nprojectlombok__lombok-3312,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,0\nprojectlombok__lombok-3326,projectlombok__lombok,0,0,0,1,0,1,1,0,0,0,0\nprojectlombok__lombok-3350,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,0\nprojectlombok__lombok-3371,projectlombok__lombok,0,1,1,1,1,1,1,1,1,1,0\nprojectlombok__lombok-3422,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,1\nprojectlombok__lombok-3479,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,1\nprojectlombok__lombok-3486,projectlombok__lombok,1,1,1,1,1,1,0,1,1,1,1\nprojectlombok__lombok-3571,projectlombok__lombok,1,1,1,1,1,1,1,1,1,0,0\nprojectlombok__lombok-3594,projectlombok__lombok,1,1,1,1,1,1,1,1,0,1,0\nprojectlombok__lombok-3602,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,1\nprojectlombok__lombok-3674,projectlombok__lombok,0,1,1,0,1,0,0,0,1,1,0\nprojectlombok__lombok-3697,projectlombok__lombok,1,1,1,1,1,1,1,1,1,1,0\nprometheus__prometheus-10633,prometheus__prometheus,0,0,0,0,0,0,0,0,0,0,0\nprometheus__prometheus-10720,prometheus__prometheus,1,1,1,1,1,1,1,1,1,1,1\nprometheus__prometheus-11859,prometheus__prometheus,0,0,0,0,0,0,0,0,0,0,0\nprometheus__prometheus-12874,prometheus__prometheus,1,1,1,1,1,1,1,1,1,1,0\nprometheus__prometheus-13845,prometheus__prometheus,1,1,1,1,1,1,1,1,1,1,1\nprometheus__prometheus-14861,prometheus__prometheus,1,1,0,0,1,0,0,0,1,0,1\nprometheus__prometheus-15142,prometheus__prometheus,0,0,0,0,0,0,1,0,0,0,0\nprometheus__prometheus-9248,prometheus__prometheus,1,0,1,1,0,1,1,0,1,0,0\nreactivex__rxjava-7597,reactivex__rxjava,1,1,1,1,1,1,1,1,1,1,1\nredis__redis-10068,redis__redis,1,1,1,1,1,1,1,1,1,1,1\nredis__redis-10095,redis__redis,1,1,1,1,1,1,1,1,0,0,1\nredis__redis-10764,redis__redis,1,1,1,1,1,1,1,1,1,1,0\nredis__redis-11279,redis__redis,0,0,0,0,0,0,0,0,0,0,0\nredis__redis-11510,redis__redis,1,0,1,1,1,0,1,1,0,1,0\nredis__redis-11631,redis__redis,1,1,1,1,1,1,1,1,1,1,1\nredis__redis-11734,redis__redis,0,0,0,0,0,0,1,0,1,1,0\nredis__redis-12272,redis__redis,1,1,0,0,1,1,0,1,0,0,0\nredis__redis-12472,redis__redis,1,1,1,1,1,1,1,1,1,1,0\nredis__redis-13115,redis__redis,0,1,0,0,1,1,1,1,1,1,0\nredis__redis-13338,redis__redis,0,0,0,0,0,1,0,0,0,0,0\nredis__redis-9733,redis__redis,1,1,1,1,1,1,1,1,1,1,1\nrubocop__rubocop-13362,rubocop__rubocop,1,1,1,1,1,1,1,1,0,1,1\nrubocop__rubocop-13375,rubocop__rubocop,1,1,1,1,1,1,1,1,1,1,0\nrubocop__rubocop-13393,rubocop__rubocop,1,0,0,0,0,1,0,0,0,0,0\nrubocop__rubocop-13396,rubocop__rubocop,0,1,0,0,1,0,0,1,0,0,0\nrubocop__rubocop-13424,rubocop__rubocop,1,1,1,1,1,1,1,1,1,1,0\nrubocop__rubocop-13431,rubocop__rubocop,1,0,0,1,1,1,0,1,1,1,0\nrubocop__rubocop-13479,rubocop__rubocop,1,1,1,1,1,1,1,1,1,1,1\nrubocop__rubocop-13503,rubocop__rubocop,1,1,1,1,1,1,1,1,1,1,1\nrubocop__rubocop-13560,rubocop__rubocop,0,0,0,0,0,0,0,0,0,0,0\nrubocop__rubocop-13579,rubocop__rubocop,1,0,0,1,1,0,0,1,0,1,0\nrubocop__rubocop-13627,rubocop__rubocop,0,0,0,0,1,0,1,1,0,1,0\nrubocop__rubocop-13653,rubocop__rubocop,1,1,1,1,1,1,0,1,1,1,0\nrubocop__rubocop-13668,rubocop__rubocop,1,1,0,1,1,1,1,0,0,1,1\nrubocop__rubocop-13680,rubocop__rubocop,1,1,1,1,1,1,1,1,1,1,1\nrubocop__rubocop-13687,rubocop__rubocop,1,1,1,0,0,1,0,1,1,1,0\nrubocop__rubocop-13705,rubocop__rubocop,1,1,1,1,1,1,1,1,1,1,1\nsharkdp__bat-1892,sharkdp__bat,1,1,1,1,1,1,1,1,1,0,0\nsharkdp__bat-2201,sharkdp__bat,1,1,1,0,1,0,1,1,1,0,0\nsharkdp__bat-2260,sharkdp__bat,1,0,0,0,1,0,1,1,1,1,0\nsharkdp__bat-2393,sharkdp__bat,1,1,1,1,1,1,1,1,1,1,1\nsharkdp__bat-2650,sharkdp__bat,1,1,1,0,0,1,0,0,1,1,0\nsharkdp__bat-2835,sharkdp__bat,1,1,1,1,0,0,0,1,0,0,0\nsharkdp__bat-3108,sharkdp__bat,0,0,1,0,1,0,0,0,1,0,0\nsharkdp__bat-562,sharkdp__bat,1,1,1,1,1,1,1,1,1,1,1\ntokio-rs__axum-1119,tokio-rs__axum,1,0,1,1,1,1,1,1,1,1,1\ntokio-rs__axum-1730,tokio-rs__axum,1,1,0,0,1,0,0,1,0,0,0\ntokio-rs__axum-1934,tokio-rs__axum,1,1,1,0,1,1,1,1,1,1,1\ntokio-rs__axum-2096,tokio-rs__axum,0,1,0,0,1,0,0,1,0,0,0\ntokio-rs__axum-682,tokio-rs__axum,1,1,1,1,1,1,1,1,1,1,1\ntokio-rs__axum-691,tokio-rs__axum,1,1,1,1,1,1,1,1,1,1,1\ntokio-rs__axum-734,tokio-rs__axum,1,1,1,0,1,1,1,1,1,0,0\ntokio-rs__tokio-4384,tokio-rs__tokio,0,0,0,0,0,0,0,0,0,0,0\ntokio-rs__tokio-4867,tokio-rs__tokio,1,1,1,1,1,1,1,1,1,1,1\ntokio-rs__tokio-4898,tokio-rs__tokio,1,1,1,1,1,1,1,1,1,1,1\ntokio-rs__tokio-6551,tokio-rs__tokio,1,1,1,1,1,1,0,1,1,0,1\ntokio-rs__tokio-6603,tokio-rs__tokio,1,1,1,1,1,1,1,1,1,1,1\ntokio-rs__tokio-6724,tokio-rs__tokio,1,1,1,1,1,1,1,1,1,0,0\ntokio-rs__tokio-6752,tokio-rs__tokio,1,1,1,1,1,1,1,0,1,1,1\ntokio-rs__tokio-6838,tokio-rs__tokio,1,1,1,1,1,1,1,1,1,0,1\ntokio-rs__tokio-7139,tokio-rs__tokio,1,1,1,1,1,1,1,1,1,1,1\nuutils__coreutils-6377,uutils__coreutils,0,0,0,0,0,0,0,0,0,0,0\nuutils__coreutils-6575,uutils__coreutils,0,0,0,0,0,0,0,0,0,0,0\nuutils__coreutils-6682,uutils__coreutils,1,1,1,1,1,1,1,1,1,0,0\nuutils__coreutils-6690,uutils__coreutils,1,0,0,0,0,0,0,0,0,0,0\nuutils__coreutils-6731,uutils__coreutils,1,1,1,1,1,1,1,1,1,1,1\nvalkey-io__valkey-1499,valkey-io__valkey,1,1,1,1,1,1,1,1,1,1,1\nvalkey-io__valkey-1842,valkey-io__valkey,1,1,1,1,1,1,1,1,1,1,0\nvalkey-io__valkey-790,valkey-io__valkey,1,1,1,1,1,0,1,1,1,1,0\nvalkey-io__valkey-928,valkey-io__valkey,1,1,1,0,1,1,0,1,0,0,1\nvuejs__core-11589,vuejs__core,1,1,1,1,1,1,1,0,1,1,1\nvuejs__core-11739,vuejs__core,0,0,0,0,0,0,0,0,0,0,0\nvuejs__core-11870,vuejs__core,1,1,1,1,1,0,1,1,1,1,0\nvuejs__core-11899,vuejs__core,0,0,0,0,0,0,0,0,0,0,0\nvuejs__core-11915,vuejs__core,1,1,1,1,1,1,1,1,1,1,1\n","multiverse":"task,group,1NN-DTW,Arsenal,CIF-500,Catch22,DrCIF-500,Dummy,FreshPRINCE,HC2,MRHydra,QUANT,RDST,RIST,ROCKET,STC,TDE,h-inceptiontime,litetime-mv\nAppliancesEnergy_disc,discretized,0.6428571428571429,0.8571428571428571,0.9047619047619048,0.8809523809523809,0.9047619047619048,0.8095238095238095,0.9523809523809523,0.8809523809523809,0.8333333333333334,0.9285714285714286,0.7857142857142857,0.9047619047619048,0.7857142857142857,0.8571428571428571,0.8095238095238095,0.5238095238095238,0.7380952380952381\nArticularyWordRecognition,other,0.9866666666666667,0.9933333333333333,0.98,0.9833333333333333,0.9866666666666667,0.04,0.9766666666666667,0.9933333333333333,0.9933333333333333,0.9833333333333333,0.9933333333333333,0.9866666666666667,0.9933333333333333,0.9733333333333334,0.9933333333333333,0.99,0.9833333333333333\nAsphaltObstaclesCoordinates_eq,equalized,0.578005115089514,0.8542199488491049,0.8235294117647058,0.8081841432225064,0.8209718670076727,0.28388746803069054,0.8388746803069054,0.8567774936061381,0.8593350383631714,0.8184143222506394,0.8670076726342711,0.8209718670076727,0.8542199488491049,0.8209718670076727,0.8184143222506394,0.8542199488491049,0.8465473145780051\nAsphaltPavementTypeCoordinates_eq,equalized,0.5833333333333334,0.8598484848484849,0.9166666666666666,0.9232954545454546,0.9337121212121212,0.38636363636363635,0.9422348484848485,0.8892045454545454,0.9119318181818182,0.9327651515151515,0.8958333333333334,0.9365530303030303,0.8636363636363636,0.8551136363636364,0.8390151515151515,0.9630681818181818,0.9640151515151515\nAsphaltRegularityCoordinates_eq,equalized,0.7030625832223701,0.9360852197070573,0.9773635153129161,0.9760319573901465,0.9866844207723036,0.507323568575233,0.9906790945406125,0.9707057256990679,0.9880159786950732,0.9880159786950732,0.9826897470039947,0.9866844207723036,0.9387483355525965,0.9507323568575233,0.9467376830892144,0.9946737683089214,0.9946737683089214\nAtrialFibrillation,other,0.2,0.06666666666666667,0.4666666666666667,0.13333333333333333,0.06666666666666667,0.3333333333333333,0.26666666666666666,0.2,0.06666666666666667,0.13333333333333333,0.2,0.2,0.06666666666666667,0.2,0.3333333333333333,0.3333333333333333,0.2\nBasicMotions,other,0.975,1.0,1.0,1.0,1.0,0.25,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.95,1.0,1.0,1.0\nBenzeneConcentration_disc_nmv,imputed,0.8206469107108271,0.7797791981406159,0.8183226806120473,0.5173348828200659,0.8256827425915165,0.6897152818128994,0.8589967073406934,0.7853960875460004,0.7290335076505907,0.8599651365485182,0.7439473174510943,0.8169668797210924,0.7530505520046484,0.8076699593259733,0.6901026534960294,0.9643618051520434,0.8917296145651753\nBlink,other,0.5844444444444444,1.0,1.0,0.9977777777777778,0.9822222222222222,0.4444444444444444,0.9977777777777778,1.0,0.9777777777777777,0.9933333333333333,1.0,0.9933333333333333,1.0,0.9977777777777778,0.9977777777777778,0.6666666666666666,0.6866666666666666\nBoneIntensitiesAgeGroup,other,0.5235955056179775,0.8067415730337079,0.8089887640449438,0.7325842696629213,0.8089887640449438,0.4764044943820225,0.7910112359550562,0.8247191011235955,0.797752808988764,0.8179775280898877,0.8089887640449438,0.8179775280898877,0.8134831460674158,0.8134831460674158,0.8044943820224719,0.7752808988764045,0.7842696629213484\nBoneProbAgeGroup,other,0.5191011235955056,0.6741573033707865,0.6494382022471911,0.6404494382022472,0.6426966292134831,0.4764044943820225,0.6741573033707865,0.6831460674157304,0.6764044943820224,0.6314606741573033,0.6876404494382022,0.6337078651685393,0.6876404494382022,0.6292134831460674,0.6876404494382022,0.7078651685393258,0.7101123595505618\nButtonPress,other,0.5666666666666667,0.9833333333333333,1.0,1.0,1.0,0.44166666666666665,1.0,1.0,1.0,0.9916666666666667,0.8833333333333333,1.0,0.9833333333333333,0.9,1.0,0.9166666666666666,0.9916666666666667\nCharacterTrajectories_eq,equalized,0.9881615598885793,0.9916434540389972,0.9853760445682451,0.9798050139275766,0.9853760445682451,0.06476323119777158,0.9909470752089137,0.9916434540389972,0.9937325905292479,0.9853760445682451,0.9944289693593314,0.9805013927576601,0.9930362116991643,0.9749303621169917,0.9798050139275766,0.9958217270194986,0.9958217270194986\nCounterMovementJump_eq,equalized,0.5754189944134078,0.9273743016759777,0.7597765363128491,0.7430167597765364,0.8379888268156425,0.33519553072625696,0.8212290502793296,0.9273743016759777,0.9273743016759777,0.8938547486033519,0.88268156424581,0.9217877094972067,0.9217877094972067,0.7262569832402235,0.8156424581005587,0.6536312849162011,0.7094972067039106\nCricket,other,1.0,1.0,0.9861111111111112,0.9861111111111112,0.9583333333333334,0.08333333333333333,0.9722222222222222,1.0,0.9861111111111112,0.9861111111111112,1.0,0.9861111111111112,1.0,0.9722222222222222,0.9722222222222222,0.9861111111111112,0.9861111111111112\nDuckDuckGeese,other,0.58,0.46,0.44,0.5,0.52,0.2,0.54,0.34,0.54,0.48,0.42,0.48,0.46,0.42,0.24,0.64,0.46\nERing,other,0.9148148148148149,0.9888888888888889,0.9703703703703703,0.9222222222222223,0.9851851851851852,0.16666666666666666,0.9259259259259259,0.9888888888888889,0.9740740740740741,0.9777777777777777,0.9740740740740741,0.9777777777777777,0.9814814814814815,0.8925925925925926,0.9555555555555556,0.9333333333333333,0.9333333333333333\nEmoPain,other,0.9267605633802817,0.8112676056338028,0.8450704225352113,0.8845070422535212,0.847887323943662,0.7830985915492957,0.8507042253521127,0.8394366197183099,0.8704225352112676,0.8450704225352113,0.8901408450704226,0.8788732394366198,0.8028169014084507,0.8309859154929577,0.8112676056338028,0.676056338028169,0.8422535211267606\nEpilepsy,other,0.9637681159420289,0.9855072463768116,0.9855072463768116,0.9855072463768116,0.9927536231884058,0.26811594202898553,0.9420289855072463,1.0,1.0,1.0,0.9927536231884058,0.9855072463768116,0.9855072463768116,0.9855072463768116,1.0,0.9710144927536232,1.0\nEthanolConcentration,other,0.3231939163498099,0.41064638783269963,0.714828897338403,0.3574144486692015,0.6730038022813688,0.2509505703422053,0.38022813688212925,0.7186311787072244,0.6007604562737643,0.6958174904942965,0.6121673003802282,0.6197718631178707,0.43346007604562736,0.7490494296577946,0.5209125475285171,0.23954372623574144,0.26996197718631176\nEyesOpenShut,other,0.47619047619047616,0.5238095238095238,0.5,0.5,0.5,0.5,0.5,0.4523809523809524,0.42857142857142855,0.5714285714285714,0.47619047619047616,0.5238095238095238,0.5238095238095238,0.47619047619047616,0.42857142857142855,0.42857142857142855,0.42857142857142855\nFingerMovements,other,0.53,0.54,0.55,0.5,0.48,0.49,0.53,0.54,0.56,0.5,0.54,0.52,0.55,0.58,0.5,0.57,0.64\nHandMovementDirection,other,0.1891891891891892,0.5,0.47297297297297297,0.25675675675675674,0.527027027027027,0.20270270270270271,0.4594594594594595,0.4189189189189189,0.32432432432432434,0.527027027027027,0.33783783783783783,0.44594594594594594,0.5135135135135135,0.5405405405405406,0.36486486486486486,0.43243243243243246,0.33783783783783783\nHandwriting,other,0.6070588235294118,0.5611764705882353,0.38588235294117645,0.2564705882352941,0.35294117647058826,0.03764705882352941,0.34823529411764703,0.5847058823529412,0.5223529411764706,0.33647058823529413,0.6047058823529412,0.38588235294117645,0.5870588235294117,0.4117647058823529,0.5611764705882353,0.6470588235294118,0.6305882352941177\nHeartbeat,other,0.7170731707317073,0.7414634146341463,0.775609756097561,0.7609756097560976,0.7853658536585366,0.7219512195121951,0.775609756097561,0.751219512195122,0.751219512195122,0.775609756097561,0.751219512195122,0.775609756097561,0.7560975609756098,0.7219512195121951,0.6536585365853659,0.7560975609756098,0.7121951219512195\nHouseholdPowerConsumption1_disc_nmv,imputed,0.7638483965014577,0.8892128279883382,0.9606413994169096,0.9752186588921283,0.9416909620991254,0.7784256559766763,0.9839650145772595,0.9037900874635568,0.8950437317784257,0.9737609329446064,0.892128279883382,0.934402332361516,0.89067055393586,0.8760932944606414,0.8556851311953353,0.9212827988338192,0.9110787172011662\nHouseholdPowerConsumption2_disc_nmv,imputed,0.6457725947521866,0.7711370262390671,0.7711370262390671,0.7317784256559767,0.7769679300291545,0.7215743440233237,0.7696793002915452,0.7798833819241983,0.7871720116618076,0.782798833819242,0.7740524781341108,0.7667638483965015,0.7478134110787172,0.7725947521865889,0.749271137026239,0.782798833819242,0.7361516034985423\nIEEEPPG_disc,discretized,0.3878012048192771,0.6061746987951807,0.4367469879518072,0.4894578313253012,0.30948795180722893,0.2605421686746988,0.29292168674698793,0.598644578313253,0.6061746987951807,0.2680722891566265,0.7153614457831325,0.32379518072289154,0.6310240963855421,0.6581325301204819,0.3501506024096386,0.6656626506024096,0.37876506024096385\nIRDS-EFL,other,0.6538461538461539,0.6153846153846154,0.6538461538461539,0.7307692307692307,0.5384615384615384,0.5384615384615384,0.8846153846153846,0.6538461538461539,0.7692307692307693,0.7307692307692307,0.7692307692307693,0.5384615384615384,0.5769230769230769,0.8461538461538461,0.5769230769230769,0.6538461538461539,0.6538461538461539\nIRDS-EFR,other,0.8,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.8666666666666667\nIRDS-SAL,other,0.32142857142857145,0.5178571428571429,0.375,0.39285714285714285,0.375,0.75,0.39285714285714285,0.5535714285714286,0.32142857142857145,0.3392857142857143,0.7678571428571429,0.32142857142857145,0.6071428571428571,0.6607142857142857,0.7142857142857143,0.26785714285714285,0.35714285714285715\nIRDS-SAR,other,0.12121212121212122,0.2727272727272727,0.3939393939393939,0.21212121212121213,0.18181818181818182,0.12121212121212122,0.30303030303030304,0.15151515151515152,0.696969696969697,0.5151515151515151,0.36363636363636365,0.12121212121212122,0.2727272727272727,0.45454545454545453,0.12121212121212122,0.7272727272727273,0.7575757575757576\nIRDS-SFE,other,1.0,0.6666666666666666,0.6666666666666666,0.7333333333333333,0.6666666666666666,0.6666666666666666,0.8,0.6666666666666666,0.7333333333333333,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.8666666666666667\nIRDS-SFL,other,0.49137931034482757,0.8103448275862069,0.8103448275862069,0.7844827586206896,0.8189655172413793,0.20689655172413793,0.8103448275862069,0.8189655172413793,0.7672413793103449,0.8103448275862069,0.8706896551724138,0.8448275862068966,0.7931034482758621,0.853448275862069,0.5,0.5689655172413793,0.646551724137931\nIRDS-SFR,other,0.8666666666666667,0.8,0.6,0.4,0.5333333333333333,0.8666666666666667,0.4,0.7333333333333333,0.6,0.5333333333333333,0.8666666666666667,0.6,0.8,0.6,0.8666666666666667,0.7333333333333333,0.5333333333333333\nIRDS-STL,other,0.5263157894736842,0.7368421052631579,0.7631578947368421,0.7368421052631579,0.5263157894736842,0.7105263157894737,0.868421052631579,0.7368421052631579,0.6842105263157895,0.5,0.7631578947368421,0.7105263157894737,0.7368421052631579,0.7631578947368421,0.7105263157894737,0.15789473684210525,0.5526315789473685\nIRDS-STR,other,0.18333333333333332,0.9166666666666666,0.95,0.45,0.8666666666666667,0.9166666666666666,0.9666666666666667,0.9333333333333333,0.9333333333333333,0.9333333333333333,0.9333333333333333,0.9,0.9166666666666666,0.9666666666666667,0.8833333333333333,0.8833333333333333,0.6833333333333333\nJapaneseVowels_eq,equalized,0.9594594594594594,0.8378378378378378,0.9675675675675676,0.9486486486486486,0.972972972972973,0.08378378378378379,0.9594594594594594,0.9324324324324325,0.9783783783783784,0.9567567567567568,0.972972972972973,0.9540540540540541,0.8243243243243243,0.7891891891891892,0.7864864864864864,0.9891891891891892,0.9945945945945946\nKERAAL-CTK,other,0.9285714285714286,0.8571428571428571,0.8571428571428571,0.8571428571428571,0.8571428571428571,0.5,1.0,0.9285714285714286,0.9285714285714286,0.8571428571428571,1.0,0.8571428571428571,0.8571428571428571,0.8571428571428571,1.0,1.0,0.8571428571428571\nKERAAL-RTK,other,0.6428571428571429,0.8571428571428571,0.7857142857142857,0.7857142857142857,0.7857142857142857,0.5714285714285714,0.7857142857142857,0.9285714285714286,0.8571428571428571,0.7142857142857143,0.5714285714285714,0.7142857142857143,0.9285714285714286,0.7142857142857143,0.5714285714285714,0.7142857142857143,0.8571428571428571\nKINECAL-3WFV,other,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.9166666666666666,0.8333333333333334,0.9166666666666666,0.8333333333333334,0.8333333333333334,0.9166666666666666,0.8333333333333334,1.0\nKINECAL-GGFV,other,1.0,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,0.9230769230769231,1.0,0.9230769230769231\nKINECAL-QSEC,other,0.8888888888888888,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.8888888888888888,0.8888888888888888\nKINECAL-QSEO,other,0.8823529411764706,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.8823529411764706,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.9411764705882353,0.8235294117647058,0.8823529411764706\nLSST,other,0.551094890510949,0.6577453365774534,0.6366585563665855,0.6695052716950527,0.6354420113544201,0.3150851581508516,0.702757502027575,0.6739659367396593,0.6427412814274128,0.6451743714517437,0.6492295214922952,0.6273317112733171,0.6362530413625304,0.6131386861313869,0.5575831305758313,0.20681265206812652,0.35928629359286296\nLibras,other,0.8722222222222222,0.9,0.9055555555555556,0.8166666666666667,0.9111111111111111,0.06666666666666667,0.8888888888888888,0.9277777777777778,0.9333333333333333,0.8777777777777778,0.9444444444444444,0.9777777777777777,0.9055555555555556,0.9055555555555556,0.8722222222222222,0.8888888888888888,0.9166666666666666\nLiveFuelMoistureContent_disc,discretized,0.7284768211920529,0.8298013245033112,0.8377483443708609,0.8072847682119205,0.8370860927152318,0.8410596026490066,0.8344370860927153,0.8291390728476821,0.7609271523178808,0.8198675496688742,0.8145695364238411,0.8245033112582781,0.7880794701986755,0.7973509933774835,0.8278145695364238,0.7821192052980133,0.743046357615894\nLowCost,other,0.5383333333333333,0.6066666666666667,0.7266666666666667,0.5516666666666666,0.7266666666666667,0.5,0.6466666666666666,0.6783333333333333,0.585,0.6533333333333333,0.6066666666666667,0.65,0.63,0.6616666666666666,0.6483333333333333,0.575,0.5733333333333334\nMindReading,other,0.4104134762633997,0.46248085758039814,0.5895865237366003,0.5482388973966309,0.5666156202143952,0.23124042879019907,0.5941807044410413,0.6064318529862175,0.5895865237366003,0.6033690658499234,0.49157733537519144,0.557427258805513,0.4762633996937213,0.45941807044410415,0.5267993874425727,0.4655436447166922,0.7197549770290965\nMotionSenseHAR,other,0.9471698113207547,0.9924528301886792,0.9886792452830189,0.9886792452830189,1.0,0.2037735849056604,0.9849056603773585,1.0,0.9962264150943396,0.9886792452830189,0.9849056603773585,1.0,0.9773584905660377,0.9773584905660377,1.0,0.9660377358490566,0.9811320754716981\nNATOPS,other,0.8833333333333333,0.8833333333333333,0.8722222222222222,0.8722222222222222,0.8611111111111112,0.16666666666666666,0.9277777777777778,0.9222222222222223,0.9055555555555556,0.8666666666666667,0.8833333333333333,0.8611111111111112,0.8722222222222222,0.8722222222222222,0.8444444444444444,0.9611111111111111,0.9666666666666667\nPEMS-SF,other,0.7109826589595376,0.8323699421965318,1.0,0.9826589595375722,1.0,0.11560693641618497,0.9884393063583815,1.0,0.8265895953757225,0.9884393063583815,0.9132947976878613,1.0,0.8439306358381503,0.9884393063583815,1.0,0.7976878612716763,0.7283236994219653\nPhotoStimulation,other,0.25,0.5277777777777778,0.3611111111111111,0.3333333333333333,0.4166666666666667,0.4166666666666667,0.4166666666666667,0.4444444444444444,0.3888888888888889,0.3611111111111111,0.3333333333333333,0.4444444444444444,0.5833333333333334,0.3888888888888889,0.4166666666666667,0.25,0.19444444444444445\nRacketSports,other,0.8026315789473685,0.9013157894736842,0.881578947368421,0.8223684210526315,0.8881578947368421,0.28289473684210525,0.868421052631579,0.9013157894736842,0.8881578947368421,0.9013157894736842,0.8881578947368421,0.875,0.9078947368421053,0.8552631578947368,0.8355263157894737,0.881578947368421,0.881578947368421\nSelfRegulationSCP1,other,0.7747440273037542,0.8532423208191127,0.8668941979522184,0.7713310580204779,0.8839590443686007,0.5017064846416383,0.9146757679180887,0.8737201365187713,0.9488054607508533,0.8122866894197952,0.8907849829351536,0.8498293515358362,0.8532423208191127,0.8327645051194539,0.8327645051194539,0.8191126279863481,0.8054607508532423\nSelfRegulationSCP2,other,0.5388888888888889,0.5444444444444444,0.5111111111111111,0.55,0.55,0.5,0.5611111111111111,0.5555555555555556,0.5333333333333333,0.5111111111111111,0.5222222222222223,0.5277777777777778,0.5277777777777778,0.4888888888888889,0.5388888888888889,0.5055555555555555,0.5111111111111111\nSpokenArabicDigits_eq,equalized,0.9722601182355616,0.9918144611186903,0.9763528876762164,0.9631650750341064,0.9804456571168713,0.10004547521600728,0.9786266484765803,0.9872669395179627,0.988631195998181,0.9736243747157799,0.9940882219190541,0.9768076398362893,0.9899954524783993,0.9549795361527967,0.9254206457480673,0.992269213278763,0.9927239654388358\nStandWalkJump,other,0.2,0.5333333333333333,0.4666666666666667,0.4666666666666667,0.4,0.3333333333333333,0.4666666666666667,0.3333333333333333,0.6666666666666666,0.4,0.5333333333333333,0.4666666666666667,0.4666666666666667,0.3333333333333333,0.4,0.3333333333333333,0.4666666666666667\nUCDHE-MP,other,0.5,0.8480662983425414,0.8342541436464088,0.7845303867403315,0.8121546961325967,0.7237569060773481,0.8370165745856354,0.8674033149171271,0.8453038674033149,0.8397790055248618,0.8867403314917127,0.8370165745856354,0.8591160220994475,0.8646408839779005,0.8149171270718232,0.8176795580110497,0.8756906077348067\nUCDHE-Rowing,other,0.6636363636363637,0.8204545454545454,0.8272727272727273,0.8090909090909091,0.85,0.7954545454545454,0.825,0.8227272727272728,0.8318181818181818,0.8340909090909091,0.8477272727272728,0.8045454545454546,0.8159090909090909,0.8113636363636364,0.7818181818181819,0.7909090909090909,0.8113636363636364\nUIPRMD-DS-C,other,0.75,0.8333333333333334,0.9166666666666666,1.0,0.8333333333333334,0.5,0.9166666666666666,1.0,0.9444444444444444,0.8333333333333334,0.6944444444444444,0.8333333333333334,0.8611111111111112,0.9444444444444444,0.8888888888888888,0.6666666666666666,0.8611111111111112\nUIPRMD-HS-C,other,0.7777777777777778,1.0,1.0,1.0,1.0,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0\nUIPRMD-IL-C,other,0.5,0.7222222222222222,0.8888888888888888,0.9444444444444444,0.5,0.5,0.8888888888888888,0.7222222222222222,0.8888888888888888,0.8888888888888888,0.6666666666666666,0.4444444444444444,0.7777777777777778,0.7222222222222222,0.6111111111111112,0.5,0.5\nUIPRMD-SASLR-C,other,1.0,1.0,0.95,0.85,0.7,0.5,1.0,1.0,0.6,0.95,0.95,1.0,1.0,1.0,0.95,0.95,0.9\nUIPRMD-SL-C,other,0.7777777777777778,1.0,0.8888888888888888,0.8333333333333334,0.8333333333333334,0.5,0.7222222222222222,1.0,0.9444444444444444,0.8888888888888888,1.0,0.9444444444444444,1.0,1.0,0.7777777777777778,0.5,0.5\nUIPRMD-SSA-C,other,1.0,1.0,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.5,1.0,1.0,1.0,0.9444444444444444,0.8888888888888888,0.9444444444444444,1.0,0.9444444444444444,1.0,1.0,1.0\nUIPRMD-SSE-C,other,0.6666666666666666,0.9444444444444444,0.8888888888888888,0.9444444444444444,0.8333333333333334,0.5,1.0,0.9444444444444444,0.8888888888888888,1.0,0.9444444444444444,0.8333333333333334,0.9444444444444444,0.9444444444444444,0.8333333333333334,0.6666666666666666,0.7777777777777778\nUIPRMD-SSIER-C,other,0.65,0.9,0.8,0.75,0.85,0.5,0.7,0.85,0.85,0.8,0.9,0.85,0.9,0.8,0.9,0.45,0.5\nUIPRMD-SSS-C,other,0.8888888888888888,0.9444444444444444,1.0,1.0,1.0,0.5,0.8333333333333334,0.9444444444444444,1.0,0.9444444444444444,0.9444444444444444,1.0,0.9444444444444444,0.8333333333333334,0.8333333333333334,1.0,1.0\nUIPRMD-STS-C,other,0.8055555555555556,1.0,0.9444444444444444,0.9444444444444444,0.9444444444444444,0.5,0.9722222222222222,0.9722222222222222,0.9722222222222222,0.9444444444444444,0.9166666666666666,0.9444444444444444,1.0,0.9722222222222222,0.9166666666666666,0.6944444444444444,0.6944444444444444\nUWaveGestureLibrary,other,0.903125,0.9375,0.921875,0.871875,0.915625,0.125,0.853125,0.940625,0.93125,0.89375,0.9375,0.928125,0.940625,0.89375,0.91875,0.909375,0.915625\n"};
+const license = "BSD 3-Clause License\n\nCopyright (c) The aeon developers.\n\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this\n   list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the documentation\n   and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its\n   contributors may be used to endorse or promote products derived from\n   this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n";
+let french = typeof navigator==='undefined' || /^fr(-|$)/i.test(navigator.language);
+const tr = (fr, en) => french ? fr : en;
+const plural = (n, fr, en) => n+' '+tr(fr,en)+(n > 1 ? 's' : '');
+const count = n => n.toLocaleString(french ? 'fr-FR' : 'en-US');
+let key = 'verified', fileName = '', data = OneTicket.parse(samples.verified);
+let direction = 'max', cap = null, budget = 6, chosen = null, slot = 1;
+let result = OneTicket.audit(data), request = 0;
+const source = () => key === 'custom' ? fileName : builtins[key];
+function exact(value, scale) {
+  if (value < 0n) return '-'+exact(-value, scale);
+  const whole = value / scale;
+  const digits = String(value % scale).padStart(String(scale).length-1,'0').replace(/0+$/,'');
+  return String(whole)+(digits ? '.'+digits : '');
+}
+function mean(value, n) {
+  const denominator = data.scale * BigInt(n);
+  const abs = value < 0n ? -value : value;
+  const rounded = (abs*1000000n + denominator/2n) / denominator;
+  const approx = rounded*denominator !== abs*1000000n ? '≈ ' : '';
+  return approx+(value < 0n ? '−' : '')+exact(rounded,1000000n).replace('.',tr(',','.'));
+}
+function narrative(d) {
+  // Per-project four-bit cell counts for the first four columns.
+  const groups = new Map();
+  for (const row of d.rows) {
+    if (!groups.has(row.group)) groups.set(row.group,new Array(16).fill(0));
+    const index = row.values.slice(0,4).reduce((a,v) => 2*a+Number(v),0);
+    groups.get(row.group)[index]++;
+  }
+  const sign = Array.from({length:16},(_,k) => {
+    const ones = k.toString(2).replace(/0/g,'').length;
+    return ones % 2 === 0 ? 1 : -1;
+  });
+  const possibilities = new Map();
+  for (const [g, counts] of groups) {
+    const minEven = Math.min(...counts.filter((_,i) => sign[i]===1));
+    const minOdd = Math.min(...counts.filter((_,i) => sign[i]===-1));
+    if (minEven+minOdd) possibilities.set(g,[-minEven,minOdd]);
+  }
+  const django = 'django__django';
+  if (groups.size !== 12 || possibilities.size !== 1 ||
+      String(possibilities.get(django)) !== '-1,1') throw Error('Verified snapshot mismatch');
+  const choose = (n,k) => {
+    let r=1;
+    for(let i=1; i<=k; i++) r = r*(n-i+1)/i;
+    return n>=k ? r : 0;
+  };
+  return [-1,0,1].map(delta => {
+    const totals = new Array(16).fill(0);
+    let groupsOfFour = 0, allPass = 0;
+    for(const [g, original] of groups) {
+      const v = original.map((x,i) => x+(g===django ? delta*sign[i] : 0));
+      groupsOfFour += v[8]*v[4]*v[2]*v[1];
+      v.forEach((x,i) => { totals[i] += x; });
+      if(g===django) allPass = v[15];
+    }
+    const fixed = choose(totals[8]-1,5)*totals[14] +
+                  choose(totals[8]-1,4)*totals[12]*totals[10];
+    return {allPass,groupsOfFour,fixed,ways:groupsOfFour*fixed};
+  });
+}
+const worlds = narrative(data);
+function story() {
+  const selected = worlds[slot];
+  return '<section class="research"><div class="label">SWE-bench Verified &nbsp; / &nbsp; '+
+    tr('Expérience distincte sur les données d’origine','Separate experiment on the source data')+
+    '</div><h2>'+tr('Ce que les comparaisons à trois ne révèlent pas','What three-way comparisons miss')+'</h2>'+
+    '<p>'+tr('Pour les quatre premiers de cette cohorte, conservons dans chacun des 12 dépôts tous les comptes de réussite et d’échec de chaque trio. Trois tableaux à quatre systèmes restent compatibles. Seul Django varie.',
+    'For the top four systems in this cohort, keep every joint pass and fail count of each triple within each of the 12 repositories. Three four-system count tables remain possible. Only Django varies.')+'</p>'+
+    '<p>'+tr('La question est différente du test de retrait. Combien de façons existe-t-il de garder 490 tickets en commun puis de choisir le 491ᵉ dans un même dépôt pour que chacun des quatre systèmes puisse gagner seul ?',
+    'This is a different question from the omission test. How many ways can we keep 490 tasks in common, then pick one more task from a single repository so that each of the four systems can win alone?')+'</p>'+
+    '<div class="worlds">'+worlds.map((w,i)=>'<button data-slot="'+i+'" aria-pressed="'+(slot===i)+'"><small>'+
+      (i===1 ? tr('Table observée','Observed table') : tr('Table possible','Possible table'))+'</small><span>'+count(w.ways)+'</span>'+
+      '<small>'+tr('constructions','constructions')+'</small><b>Django &nbsp; 1111 &nbsp;·&nbsp; '+w.allPass+'</b></button>').join('')+'</div>'+
+    '<div class="equation" aria-live="polite">'+(selected.ways ?
+      count(selected.groupsOfFour)+tr(' groupes de quatre tickets × ',' groups of four tasks × ')+count(selected.fixed)+tr(' choix des six exclusions fixes',' choices for the six fixed omissions')+' = <b>'+count(selected.ways)+'</b>' :
+      tr('Aucun dépôt ne fournit les quatre tickets décisifs requis à cette taille.','No repository provides all four decisive tasks at this size.'))+'</div>'+
+    '<p>'+tr('Un seul compte supplémentaire suffit à choisir entre les trois tableaux. Les quatre systèmes ont réussi ensemble 159 tickets Django, le profil 1111. Les autres tableaux sont hypothétiques. Chaque construction inclut six exclusions et quatre choix de ticket. Plusieurs constructions peuvent partager les mêmes 490 tickets.',
+    'One additional count distinguishes the three tables. All four systems passed 159 Django tasks together, the 1111 pattern. The other two tables are hypothetical. Each construction specifies six omissions and four candidate tasks. Multiple constructions can have the same 490 tasks.')+'</p>'+
+    '<p>'+tr('Les trois scénarios restent possibles même en ajoutant les 55 tableaux de paires des onze systèmes par dépôt. Si on fournit aussi tous les trios des onze systèmes, seul le scénario observé reste possible dans cette cohorte.',
+    'All three scenarios survive adding every one of the 55 pair tables across eleven systems per repository. Adding all triples across the eleven systems leaves only the observed scenario in this cohort.')+'</p>'+
+    '<p class="muted">'+tr('Ces décomptes ne donnent aucune probabilité. Les neuf exclusions de chaque variante à 491 tickets sont choisies après observation. Le classement officiel reste inchangé.',
+    'These counts give no probabilities. Each 491-task version deliberately omits nine tasks after inspecting the data. The official ranking is unchanged.')+'</p></section>';
+}
+function help() {
+  return '<details class="guide"><summary>'+tr('Format du CSV et méthode','CSV format and method')+'</summary><div class="guidebody"><pre>task,group,A,B,C\nitem-1,alpha,0.9,0.4,0.5\nitem-2,beta,0.1,0.4,0.2</pre><div><p>'+
+    tr('CSV UTF-8, virgule comme séparateur, point décimal. La colonne group est facultative. Sans elle, toutes les tâches relèvent du même groupe. Chaque identifiant doit être unique. Fournis un nombre fini par système et par ligne.',
+    'UTF-8 CSV with comma separators and decimal points. The group column is optional. Without it, all rows form one group. Each task ID must be unique. Supply a finite number per system and row.')+'</p><p>'+
+    tr('La page accepte jusqu’à 5 Mio, 50 000 lignes, 256 systèmes et 250 000 scores. Les identifiants et noms sont limités à 512 caractères. Les nombres admettent une précision et une échelle maximale de 60.',
+    'Page limits are 5 MiB, 50,000 rows, 256 systems and 250,000 scores. Use names and IDs up to 512 characters. Numeric precision and absolute scale are limited to 60.')+'</p><p>'+
+    tr('Chaque ligne a le même poids. Pour chaque concurrent, l’outil classe les gains de retrait positifs, les cumule sous le plafond de chaque groupe, puis vérifie le premier dépassement strict. La comparaison emploie des entiers exacts. Seul l’affichage des moyennes est arrondi. Une égalité au départ suspend le calcul.',
+    'Rows carry equal weight. For each challenger, the tool sorts positive omission gains, takes the largest within each group cap, and checks the first strict reversal. Comparisons use exact integers. Only displayed means are rounded. A tie for the initial lead pauses the calculation.')+'</p></div></div></details>';
+}
+function controls(){
+  const option = (id,label,selected) => '<option value="'+id+'"'+(selected ? ' selected':'')+'>'+escapeText(label)+'</option>';
+  const built = Object.entries(builtins).map(([id,label]) => option(id,label,key===id)).join('');
+  return '<div class="controls"><label>'+tr('Tableau','Dataset')+'<select id="dataset">'+built+
+    (key==='custom'?option('custom',fileName,true):'')+'</select></label><label>'+tr('Meilleur score','Best score')+
+    '<select id="direction">'+option('max',tr('Plus élevé','Higher'),direction==='max')+
+    option('min',tr('Plus faible','Lower'),direction==='min')+'</select></label>'+
+    '<label>'+tr('Budget de retraits','Omission budget')+'<input type="number" id="budget" min="0" max="'+(data.rows.length-1)+'" step="1" value="'+budget+'" required></label>'+
+    '<label>'+tr('Plafond par groupe','Cap per group')+'<input type="number" id="cap" min="0" max="'+data.rows.length+'" step="1" placeholder="'+tr('Aucun','Unlimited')+'" value="'+(cap===null?'':cap)+'"></label></div>';
+}
+function start() {
+  document.documentElement.lang = tr('fr','en');
+  $('language').textContent = tr('English','Français');
+  $('filetext').textContent = tr('Importer un CSV','Import CSV');
+  $('privacy').textContent = tr('Calcul local · Aucun envoi','Local analysis · No upload');
+  $('headline').textContent = tr('Combien de retraits pour dépasser le premier ?','How many omissions would change the lead?');
+  $('intro').textContent = tr('Sur des résultats déjà mesurés, cherche la plus petite sélection de lignes à écarter pour qu’un concurrent dépasse strictement le premier.',
+    'Find the smallest set of recorded tasks whose omission lets any challenger strictly outrank the original leader.');
+  $('settings').innerHTML = controls()+help();
+  $('story').innerHTML = story();
+  $('credit').innerHTML = '<details><summary>'+tr('Sources et conditions de réutilisation','Data sources and terms')+'</summary><p>'+
+    tr('SWE-bench · mini-SWE-agent · Verified du 17 février 2026 et Multilingual du 13 février 2026. Une tentative enregistrée par tâche et par configuration. Les cohortes diffèrent. Aucune exécution supplémentaire.',
+    'SWE-bench · mini-SWE-agent · Verified on February 17, 2026 and Multilingual on February 13, 2026. One recorded attempt per task and configuration. The cohorts differ. No reruns.')+'</p><code>SWE-bench/swe-bench.github.io @ 3e09d1e57cdad5ac3aa2ff55bd38786d2e08ce4e<br>data/leaderboards.json</code><p>'+
+    tr('Multiverse · Middlehurst et al. (2026), arXiv 2603.20352. Moyenne des 71 jeux de données du fichier source, dont BenzeneConcentration_disc_nmv, signalé par les auteurs pour un risque de fuite de cible. Les groupes correspondent aux suffixes des noms. Le kit permet également un contrôle sur les 70 autres jeux.',
+    'Multiverse · Middlehurst et al. (2026), arXiv 2603.20352. Mean over the 71 datasets in the source file, including BenzeneConcentration_disc_nmv, flagged by the authors for possible target leakage. Groups follow dataset suffixes. The kit includes a check on the remaining 70 datasets.')+'</p><code>aeon-toolkit/multiverse @ adc21c11e42c32ab981f7edb2b0d45e1a38f812a<br>results/multiverse/accuracy_mean.csv</code><pre>'+escapeText(license)+'</pre></details>';
+  paint();
+}
+function paint() {
+  const n = data.rows.length, names = data.names;
+  const {ranking,leaders,minimum,comparisons} = result;
+  const lead = leaders[0];
+  const hasLead = leaders.length===1;
+  const active = comparisons.find(c=>c.i===chosen) || comparisons.find(c=>c.minimum===minimum) || comparisons[0];
+  const title = !hasLead ? tr('Égalité en tête','Tied leaders') :
+    minimum===null ? tr('Aucun dépassement possible','No reversal possible') :
+    minimum<=budget ? tr('Dépassement possible','Reversal possible') : tr('Budget insuffisant','Budget too small');
+  const other = minimum===null ? null : comparisons.find(c=>c.minimum===minimum);
+  const desc = !hasLead ? tr('Plusieurs systèmes partagent le meilleur score.','Several systems share the best score.') :
+    !other ? tr('Le premier ne peut être dépassé avec ce plafond et au moins une ligne conservée.',
+                'The leader cannot be overtaken under this cap while keeping at least one row.') :
+    '<b>'+escapeText(names[other.i])+'</b>'+tr(' peut dépasser ',' can overtake ')+'<b>'+escapeText(names[lead])+'</b>'+tr(' avec ',' with ')+plural(minimum,'retrait','omission')+'.';
+  $('metric').innerHTML = '<div class="context"><strong>'+escapeText(source())+'</strong><span>'+count(n)+' '+tr('lignes','rows')+' &nbsp;·&nbsp; '+names.length+' '+tr('systèmes','systems')+' &nbsp;·&nbsp; '+data.groupCount+' '+tr('groupe','group')+(data.groupCount>1?'s':'')+'</span></div>'+
+    '<div class="hero"><div class="counter"><b>'+(minimum===null?'—':count(minimum))+'</b><span>'+tr('Minimum strict','Strict minimum')+'</span></div>'+
+    '<div class="finding"><h2>'+title+'</h2><p>'+desc+'</p></div><div class="budget"><b>'+budget+' / '+n+'</b><span>'+tr('Budget sur le total','Budget over total')+'</span>'+
+    '<div class="track"><div style="width:'+(100*budget/n)+'%"></div>'+(minimum===null?'':'<i style="left:'+(100*minimum/n)+'%"></i>')+'</div></div></div>';
+  const line = (i,k) => {
+    const c=comparisons.find(x=>x.i===i);
+    const selected=active && i===active.i;
+    const cell = !c ? (leaders.includes(i)?tr('En tête','Leader'):'—') : c.minimum===null?tr('Impossible','Impossible'):String(c.minimum);
+    const css = !c ? '' : c.minimum!==null && c.minimum<=budget ? ' within':'';
+    return '<tr class="'+(selected?'selected':'')+'"><td>'+(k+1)+'</td><td>'+
+      (c ? '<button data-index="'+i+'" aria-pressed="'+selected+'">'+escapeText(names[i])+'</button>':escapeText(names[i]))+
+      '</td><td>'+mean(data.totals[i],n)+'</td><td class="mincell'+css+'">'+cell+'</td></tr>';
+  };
+  $('board').innerHTML='<div class="tablebox"><h2>'+tr('Classement initial','Initial ranking')+'</h2><p>'+tr('Sélectionne une ligne pour voir les retraits.','Pick a challenger to see the omissions.')+'</p>'+
+    '<div class="scroll"><table><thead><tr><th>#</th><th>'+tr('Système','System')+'</th><th>'+tr('Moyenne','Mean')+'</th><th>'+tr('Retraits min.','Min. drops')+'</th></tr></thead><tbody>'+ranking.map(line).join('')+'</tbody></table></div></div>'+
+    '<aside>'+witness(active,lead,n)+'</aside>';
+  $('export').textContent=tr('Exporter les résultats JSON','Export results as JSON');
+  $('note').textContent=tr('Un dépassement concerne le premier initial et un concurrent. Un troisième système peut finir devant les deux. Les retraits sont délibérés et ne donnent aucune fréquence de changement au hasard.',
+    'A reversal compares one challenger with the initial leader. A third system may finish ahead of both. Targeted omissions give no frequency for random changes.');
+  $('disclosure').textContent=key==='multiverse'?tr('Ordre de préférence naturel de ce jeu : maximum. Une ligne représente un jeu de données. Le fichier inclut une ligne signalée pour risque de fuite de cible. Voir les sources.',
+    'Higher is better in the original study. Each row represents one dataset. The table includes a row flagged for possible target leakage. See the sources.'):key!=='custom'&&direction==='min'?tr('Sur ce jeu, minimiser inverse volontairement le sens des réussites.','Minimizing on this table deliberately reverses the meaning of a pass.'):'';
+}
+function witness(c,lead,n){
+  if(!c) return '<h2>'+tr('Pas de premier unique','No unique leader')+'</h2><p>'+tr('Aucune priorité arbitraire entre ex æquo.','No arbitrary ordering of tied leaders for the audit.')+'</p>';
+  const title='<div class="label">'+tr('Exemple de retrait','Example omissions')+'</div><h2>'+escapeText(data.names[c.i])+'</h2>';
+  if(c.minimum===null) return title+'<p>'+tr('Aucun ensemble de retraits autorisé ne suffit pour dépasser le premier.','No permitted omissions suffice to overtake the leader.')+'</p>';
+  const left=n-c.minimum;
+  return title+'<p>'+plural(c.minimum,'retrait','omission')+' · '+(c.minimum<=budget?tr('dans le budget','within budget'):tr('hors budget','over budget'))+'</p>'+
+    '<div class="after"><small>'+tr('Moyennes sur ','Means over ')+left+tr(' lignes restantes',' remaining rows')+'</small>'+
+    [lead,c.i].map(i=>'<div><span>'+escapeText(data.names[i])+'</span><b>'+mean(i===lead?c.leadAfter:c.otherAfter,left)+'</b></div>').join('')+'</div>'+
+    '<div class="spread">'+tr('Avance exacte du concurrent en points cumulés','Exact challenger advantage in summed points')+'<br><b>'+
+    escapeText(exact(c.improvement-c.gap,data.scale).replace('.',tr(',','.')))+'</b></div>'+
+    '<div class="label">'+tr('Lignes exclues','Omitted rows')+'</div><ol>'+
+    c.removed.slice(0,100).map(k=>'<li>'+escapeText(data.rows[k].id)+'</li>').join('')+'</ol>'+
+    (c.minimum>100?'<p>'+tr('Les 100 premières exclusions sont affichées. La liste complète figure dans le JSON.','First 100 shown. The full list is in the JSON export.')+'</p>':'');
+}
+function download(){
+  const report = {
+    schema:'one-ticket-browser-v1', source:source(), direction, cap, budget,
+    rows:data.rows.length, groups:data.groupCount, score:'unweighted mean', condition:'strictly outrank original unique leader',
+    totals:result.ranking.map(i=>({system:data.names[i],sum:exact(data.totals[i],data.scale)})),
+    leaders:result.leaders.map(i=>data.names[i]), minimum:result.minimum,
+    challengers:result.comparisons.map(c=>({system:data.names[c.i],minimum:c.minimum,
+      ...(c.minimum===null ? {} : {within_budget:c.minimum<=budget, kept:data.rows.length-c.minimum,
+         original_leader_sum_after:exact(c.leadAfter,data.scale), challenger_sum_after:exact(c.otherAfter,data.scale),
+         omitted:c.removed.map(k=>({task:data.rows[k].id,group:data.rows[k].group}))})}))
+  };
+  const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='one-ticket-results.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function apply(next,tag,file=''){
+  data=next;key=tag;fileName=file;direction='max';cap=null;chosen=null;
+  budget=Math.min(tag==='verified'?6:tag==='multiverse'?2:3,data.rows.length-1);
+  result=OneTicket.audit(data);
+  $('error').textContent='';
+  start();
+}
+function update(){
+  const b=$('budget'), g=$('cap');
+  if(!b.checkValidity() || !g.checkValidity()){
+    $('results').hidden=true;
+    $('error').textContent=tr('Vérifie les limites du budget et du plafond. Le test doit garder au moins une ligne.',
+      'Check budget and cap limits. At least one row must remain.');
+    return;
+  }
+  $('results').hidden=false;
+  $('error').textContent='';
+  const newCap=g.value===''?null:g.valueAsNumber;
+  const newDir=$('direction').value;
+  budget=b.valueAsNumber;
+  if(newCap!==cap || newDir!==direction){
+    cap=newCap;direction=newDir;chosen=null;
+    result=OneTicket.audit(data,direction,cap);
+  }
+  paint();
+}
+document.addEventListener('change',async e=>{
+  const el=e.target;
+  if(el.id==='upload' && el.files.length){
+    const file=el.files[0];el.value='';
+    const token=++request;
+    try {
+      if(file.size>OneTicket.maxBytes) throw Error(tr('Limite de 5 Mio.','5 MiB limit.'));
+      const raw=await file.arrayBuffer();
+      if(token!==request)return;
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(raw);
+      apply(OneTicket.parse(text),'custom',file.name);
+      $('results').hidden=false;
+    } catch(err){
+      if(token!==request)return;
+      $('error').textContent=tr('Import refusé. Tableau précédent conservé. ','Import rejected. Previous table retained. ')+
+        (french?err.message:err.en||err.message);
+    }
+  } else if(el.id==='dataset' && builtins[el.value]){
+    request++;apply(OneTicket.parse(samples[el.value]),el.value);$('results').hidden=false;
+  } else if(el.id==='direction')update();
+});
+document.addEventListener('input',e=>{
+  if(['budget','cap'].includes(e.target.id))update();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const focus=s=>document.querySelector(s)?.focus({preventScroll:true});
+  if(b.id==='language'){french=!french;$('results').hidden=false;$('error').textContent='';start();}
+  else if(b.id==='pick')$('upload').click();
+  else if(b.id==='export')download();
+  else if(b.dataset.slot!==undefined){slot=Number(b.dataset.slot);$('story').innerHTML=story();focus('[data-slot="'+slot+'"]');}
+  else if(b.dataset.index!==undefined){
+    const y=document.querySelector('.scroll').scrollTop;
+    chosen=Number(b.dataset.index);paint();
+    document.querySelector('.scroll').scrollTop=y;
+    focus('[data-index="'+chosen+'"]');
+  }
+});
+start();
+</script>
+</body>
+</html>

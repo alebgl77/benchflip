@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>One Ticket · Benchmark audit</title>
+<style>__STYLES__</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg aria-hidden="true" width="39" height="32" viewBox="0 0 46 38" fill="none">
+        <path d="M2 3H44V13a6 6 0 0 0 0 12V35H2V25a6 6 0 0 0 0-12Z" fill="currentColor"/>
+        <path d="M32 3V35" stroke="#fffdf5" stroke-width="2" stroke-dasharray="3 3"/>
+        <path d="M12 19l5 5 9-11" stroke="#c9f699" stroke-width="3"/>
+      </svg>One Ticket
+    </div>
+    <span id="privacy"></span>
+    <button type="button" id="language">English</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Active JavaScript pour exécuter l’analyse locale. Enable JavaScript to run the local audit.</noscript>
+  <div class="launch">
+    <div><h1 id="headline"></h1><p id="intro"></p></div>
+    <button type="button" id="pick"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V3M6 9l6-6 6 6M3 16v5h18v-5"/></svg><span id="filetext"></span></button>
+    <input id="upload" type="file" hidden accept=".csv,text/csv">
+  </div>
+  <div id="settings"></div>
+  <div role="alert" id="error"></div>
+  <div id="results">
+    <div id="metric" role="status" aria-live="polite"></div>
+    <div id="disclosure"></div>
+    <div id="board"></div>
+    <div class="out"><p id="note"></p><button type="button" id="export"></button></div>
+  </div>
+  <div id="story"></div>
+  <footer id="credit"></footer>
+</main>
+<script>__SCRIPT__</script>
+</body>
+</html>
