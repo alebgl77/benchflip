@@ -131,6 +131,9 @@ aside{padding:19px}
 .worlds small:nth-child(3){display:none}
 .worlds b{margin:0;font-size:.77rem}
 }
+@media(max-width:520px){
+.controls{grid-template-columns:minmax(0,1fr)}
+}
 @media print{
 :root{font-size:11pt;background:white}
 #pick,#language,#export,summary,footer,.guide{display:none}
