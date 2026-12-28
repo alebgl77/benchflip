@@ -6,9 +6,11 @@
 
 BenchFlip checks whether a rival can overtake the leader if the same disputed tasks are removed for everyone. Start with group totals. If the counts leave room for both outcomes, BenchFlip tells you which yes/no question to ask.
 
-[Download the demo and source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip) · [Try six synthetic tasks](#try-it-locally) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
+[Try six tasks in your browser](https://alebgl77.github.io/benchflip/) · [Read the study](research/STUDY.md) · [Research note (PDF)](research/benchflip.pdf) · [Import lm-eval or Inspect logs](INTEGRATION.md#from-native-evaluation-logs)
 
-**Can you make BenchFlip get it wrong?** Invent six tasks. Keep your answer private. [Challenge a reviewer with three pairs of counts](review/CHALLENGE.md). You need only pencil and paper.
+**Can you make BenchFlip get it wrong?** Invent six tasks. Keep your answer private. [Join the blind challenge](https://github.com/alebgl77/benchflip/issues/8) with [pencil and paper](review/CHALLENGE.md).
+
+In nine archived agent benchmarks, 606 pairs of runs differed by one point. Under a two-task limit with ten groups, counts settled 537 comparisons. For 321 of those, the counts still left open how many ways the ranking could reverse. [Reproduce the counts](research/STUDY.md#reproduce) or [download the source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip).
 
 ## Six tasks out of 500
 
@@ -127,7 +129,7 @@ python -B validate.py --ui
 python -B tests/check_deletions.py
 ```
 
-The first command rebuilds the demos and compares the Python and JavaScript checkers. The second enumerates legal omissions on 2,028 small tables with a unique leader. On Linux with Google Chrome on PATH, run `python -B tests/chrome.py screenshots` to check all three pages at 390, 820 and 1440 pixels.
+The first command rebuilds the offline demos and compares the Python and JavaScript checkers. The second enumerates legal omissions on 2,028 small tables with a unique leader. On Linux with Google Chrome on PATH, run `python -B tests/chrome.py screenshots` to check all four pages at 390, 820 and 1440 pixels.
 
 ## Contribute or get help
 

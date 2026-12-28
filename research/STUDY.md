@@ -73,6 +73,21 @@ python -B research/independent.py DIRECTORY
 
 The first two scripts check the external file identities and compare every initial and final packet with the JavaScript reader. WorkBench templates use aliases t00 to t68 in sorted (domain, template) order. Lexicographic group order breaks equal-size question ties. The last script implements a second count without importing the audit engine. All checks are internal. See [the proof](../review/METHOD.md) and [how to test an unseen suite](../review/REPLICATE.md).
 
+## How many different removals work?
+
+This question came **after** the two analyses. A yes/no verdict does not tell us how many different pairs of tasks would reverse a ranking. With the same ten blocks and 606 one-point gaps in the agent archive, counts alone give these sharp bounds.
+
+| What the reviewer can establish | Pairs |
+|---|---:|
+| Zero reversing sets | 150 |
+| An exact, positive number | 66 |
+| A reversal exists, but the number varies across compatible tables | 321 |
+| Even existence is unresolved | 69 |
+
+Thus 321 of 537 settled comparisons still have an unknown count. Of the 69 open comparisons, 25 admit a reversal in the archived grades. The sets are unweighted. Counting them does not assign a probability to their removal.
+
+Use the same input directory as above with `python -B research/witnesses.py DIRECTORY`. The [research note](benchflip.pdf) gives both proofs ([TeX source](benchflip.tex)). The [enumeration test](../tests/test_witnesses.py) checks the endpoints across all compatible small tables for five group layouts.
+
 ## Boundaries and attribution
 
 This is a fixed-grade sensitivity analysis of archived cohorts. None of these operations estimates a probability of a grading error. Pairs overlap. Group counts can disclose individual outcomes. A direct recount assumes the archive is correctly aligned. Nothing here tests the original grading process.
