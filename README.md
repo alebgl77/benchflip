@@ -2,27 +2,30 @@
 
 **How many tasks would it take to overturn first place?**
 
-BenchFlip checks whether a rival can overtake the leader if disputed tasks are removed for everyone. Start with group totals. When the answer is uncertain, the tool tells you exactly what to ask.
+BenchFlip checks whether a rival can overtake the leader if the same disputed tasks are removed for everyone. Start with group totals. If the counts leave room for both outcomes, BenchFlip gives you a yes/no question to ask the data owner.
+
+[Download the demo and source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip) · [Check the evidence](review/after.json) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
 
 ## Six tasks out of 500
 
-Claude 4.5 Opus solved 384 tasks. Gemini 3 Flash solved 379. Remove six tasks that only the first of the two solved and the score becomes **378 to 379**.
+![On 500 tasks Opus leads Flash 384 to 379. Remove the same six tasks for every system, one per repository, and Flash leads Opus 379 to 378 on 494 tasks.](review/ranking-reversal.webp)
 
-There’s a catch. The same tasks must come out of every system’s score, and each must come from a different repository. Do six such tasks exist?
-
-[Download the demo and source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip) · [Check the evidence](review/after.json) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
+Claude 4.5 Opus solved 384 tasks. Gemini 3 Flash solved 379. To reverse their order in six removals, every task must be one that Opus solved and Flash missed. Can we find one in each of **six different repositories**?
 
 ## One question settles this case
 
 The [SWE-bench Verified snapshot](research/SOURCES.md) covers 500 tasks, 11 systems and 12 repositories. All systems used mini-SWE-agent 2.0.0 on the 17 February 2026 leaderboard. The two systems above used the high setting.
 
-| Evidence available to a reviewer | What follows |
-| --- | --- |
-| A five-task lead | Five omissions can at most produce a tie. |
-| All 132 system-by-repository pass counts | Five repositories guarantee a qualifying task. Up to eleven could have one. |
-| Did Opus solve at least one Django task that Flash missed? **Yes.** | Django supplies the sixth repository. Flash can finish ahead of Opus on the remaining 494 tasks. |
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="review/django-decision.webp">
+  <img src="review/django-decision.gif" alt="The counts guarantee five qualifying repositories. A yes for Django guarantees six and lets Flash overtake Opus. A no would leave the outcome open.">
+</picture>
 
-Django looks like an unlikely place to ask. Flash won there, **185 to 182**. The totals hide which tasks the two systems solved in common.
+The 132 pass counts guarantee a qualifying task in five repositories. As many as eleven could have one. Removing five tasks can at best produce a tie.
+
+**Did Opus solve a Django task that Flash missed?** Yes. That gives Flash a path past Opus, **379 to 378**. Had the answer been no, the reviewer would still need another fact. [View the decision without animation](review/django-decision.webp)
+
+Flash won Django **185 to 182**. Those totals hide which tasks the two systems solved in common.
 
 Two hypothetical score tables agree on all 132 counts and differ in just **two of 5,500 cells**. In one, the leader cannot be overtaken under this rule. In the other, it can. Both tables can be generated locally. Neither is presented as the original run.
 
@@ -41,6 +44,13 @@ The first result is `undetermined`. The second is `vulnerable`. A third outcome,
 
 ## Audit your own benchmark
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="review/review-exchange.webp">
+  <img src="review/review-exchange.gif" alt="The owner publishes group totals and a removal limit in JSON. The reviewer checks the file, asks for one answer if needed, then checks the updated JSON until a verdict is reached.">
+</picture>
+
+The **data owner** keeps the full CSV. The **reviewer** needs only the JSON. If the verdict is `undetermined`, the owner answers the requested question and the reviewer checks the updated file. Repeat until the verdict is settled. [View the exchange without animation](review/review-exchange.webp)
+
 Use a complete binary CSV with a common task roster and columns `task,group,A,B,...`. Set the groups and omission budget before looking at outcomes. A 1 means a pass. The public review protocol allows at most one omission per group.
 
 From the repository root, install the command with Python 3.10+ in a virtual environment.
@@ -56,10 +66,11 @@ For a checkout with no installation, replace `benchflip` with `python -m benchfl
 benchflip publish examples/verified.csv --budget 6 -o public.json
 benchflip review public.json --markdown
 benchflip answer examples/verified.csv public.json -o reviewed.json
+benchflip review reviewed.json --markdown
 benchflip reconcile examples/verified.csv reviewed.json
 ```
 
-`publish` writes a local file. Give the reviewer the JSON and keep the full CSV with the data owner. Repeat the answer step with the latest JSON until the verdict is settled. For a portable report, run `python review/card.py reviewed.json report.html`.
+`publish` writes a local file. The owner can use `reconcile` to check the shared facts against the original CSV. For a portable report, run `python review/card.py reviewed.json report.html`.
 
 To inspect both hypothetical tables, run `benchflip twins review/before.json -o hypothetical.json`. For decimal scores, custom omission limits and protected tasks, see the [full-table auditor](Reference.md).
 
