@@ -6,6 +6,9 @@
 
 | Evidence | How to repeat it | What it establishes |
 | --- | --- | --- |
+| Ten cohorts and a separate extension to nine agent datasets | [Study design, data and commands](research/STUDY.md) | No unique first-place verdict required more evidence under the two-task policy. In the agent extension 69 of 606 one-point pairs needed 80 answers in total. |
+| Counts of reversing sets, explored after the study | [Research note](research/benchflip.pdf) and [enumeration](tests/test_witnesses.py) | In 321 of 537 settled agent comparisons the group totals left the number of reversing sets unknown. |
+| Native log readers | [Requirements and limitations](INTEGRATION.md#from-native-evaluation-logs), [lm-eval tests](tests/test_lm_logs.py) and [Inspect tests](tests/test_inspect_logs.py) | Local readers for supported binary exports. No upstream endorsement or certification. |
 | Two synthetic tables with identical group counts | `python -B examples/check_integration.py` | Among 19 allowed subsets per table, one has no strict overtake and the other has exactly one. The public file alone leaves both outcomes possible. |
 | Six-task blind challenge | `node review/test_blind.cjs` | All 480 eligible tables agree with a separate recount of 19 subsets each. An internal software test. |
 | WorkBench Revisited | [Source, selection and reproduction](examples/WORKBENCH.md) | 1,884 eligible pair comparisons. Eight required more evidence than the template counts. The two detailed cases were selected retrospectively. |
