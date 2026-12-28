@@ -6,10 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from oneticket import verdict as v
-from oneticket.__main__ import main
-from oneticket.engine import audit
-from oneticket.table import Table, from_rows, read
+from benchflip import verdict as v
+from benchflip.__main__ import main
+from benchflip.engine import audit
+from benchflip.table import Table, from_rows, read
 
 ROOT=Path(__file__).resolve().parents[1]
 

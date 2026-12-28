@@ -8,10 +8,10 @@ from collections import Counter
 import tempfile
 import unittest
 
-from oneticket.__main__ import main
-from oneticket.engine import audit
-from oneticket.joint import observed, identify, release
-from oneticket.table import read, from_rows, decode
+from benchflip.__main__ import main
+from benchflip.engine import audit
+from benchflip.joint import observed, identify, release
+from benchflip.table import read, from_rows, decode
 
 ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT/"examples"

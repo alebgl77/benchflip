@@ -7,8 +7,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
-    "reader": "review/One-Ticket-Review.html",
-    "audit": "ui/One-Ticket-Audit.html",
+    "reader": "review/BenchFlip-Review.html",
+    "audit": "ui/BenchFlip-Audit.html",
     "classic": "classic/index.html",
 }
 # Run after the production page has initialized. Only the temporary copy is instrumented.

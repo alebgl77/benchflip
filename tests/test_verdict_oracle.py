@@ -11,8 +11,8 @@ from copy import deepcopy
 from itertools import combinations, product
 from pathlib import Path
 
-from oneticket.table import from_rows
-from oneticket.verdict import answer, complete, cost, evaluate, publish
+from benchflip.table import from_rows
+from benchflip.verdict import answer, complete, cost, evaluate, publish
 
 
 NAMES = ("Zeta", "Alpha", "Beta")

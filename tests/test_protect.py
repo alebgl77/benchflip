@@ -7,7 +7,7 @@ import random
 import unittest
 from unittest.mock import patch
 
-from oneticket.protect import protect
+from benchflip.protect import protect
 
 
 def brute_force(tasks, groups, differences, budget, cap, ties_fail):
@@ -106,7 +106,7 @@ class ProtectionTests(unittest.TestCase):
         for field in ("minimum", "count", "mandatory", "example", "possible"):
             self.assertIsNone(limited[field])
         for constant, reason in [("_MAX_TRANSITIONS", "transition"), ("_MAX_SECONDS", "time")]:
-            with patch("oneticket.protect." + constant, -1):
+            with patch("benchflip.protect." + constant, -1):
                 r = protect(*args)
                 self.assertEqual(r["status"], "limit")
                 self.assertIn(reason, r["reason"])
