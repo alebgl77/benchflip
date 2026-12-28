@@ -10,7 +10,7 @@ Claude 4.5 Opus solved 384 tasks. Gemini 3 Flash solved 379. Remove six tasks th
 
 There’s a catch. The same tasks must come out of every system’s score, and each must come from a different repository. Do six such tasks exist?
 
-[Download the offline demo](https://github.com/alebgl77/benchflip/raw/refs/heads/main/review/BenchFlip-Review.html) · [Check the evidence](review/after.json) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
+[Download the demo and source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip) · [Check the evidence](review/after.json) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
 
 ## One question settles this case
 
@@ -28,7 +28,7 @@ Two hypothetical score tables agree on all 132 counts and differ in just **two o
 
 ## Check it in 30 seconds
 
-Open the downloaded HTML file and choose **Reveal the archived answer**. The reader runs offline in English or French. It contains the group counts and one archived answer. It has no task IDs or individual scores.
+Extract the ZIP, open `review/BenchFlip-Review.html` in your browser and choose **Reveal the archived answer**. The reader runs offline in English or French. It contains the group counts and one archived answer. It has no task IDs or individual scores.
 
 Or run the standalone checker with Node.js 22 from the repository root.
 
