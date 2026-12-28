@@ -8,6 +8,8 @@ BenchFlip checks whether a rival can overtake the leader if the same disputed ta
 
 [Download the demo and source (ZIP)](https://github.com/alebgl77/benchflip/archive/refs/heads/main.zip) · [Try six synthetic tasks](#try-it-locally) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
 
+**Can you make BenchFlip get it wrong?** Invent six tasks. Keep your answer private. [Challenge a reviewer with three pairs of counts](review/CHALLENGE.md). You need only pencil and paper.
+
 ## Six tasks out of 500
 
 ![On 500 tasks Opus leads Flash 384 to 379. Remove the same six tasks for every system, one per repository, and Flash leads Opus 379 to 378 on 494 tasks.](review/ranking-reversal.webp)
@@ -30,6 +32,17 @@ The 132 pass counts guarantee a qualifying task in five repositories. As many as
 Flash won Django **185 to 182**. Those totals hide which tasks the two systems solved in common.
 
 Two hypothetical score tables agree on all 132 counts and differ in just **two of 5,500 cells**. In one, the leader cannot be overtaken under this rule. In the other, it can. Both tables can be generated locally. Neither is presented as the original run.
+
+## Two one-point leads on WorkBench
+
+We checked 1,884 overlapping pair comparisons using the published WorkBench Revisited results. Two selected examples show why the margin alone can mislead.
+
+| Domain | Starting scores | Strict overtakes after up to two removals |
+| --- | --- | --- |
+| Analytics | 114–113 | 5 of 6,721 legal subsets |
+| Calendar | 108–107 | 0 of 5,611 legal subsets |
+
+These are different pairs. The overall winner stays ahead. [Inspect the task IDs, grouping rule and full calculation](examples/WORKBENCH.md).
 
 ## Try it locally
 
