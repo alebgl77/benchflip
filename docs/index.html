@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BenchFlip · Can B overtake A?</title>
+<meta name="description" content="Two benchmarks. Identical group totals. Only one ranking can reverse. Try all 19 ways to remove up to two tasks.">
+<style>
+:root{--ink:#112b36;--muted:#47616b;--green:#00695d;--rule:#d3dedd;--paper:#f6f8f6;--mint:#9aefce;--orange:#ffc186}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif}
+main,header,footer{margin:auto;width:min(1080px,92%)}
+header,footer,.line,nav,.brand,.legend,.actions,.score,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--rule)}
+.brand{font-size:21px;font-weight:780;letter-spacing:-.8px;gap:9px}
+nav,footer{font-size:14px;font-weight:620}
+nav{gap:24px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#8ba3a0}
+a:hover{color:var(--green);text-decoration-color:currentColor}
+button{color:inherit;cursor:pointer;background:none;font:inherit;font-weight:640;border:0;border-radius:8px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #337dda;outline-offset:3px}
+#language{font:600 14px ui-monospace,monospace;border:1px solid #b1c2c3;padding:0 12px;min-height:36px}
+#language:hover{background:#e2ece9}
+.kicker,.eyebrow,.group,.count,.label{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.35px}
+.kicker{margin:36px 0 7px;color:var(--green)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,4.2vw,58px);letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
+.lead{margin:13px 0 28px;color:var(--muted);max-width:790px;font-size:clamp(16px,1.5vw,19px)}
+.lab{display:grid;grid-template-columns:1.3fr 1fr;border:1px solid var(--rule);border-radius:18px;background:white;box-shadow:0 5px 16px #163c4410;min-width:0}
+.panel,aside{padding:clamp(20px,2.7vw,34px);min-width:0}
+h2{font-size:21px;letter-spacing:-.035em;line-height:1.25}
+.switch{display:flex;margin:14px 0 10px;padding:4px;background:#edf2f0;border-radius:11px;font-size:15px}
+.switch button{flex:1}
+.switch button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 5px #14232928}
+.switch button[aria-pressed=false]:hover{background:#e3ebe9}
+#explain,#rule,.legend{color:var(--muted);font-size:14px}
+#explain{min-height:3em}
+#groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5px;border-top:2px solid #cfdbd9}
+.pair:nth-child(2){border-color:var(--green);color:var(--green)}
+.group{grid-column:span 2;margin:8px 0 3px;text-align:center;letter-spacing:.7px}
+[data-task]{display:grid;justify-items:center;gap:9px;padding:10px 0;background:#f8faf9;border:1px solid var(--rule);color:var(--ink);font:650 13px ui-monospace,Consolas,monospace;position:relative}
+[data-task]:hover:enabled{border-color:var(--green);background:#e8f4f1}
+[data-task][aria-pressed=true]{background:#fff1e8;border-color:#c25e28;color:#9e3f0e}
+[data-task][aria-pressed=true]::after{content:"";position:absolute;top:50%;width:115%;height:2px;background:#ab460e;transform:rotate(-60deg)}
+[data-task]:disabled{cursor:default;border-style:dashed;background:#f0f3f2;color:#657479}
+.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:white;border:1px solid #aebfbd;color:#536872;font:700 13px system-ui}
+.dot.pass{background:var(--green);border-color:var(--green);color:white}
+.dot:last-child.pass{background:#27587c;border-color:#27587c}
+.legend{justify-content:flex-start;gap:16px;flex-wrap:wrap;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{display:inline-block;width:11px;height:11px;border:1px solid #839695;border-radius:100%}
+.ka{background:var(--green);border-color:var(--green)}
+.kb{background:#27587c;border-color:#27587c}
+.line{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px;align-items:flex-start}
+.count{flex:none;color:var(--green);font-size:14px}
+aside{background:#102e39;color:#fff;border-radius:0 17px 17px 0;display:flex;flex-direction:column}
+.eyebrow{color:var(--mint)}
+#remaining{color:#c3d6db;font-size:14px}
+.score{gap:18px;justify-content:flex-start;margin:19px 0 14px}
+.name{font-size:21px;color:#c3d6db;font-weight:520}
+.value{font-size:68px;line-height:1;font-weight:650;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.dash{width:24px;height:3px;background:#73909a}
+#status{font-size:22px;letter-spacing:-.035em}
+#breakdown{display:flex;gap:6px;margin:20px 0 10px;height:24px}
+#breakdown span{flex:1;border-radius:3px;background:#799aa5}
+#breakdown .tie{background:var(--mint)}
+#breakdown .win{background:var(--orange)}
+#breakdown .active{outline:2px solid white;outline-offset:2px}
+.summary{display:flex;gap:5px 15px;flex-wrap:wrap;color:#daeaed;font-size:14px}
+.summary b{color:#fff;font-size:17px;padding-right:4px}
+.summary span:nth-child(2) b{color:var(--mint)}
+#wins{color:var(--orange)}
+#why{font-size:15px;color:#d4e5e8;margin:16px 0 22px}
+.actions{margin-top:auto}
+#example{background:var(--mint);color:#082e32;flex:1;padding:9px 14px}
+#example:hover{background:#c1ffe4}
+#reset{color:white;border:1px solid #6b8c96;padding:8px 15px}
+#reset:hover{background:#25434c}
+.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:26px 0}
+.lower h2{font-size:18px;margin-bottom:7px}
+.lower p{font-size:15px;color:var(--muted);max-width:60ch}
+.lower a{color:var(--green);font-weight:620}
+footer{padding:18px 0 30px;border-top:1px solid var(--rule);color:var(--muted);flex-wrap:wrap}
+@media(max-width:850px){
+.lab,.lower{grid-template-columns:1fr}
+.lab{max-width:640px;margin:auto}
+main,header,footer{width:min(640px,92%)}
+aside{border-radius:0 0 17px 17px}
+#explain{min-height:0}
+.kicker{margin-top:24px}
+}
+@media(max-width:520px){
+header{height:58px}.brand{font-size:18px}nav{gap:13px}nav a:first-child{display:none}
+.lead{margin:10px 0 18px;font-size:15px}
+.panel,aside{padding:17px}h2{font-size:18px}#groups{gap:9px;margin:12px 0}
+.group{font-size:11px;letter-spacing:0}.legend{gap:9px}
+.switch button{font-size:14px}.line{margin-top:12px;padding-top:12px}.score{margin:10px 0;gap:14px}
+.value{font-size:51px}.actions{font-size:14px}#breakdown{gap:5px}
+#reset,#example{padding:8px}.summary{gap:4px 10px}.top{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}.dot{transition:background .2s}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#27587c" d="M3 7h6l14 18h6"/><path stroke="#00695d" d="M3 25h6L23 7h6m-5-5 5 5-5 5"/></svg>BenchFlip</div>
+<nav><a id="challenge" href="https://github.com/alebgl77/benchflip/issues/8"></a><a href="https://github.com/alebgl77/benchflip">GitHub ↗</a><button id="language">FR</button></nav>
+</header>
+<main>
+<p class="kicker" id="kicker"></p>
+<h1 id="title">Can B overtake A?</h1>
+<p class="lead" id="intro"></p>
+<noscript>Enable JavaScript to try the six tasks, or <a href="https://github.com/alebgl77/benchflip/blob/main/review/CHALLENGE.md">run the challenge on paper</a>.</noscript>
+<section class="lab" aria-labelledby="title">
+<div class="panel">
+<h2 id="question"></h2>
+<div class="switch" role="group" aria-labelledby="question">
+<button id="same" aria-pressed="true"></button><button id="different" aria-pressed="false"></button>
+</div>
+<p id="explain"></p>
+<div id="groups"></div>
+<div class="legend"><span><i class="key ka"></i><span id="passA"></span></span><span><i class="key kb"></i><span id="passB"></span></span><span><i class="key"></i><span id="miss"></span></span></div>
+<div class="line"><p id="rule"></p><span class="count" id="budget"></span></div>
+</div>
+<aside aria-labelledby="now">
+<div class="top"><div class="eyebrow" id="now"></div><span id="remaining"></span></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="score"><span class="name">A</span><strong class="value" id="a"></strong><i class="dash"></i><span class="name">B</span><strong class="value" id="b"></strong></div>
+<h2 id="status"></h2>
+</div>
+<div id="breakdown" aria-hidden="true"></div>
+<div class="summary">
+<span><b id="leads"></b><span id="aheadA"></span></span>
+<span><b id="ties"></b><span id="even"></span></span>
+<span><b id="wins"></b><span id="aheadB"></span></span>
+</div>
+<p id="why"></p>
+<div class="actions"><button id="example"></button><button id="reset"></button></div>
+</aside>
+</section>
+<section class="lower">
+<div><h2 id="totals"></h2><p id="counts"></p></div>
+<div><h2 id="next"></h2><p><a id="study" href="https://github.com/alebgl77/benchflip/blob/main/research/STUDY.md"></a> · <a id="paper" href="https://github.com/alebgl77/benchflip/blob/main/research/benchflip.pdf"></a></p></div>
+</section>
+</main>
+<footer><span id="local"></span><a id="blind" href="https://github.com/alebgl77/benchflip/issues/8"></a></footer>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const words = {
+  en: {
+    title:'Can B overtake A?', kicker:'Ranking audit   /   Six synthetic tasks',
+    intro:'A leads 4 to 3. Remove up to two tasks from both scores, at most one per group. A tie doesn’t count. Just one detail decides whether B can win.',
+    question:'Which task did they pass in group 2?', same:'The same task', different:'Different tasks',
+    shared:'Both passed task 03. Only task 01 is a win for A alone. Try removing it.',
+    split:'A passed task 03 and B passed 04. Now A has two solo wins in different groups.',
+    passA:'A passed',passB:'B passed',miss:'Failed',rule:'Select a task to remove it for both systems. Select it again to restore it.',
+    now:'Live score', left:'tasks left', aheadA:'A leads',even:'ties',aheadB:'B leads',tie:'It’s a tie',overtake:'B takes the lead',
+    stable:'Across all 19 allowed choices, including no removal, the best B can do is tie. Switch to different tasks to see what changes.',
+    fragile:'Only one of the 19 choices puts B ahead. Remove the two tasks that A alone passed. Each bar represents a choice, not a probability.',
+    showTie:'Show a tie',showWin:'Show the reversal',reset:'Reset',
+    totals:'Identical totals, opposite verdicts',counts:'Group scores stay at 1–0, 1–1 and 2–2. The public totals hide whether A and B passed the same task in group 2. One yes or no answer settles it.',
+    next:'Check the archived runs',study:'Read the study',paper:'Research note (PDF)',
+    challenge:'Open challenge',blind:'Try the blind challenge ↗',local:'Synthetic data · Runs in your browser',
+    group:'Group',task:'Task',pass:'pass',fail:'fail',language:'FR'
+  },
+  fr: {
+    title:'B peut-il dépasser A ?',kicker:'Audit du classement   /   Six tâches fictives',
+    intro:'A mène 4 à 3. Retirez les mêmes tâches aux deux systèmes, deux au maximum et une seule par groupe. Une égalité ne suffit pas. Un détail change tout.',
+    question:'Dans le groupe 2, quelle tâche ont-ils réussie ?',same:'La même tâche',different:'Deux tâches différentes',
+    shared:'Tous deux ont réussi la tâche 03. A ne fait mieux que B que sur la tâche 01. Essayez de la retirer.',
+    split:'A a réussi la tâche 03 et B la tâche 04. A a donc deux réussites exclusives dans deux groupes différents.',
+    passA:'A réussit',passB:'B réussit',miss:'Échec',rule:'Sélectionnez une tâche pour la retirer aux deux systèmes. Sélectionnez-la à nouveau pour la rétablir.',
+    now:'Score actuel',left:'tâches restantes',aheadA:'A devant',even:'égalités',aheadB:'B devant',tie:'Égalité',overtake:'B passe devant',
+    stable:'Sur les 19 choix autorisés, y compris ne rien retirer, B peut au mieux égaler A. Passez à deux tâches différentes pour voir ce qui change.',
+    fragile:'Un seul des 19 choix donne la victoire à B. Retirez les deux tâches que seul A a réussies. Chaque barre représente un choix, sans indiquer sa probabilité.',
+    showTie:'Voir une égalité',showWin:'Voir l’inversion',reset:'Réinitialiser',
+    totals:'Mêmes totaux, verdicts opposés',counts:'Les groupes affichent toujours 1–0, 1–1 et 2–2. Ces totaux cachent une information. Les deux systèmes ont-ils réussi la même tâche dans le groupe 2 ? La réponse suffit pour trancher.',
+    next:'Vérifiez les résultats archivés',study:'Lire l’étude',paper:'Note de recherche (PDF)',
+    challenge:'Défi ouvert',blind:'Relever le défi à l’aveugle ↗',local:'Données fictives · Calcul dans le navigateur',
+    group:'Groupe',task:'Tâche',pass:'réussite',fail:'échec',language:'EN'
+  }
+}
+let lang = 'en', split = false, removed = 0
+const A = [1,0,1,0,1,1]
+const tasks = A.map((_,i) => {
+  if (i%2 === 0) {
+    const group = document.createElement('div')
+    group.className = 'pair'
+    const title = document.createElement('div')
+    title.className = 'group'
+    group.append(title)
+    $('groups').append(group)
+  }
+  const button = document.createElement('button')
+  button.dataset.task = String(i+1)
+  button.onclick = () => {removed ^= 1<<i; render()}
+  $('groups').lastElementChild.append(button)
+  return button
+})
+// A two-bit block is one group. Test all 64 possible masks, including zero.
+const bits = n => n.toString(2).split('1').length-1
+const choices = Array.from({length:64},(_,i)=>i).filter(mask =>
+  bits(mask)<=2 && [3,12,48].every(pair => (mask & pair)!==pair))
+function cases(B) {
+  const score = (column,mask) => column.reduce((n,x,i)=> n+((mask & (1<<i)) ? 0 : x),0)
+  return choices.map(mask=>{
+    const a=score(A,mask), b=score(B,mask)
+    return {mask,a,b,result:b>a?'win':a===b?'tie':'lead'}
+  })
+}
+function render() {
+  const w = words[lang]
+  const B = split ? [0,0,0,1,1,1] : [0,0,1,0,1,1]
+  const all = cases(B)
+  const current = all.find(x=>x.mask===removed)
+  const total = result => all.filter(x=>x.result===result).length
+  document.documentElement.lang = lang
+  document.title = 'BenchFlip · '+w.title
+  for (const [id,label] of Object.entries(w)) if ($(id)) $(id).textContent=label
+  $('language').lang = lang==='en'?'fr':'en'
+  $('same').setAttribute('aria-pressed',String(!split))
+  $('different').setAttribute('aria-pressed',String(split))
+  $('explain').textContent = split?w.split:w.shared
+  tasks.forEach((button,i)=>{
+    const bit=1<<i
+    const name=String(i+1).padStart(2,'0')
+    const group=w.group+' '+(1+Math.floor(i/2))
+    const result=x=>x?w.pass:w.fail
+    button.parentElement.firstElementChild.textContent=group
+    button.disabled=!choices.includes(removed ^ bit)
+    button.setAttribute('aria-pressed',String(Boolean(removed & bit)))
+    button.setAttribute('aria-label',[group,w.task+' '+name,'A '+result(A[i]),'B '+result(B[i])].join(', '))
+    button.textContent=name
+    for (const [label,pass] of [['A',A[i]],['B',B[i]]]) {
+      const dot=document.createElement('span')
+      dot.className=pass?'dot pass':'dot'
+      dot.textContent=pass?label:'–'
+      button.append(dot)
+    }
+  })
+  $('a').textContent=current.a
+  $('b').textContent=current.b
+  $('status').textContent= current.result==='lead'?w.aheadA:current.result==='win'?w.overtake:w.tie
+  $('remaining').textContent=(6-bits(removed))+' '+w.left
+  $('budget').textContent=bits(removed)+' / 2'
+  $('leads').textContent=total('lead')
+  $('ties').textContent=total('tie')
+  $('wins').textContent=total('win')
+  $('breakdown').replaceChildren(...all.map(x=>{
+    const bar=document.createElement('span')
+    bar.className=x.result+(x===current?' active':'')
+    return bar
+  }))
+  const canWin=total('win')>0
+  $('why').textContent=canWin?w.fragile:w.stable
+  $('example').textContent=canWin?w.showWin:w.showTie
+  $('example').onclick=()=>{
+    removed=all.find(x=>x.result===(canWin?'win':'tie')).mask
+    render()
+  }
+}
+$('language').onclick=()=>{lang=lang==='en'?'fr':'en';render()}
+$('reset').onclick=()=>{removed=0;render()}
+for(const id of ['same','different']) $(id).onclick=()=>{split=id==='different';removed=0;render()}
+render()
+</script>
+</body>
+</html>
