@@ -1,0 +1,7 @@
+# The example report binds the raw CSV bytes. Keep packaged examples unchanged.
+*.csv -text
+*.html -text
+*.js -text
+*.cjs -text
+*.css -text
+*.json -text
