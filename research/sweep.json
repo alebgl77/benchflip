@@ -1,0 +1,30 @@
+{
+  "multilingual_pooled": {
+    "ambiguous_count": 144,
+    "ambiguous_existence": 128,
+    "ambiguous_histograms": 330,
+    "observed_positive": 113,
+    "quartets": 330
+  },
+  "multilingual_repository": {
+    "ambiguous_count": 0,
+    "ambiguous_existence": 0,
+    "ambiguous_histograms": 0,
+    "observed_positive": 0,
+    "quartets": 330
+  },
+  "verified_pooled": {
+    "ambiguous_count": 133,
+    "ambiguous_existence": 116,
+    "ambiguous_histograms": 330,
+    "observed_positive": 118,
+    "quartets": 330
+  },
+  "verified_repository": {
+    "ambiguous_count": 109,
+    "ambiguous_existence": 75,
+    "ambiguous_histograms": 284,
+    "observed_positive": 113,
+    "quartets": 330
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "from_triples": {
+    "compatible_histograms": 3,
+    "core_ceiling": 490,
+    "format": "one-ticket/triples-v1",
+    "identified": false,
+    "maximum": 39744,
+    "minimum": 0,
+    "possible_counts": [
+      0,
+      3450,
+      39744
+    ],
+    "rows": 500,
+    "scenarios": [
+      {
+        "all_pass": {
+          "django__django": 158
+        },
+        "constructions": 39744
+      },
+      {
+        "all_pass": {
+          "django__django": 159
+        },
+        "constructions": 3450
+      },
+      {
+        "all_pass": {
+          "django__django": 160
+        },
+        "constructions": 0
+      }
+    ],
+    "scope": "any_four",
+    "systems": [
+      "Claude 4.5 Opus (high)",
+      "Gemini 3 Flash (high)",
+      "MiniMax M2.5 (high)",
+      "Claude 4.6 Opus"
+    ],
+    "totals": [
+      384,
+      379,
+      379,
+      378
+    ],
+    "unresolved_all_pass": {
+      "django__django": [
+        158,
+        160
+      ]
+    }
+  },
+  "observed": {
+    "constructions": 3450,
+    "example": {
+      "common_score": 377,
+      "core_size": 490,
+      "fixed": [
+        "astropy__astropy-13033",
+        "astropy__astropy-13977",
+        "psf__requests-6028",
+        "pytest-dev__pytest-7490",
+        "django__django-11964",
+        "astropy__astropy-14182"
+      ],
+      "pivots": [
+        "django__django-12406",
+        "django__django-11141",
+        "django__django-16454",
+        "django__django-10097"
+      ]
+    },
+    "fixed_sets_per_pivot": 115,
+    "pivot_sets": 30
+  },
+  "sha256": "3f226179e5a6d5e01f3cb7983e6e17852ffc4058d6e9de8fe37cac760249e8d8"
+}

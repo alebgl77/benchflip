@@ -1,0 +1,1877 @@
+{
+  "assumptions": {
+    "budget": "K = full score gap + 1. Omit at most K common rows, at most one per group.",
+    "comparison": "Each unordered pair alone, zero-based system indices in file order.",
+    "determined": "Cells forced by uniform group margins, assuming known group membership. No privacy guarantee.",
+    "event": "Strictly overtake the original leader, leaving at least one row.",
+    "hindsight": "Fewest truthful answers needed to force this verdict, choosing groups after seeing outcomes.",
+    "input": "Same aligned binary cases. Published group sizes and success totals per system.",
+    "order": "Unresolved groups by decreasing size, then first appearance in the input.",
+    "query": "Does this group have a case passed by the leader and missed by the rival?",
+    "skip": "Baseline ties and K >= row count. No queries or verdicts counted on skips.",
+    "units": "One Boolean answer per query. Excludes the released totals and communication metadata.",
+    "worst": "Maximum answers needed over all completions of the stated group totals."
+  },
+  "multilingual": {
+    "exposure": {
+      "determined_outcomes": 251,
+      "fully_determined_rows": 4,
+      "groups": 41,
+      "outcomes": 3300,
+      "singletons": 2
+    },
+    "pairs": [
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 3,
+        "leader": 0,
+        "lower": 12,
+        "pair": [
+          0,
+          1
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 31,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 7,
+        "leader": 0,
+        "lower": 11,
+        "pair": [
+          0,
+          2
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 10,
+        "leader": 0,
+        "lower": 11,
+        "pair": [
+          0,
+          3
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 13,
+        "leader": 0,
+        "lower": 15,
+        "pair": [
+          0,
+          4
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 1,
+        "hindsight": 1,
+        "k": 17,
+        "leader": 0,
+        "lower": 16,
+        "pair": [
+          0,
+          5
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 32,
+        "worst": 16,
+        "zero_bits": 0
+      },
+      {
+        "actual": 1,
+        "hindsight": 1,
+        "k": 18,
+        "leader": 0,
+        "lower": 17,
+        "pair": [
+          0,
+          6
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 17,
+        "zero_bits": 0
+      },
+      {
+        "actual": 20,
+        "hindsight": 6,
+        "k": 19,
+        "leader": 0,
+        "lower": 13,
+        "pair": [
+          0,
+          7
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 21,
+        "zero_bits": 14
+      },
+      {
+        "actual": 12,
+        "hindsight": 7,
+        "k": 25,
+        "leader": 0,
+        "lower": 18,
+        "pair": [
+          0,
+          8
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 16,
+        "zero_bits": 5
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 42,
+        "leader": 0,
+        "lower": 21,
+        "pair": [
+          0,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 100,
+        "leader": 0,
+        "lower": 36,
+        "pair": [
+          0,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 38,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 5,
+        "leader": 1,
+        "lower": 13,
+        "pair": [
+          1,
+          2
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 8,
+        "leader": 1,
+        "lower": 14,
+        "pair": [
+          1,
+          3
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 11,
+        "leader": 1,
+        "lower": 14,
+        "pair": [
+          1,
+          4
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 1,
+        "hindsight": 1,
+        "k": 15,
+        "leader": 1,
+        "lower": 14,
+        "pair": [
+          1,
+          5
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 32,
+        "worst": 18,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 16,
+        "leader": 1,
+        "lower": 16,
+        "pair": [
+          1,
+          6
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 17,
+        "leader": 1,
+        "lower": 18,
+        "pair": [
+          1,
+          7
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 11,
+        "hindsight": 6,
+        "k": 23,
+        "leader": 1,
+        "lower": 17,
+        "pair": [
+          1,
+          8
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 17,
+        "zero_bits": 5
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 40,
+        "leader": 1,
+        "lower": 22,
+        "pair": [
+          1,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 98,
+        "leader": 1,
+        "lower": 35,
+        "pair": [
+          1,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 38,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 4,
+        "leader": 2,
+        "lower": 10,
+        "pair": [
+          2,
+          3
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 7,
+        "leader": 2,
+        "lower": 12,
+        "pair": [
+          2,
+          4
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 11,
+        "leader": 2,
+        "lower": 15,
+        "pair": [
+          2,
+          5
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 32,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 12,
+        "leader": 2,
+        "lower": 15,
+        "pair": [
+          2,
+          6
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 13,
+        "leader": 2,
+        "lower": 15,
+        "pair": [
+          2,
+          7
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 5,
+        "hindsight": 4,
+        "k": 19,
+        "leader": 2,
+        "lower": 15,
+        "pair": [
+          2,
+          8
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 19,
+        "zero_bits": 1
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 36,
+        "leader": 2,
+        "lower": 23,
+        "pair": [
+          2,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 94,
+        "leader": 2,
+        "lower": 35,
+        "pair": [
+          2,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 38,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 4,
+        "leader": 3,
+        "lower": 13,
+        "pair": [
+          3,
+          4
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 8,
+        "leader": 3,
+        "lower": 11,
+        "pair": [
+          3,
+          5
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 32,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 9,
+        "leader": 3,
+        "lower": 15,
+        "pair": [
+          3,
+          6
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 10,
+        "leader": 3,
+        "lower": 17,
+        "pair": [
+          3,
+          7
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 16,
+        "leader": 3,
+        "lower": 16,
+        "pair": [
+          3,
+          8
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 8,
+        "hindsight": 3,
+        "k": 33,
+        "leader": 3,
+        "lower": 22,
+        "pair": [
+          3,
+          9
+        ],
+        "prior": "undetermined",
+        "truth": "stable",
+        "upper": 35,
+        "worst": 13,
+        "zero_bits": 3
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 91,
+        "leader": 3,
+        "lower": 35,
+        "pair": [
+          3,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 38,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 5,
+        "leader": 4,
+        "lower": 13,
+        "pair": [
+          4,
+          5
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 32,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 6,
+        "leader": 4,
+        "lower": 14,
+        "pair": [
+          4,
+          6
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 7,
+        "leader": 4,
+        "lower": 11,
+        "pair": [
+          4,
+          7
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 13,
+        "leader": 4,
+        "lower": 16,
+        "pair": [
+          4,
+          8
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 11,
+        "hindsight": 6,
+        "k": 30,
+        "leader": 4,
+        "lower": 21,
+        "pair": [
+          4,
+          9
+        ],
+        "prior": "undetermined",
+        "truth": "stable",
+        "upper": 35,
+        "worst": 14,
+        "zero_bits": 6
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 88,
+        "leader": 4,
+        "lower": 35,
+        "pair": [
+          4,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 38,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 2,
+        "leader": 5,
+        "lower": 10,
+        "pair": [
+          5,
+          6
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 3,
+        "leader": 5,
+        "lower": 15,
+        "pair": [
+          5,
+          7
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 9,
+        "leader": 5,
+        "lower": 12,
+        "pair": [
+          5,
+          8
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 6,
+        "hindsight": 4,
+        "k": 26,
+        "leader": 5,
+        "lower": 22,
+        "pair": [
+          5,
+          9
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 12,
+        "zero_bits": 2
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 84,
+        "leader": 5,
+        "lower": 31,
+        "pair": [
+          5,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 37,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 2,
+        "leader": 6,
+        "lower": 14,
+        "pair": [
+          6,
+          7
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 8,
+        "leader": 6,
+        "lower": 11,
+        "pair": [
+          6,
+          8
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 3,
+        "hindsight": 2,
+        "k": 25,
+        "leader": 6,
+        "lower": 23,
+        "pair": [
+          6,
+          9
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 35,
+        "worst": 12,
+        "zero_bits": 1
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 83,
+        "leader": 6,
+        "lower": 33,
+        "pair": [
+          6,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 38,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 7,
+        "leader": 7,
+        "lower": 13,
+        "pair": [
+          7,
+          8
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 33,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 9,
+        "hindsight": 5,
+        "k": 24,
+        "leader": 7,
+        "lower": 19,
+        "pair": [
+          7,
+          9
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 34,
+        "worst": 15,
+        "zero_bits": 4
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 82,
+        "leader": 7,
+        "lower": 30,
+        "pair": [
+          7,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 37,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 18,
+        "leader": 8,
+        "lower": 19,
+        "pair": [
+          8,
+          9
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 76,
+        "leader": 8,
+        "lower": 30,
+        "pair": [
+          8,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 38,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 59,
+        "leader": 9,
+        "lower": 28,
+        "pair": [
+          9,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 35,
+        "worst": 0,
+        "zero_bits": 0
+      }
+    ],
+    "rows": 300,
+    "summary": {
+      "cost": {
+        "actual": {
+          "max": 20,
+          "sum": 88
+        },
+        "hindsight": {
+          "max": 7,
+          "sum": 46
+        },
+        "worst": {
+          "max": 21,
+          "sum": 190
+        }
+      },
+      "eligible": 55,
+      "eligible_within_group_capacity": 44,
+      "impossible": 0,
+      "pairs": 55,
+      "prior": {
+        "stable": 13,
+        "undetermined": 12,
+        "vulnerable": 30
+      },
+      "query_answers_equal_zero": 41,
+      "stable_by_group_count_alone": 11,
+      "ties": 0,
+      "truth": {
+        "stable": 15,
+        "vulnerable": 40
+      },
+      "unresolved": 12,
+      "zero_queries": 43,
+      "zero_queries_within_group_capacity": 32
+    },
+    "systems": [
+      "Gemini 3 Flash",
+      "Claude 4.6 Opus",
+      "Claude 4.5 Opus",
+      "GLM 5",
+      "Gemini 3 Pro",
+      "Kimi K2.5",
+      "Claude 4.5 Sonnet",
+      "GPT 5.2 (high)",
+      "Claude 4.5 Haiku",
+      "DeepSeek V3.2",
+      "GPT 5 mini"
+    ]
+  },
+  "verified": {
+    "exposure": {
+      "determined_outcomes": 27,
+      "fully_determined_rows": 1,
+      "groups": 12,
+      "outcomes": 5500,
+      "singletons": 1
+    },
+    "pairs": [
+      {
+        "actual": 1,
+        "hindsight": 1,
+        "k": 6,
+        "leader": 0,
+        "lower": 5,
+        "pair": [
+          0,
+          1
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 11,
+        "worst": 6,
+        "zero_bits": 0
+      },
+      {
+        "actual": 1,
+        "hindsight": 1,
+        "k": 6,
+        "leader": 0,
+        "lower": 5,
+        "pair": [
+          0,
+          2
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 10,
+        "worst": 5,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 7,
+        "leader": 0,
+        "lower": 7,
+        "pair": [
+          0,
+          3
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 21,
+        "leader": 0,
+        "lower": 8,
+        "pair": [
+          0,
+          4
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 21,
+        "leader": 0,
+        "lower": 9,
+        "pair": [
+          0,
+          5
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 28,
+        "leader": 0,
+        "lower": 9,
+        "pair": [
+          0,
+          6
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 31,
+        "leader": 0,
+        "lower": 10,
+        "pair": [
+          0,
+          7
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 35,
+        "leader": 0,
+        "lower": 9,
+        "pair": [
+          0,
+          8
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 52,
+        "leader": 0,
+        "lower": 9,
+        "pair": [
+          0,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 104,
+        "leader": 0,
+        "lower": 9,
+        "pair": [
+          0,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "skip": "tie"
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 2,
+        "leader": 1,
+        "lower": 3,
+        "pair": [
+          1,
+          3
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 16,
+        "leader": 1,
+        "lower": 7,
+        "pair": [
+          1,
+          4
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 9,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 16,
+        "leader": 1,
+        "lower": 7,
+        "pair": [
+          1,
+          5
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 23,
+        "leader": 1,
+        "lower": 7,
+        "pair": [
+          1,
+          6
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 26,
+        "leader": 1,
+        "lower": 8,
+        "pair": [
+          1,
+          7
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 30,
+        "leader": 1,
+        "lower": 8,
+        "pair": [
+          1,
+          8
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 47,
+        "leader": 1,
+        "lower": 9,
+        "pair": [
+          1,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 99,
+        "leader": 1,
+        "lower": 10,
+        "pair": [
+          1,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 2,
+        "leader": 2,
+        "lower": 5,
+        "pair": [
+          2,
+          3
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 16,
+        "leader": 2,
+        "lower": 7,
+        "pair": [
+          2,
+          4
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 16,
+        "leader": 2,
+        "lower": 8,
+        "pair": [
+          2,
+          5
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 23,
+        "leader": 2,
+        "lower": 6,
+        "pair": [
+          2,
+          6
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 26,
+        "leader": 2,
+        "lower": 9,
+        "pair": [
+          2,
+          7
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 30,
+        "leader": 2,
+        "lower": 8,
+        "pair": [
+          2,
+          8
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 47,
+        "leader": 2,
+        "lower": 9,
+        "pair": [
+          2,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 99,
+        "leader": 2,
+        "lower": 9,
+        "pair": [
+          2,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 15,
+        "leader": 3,
+        "lower": 6,
+        "pair": [
+          3,
+          4
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 9,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 15,
+        "leader": 3,
+        "lower": 5,
+        "pair": [
+          3,
+          5
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 22,
+        "leader": 3,
+        "lower": 7,
+        "pair": [
+          3,
+          6
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 25,
+        "leader": 3,
+        "lower": 9,
+        "pair": [
+          3,
+          7
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 29,
+        "leader": 3,
+        "lower": 9,
+        "pair": [
+          3,
+          8
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 46,
+        "leader": 3,
+        "lower": 9,
+        "pair": [
+          3,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 98,
+        "leader": 3,
+        "lower": 9,
+        "pair": [
+          3,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "pair": [
+          4,
+          5
+        ],
+        "skip": "tie"
+      },
+      {
+        "actual": 5,
+        "hindsight": 4,
+        "k": 8,
+        "leader": 4,
+        "lower": 4,
+        "pair": [
+          4,
+          6
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 11,
+        "worst": 7,
+        "zero_bits": 1
+      },
+      {
+        "actual": 5,
+        "hindsight": 1,
+        "k": 11,
+        "leader": 4,
+        "lower": 4,
+        "pair": [
+          4,
+          7
+        ],
+        "prior": "undetermined",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 7,
+        "zero_bits": 1
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 15,
+        "leader": 4,
+        "lower": 5,
+        "pair": [
+          4,
+          8
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 32,
+        "leader": 4,
+        "lower": 6,
+        "pair": [
+          4,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 84,
+        "leader": 4,
+        "lower": 9,
+        "pair": [
+          4,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 5,
+        "hindsight": 4,
+        "k": 8,
+        "leader": 5,
+        "lower": 4,
+        "pair": [
+          5,
+          6
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 10,
+        "worst": 6,
+        "zero_bits": 1
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 11,
+        "leader": 5,
+        "lower": 5,
+        "pair": [
+          5,
+          7
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 15,
+        "leader": 5,
+        "lower": 7,
+        "pair": [
+          5,
+          8
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 32,
+        "leader": 5,
+        "lower": 8,
+        "pair": [
+          5,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 84,
+        "leader": 5,
+        "lower": 9,
+        "pair": [
+          5,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 10,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 4,
+        "leader": 6,
+        "lower": 5,
+        "pair": [
+          6,
+          7
+        ],
+        "prior": "vulnerable",
+        "truth": "vulnerable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 2,
+        "hindsight": 2,
+        "k": 8,
+        "leader": 6,
+        "lower": 6,
+        "pair": [
+          6,
+          8
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 11,
+        "worst": 5,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 25,
+        "leader": 6,
+        "lower": 8,
+        "pair": [
+          6,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 77,
+        "leader": 6,
+        "lower": 8,
+        "pair": [
+          6,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 1,
+        "hindsight": 1,
+        "k": 5,
+        "leader": 7,
+        "lower": 4,
+        "pair": [
+          7,
+          8
+        ],
+        "prior": "undetermined",
+        "truth": "vulnerable",
+        "upper": 11,
+        "worst": 7,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 22,
+        "leader": 7,
+        "lower": 6,
+        "pair": [
+          7,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 74,
+        "leader": 7,
+        "lower": 8,
+        "pair": [
+          7,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 18,
+        "leader": 8,
+        "lower": 5,
+        "pair": [
+          8,
+          9
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 70,
+        "leader": 8,
+        "lower": 8,
+        "pair": [
+          8,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      },
+      {
+        "actual": 0,
+        "hindsight": 0,
+        "k": 53,
+        "leader": 9,
+        "lower": 8,
+        "pair": [
+          9,
+          10
+        ],
+        "prior": "stable",
+        "truth": "stable",
+        "upper": 11,
+        "worst": 0,
+        "zero_bits": 0
+      }
+    ],
+    "rows": 500,
+    "summary": {
+      "cost": {
+        "actual": {
+          "max": 5,
+          "sum": 20
+        },
+        "hindsight": {
+          "max": 4,
+          "sum": 14
+        },
+        "worst": {
+          "max": 7,
+          "sum": 43
+        }
+      },
+      "eligible": 53,
+      "eligible_within_group_capacity": 12,
+      "impossible": 0,
+      "pairs": 55,
+      "prior": {
+        "stable": 42,
+        "undetermined": 7,
+        "vulnerable": 4
+      },
+      "query_answers_equal_zero": 3,
+      "stable_by_group_count_alone": 41,
+      "ties": 2,
+      "truth": {
+        "stable": 43,
+        "vulnerable": 10
+      },
+      "unresolved": 7,
+      "zero_queries": 46,
+      "zero_queries_within_group_capacity": 5
+    },
+    "systems": [
+      "Claude 4.5 Opus (high)",
+      "Gemini 3 Flash (high)",
+      "MiniMax M2.5 (high)",
+      "Claude 4.6 Opus",
+      "GLM 5 (high)",
+      "GPT 5.2 (high)",
+      "Claude 4.5 Sonnet (high)",
+      "Kimi K2.5 (high)",
+      "DeepSeek V3.2 (high)",
+      "Claude 4.5 Haiku (high)",
+      "GPT 5 mini"
+    ]
+  }
+}

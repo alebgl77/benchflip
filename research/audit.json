@@ -1,0 +1,183 @@
+{
+  "binary": true,
+  "groups": 12,
+  "leaders": [
+    "Claude 4.5 Opus (high)"
+  ],
+  "minimum": 6,
+  "opponents": {
+    "Claude 4.5 Haiku (high)": {
+      "gap": 51,
+      "minimum": null,
+      "witness": null,
+      "worst_remaining_gap": 45
+    },
+    "Claude 4.5 Sonnet (high)": {
+      "gap": 27,
+      "minimum": null,
+      "witness": null,
+      "worst_remaining_gap": 21
+    },
+    "Claude 4.6 Opus": {
+      "gap": 6,
+      "minimum": 7,
+      "witness": [
+        "astropy__astropy-13033",
+        "django__django-10973",
+        "matplotlib__matplotlib-20826",
+        "mwaskom__seaborn-3069",
+        "psf__requests-2931",
+        "pydata__xarray-6938",
+        "pylint-dev__pylint-4970"
+      ],
+      "worst_remaining_gap": 0
+    },
+    "DeepSeek V3.2 (high)": {
+      "gap": 34,
+      "minimum": null,
+      "witness": null,
+      "worst_remaining_gap": 28
+    },
+    "GLM 5 (high)": {
+      "gap": 20,
+      "minimum": null,
+      "witness": null,
+      "worst_remaining_gap": 14
+    },
+    "GPT 5 mini": {
+      "gap": 103,
+      "minimum": null,
+      "witness": null,
+      "worst_remaining_gap": 97
+    },
+    "GPT 5.2 (high)": {
+      "gap": 20,
+      "minimum": null,
+      "witness": null,
+      "worst_remaining_gap": 14
+    },
+    "Gemini 3 Flash (high)": {
+      "gap": 5,
+      "minimum": 6,
+      "witness": [
+        "astropy__astropy-13033",
+        "django__django-11433",
+        "matplotlib__matplotlib-20826",
+        "mwaskom__seaborn-3069",
+        "psf__requests-6028",
+        "pydata__xarray-3993"
+      ],
+      "worst_remaining_gap": -1
+    },
+    "Kimi K2.5 (high)": {
+      "gap": 30,
+      "minimum": null,
+      "witness": null,
+      "worst_remaining_gap": 24
+    },
+    "MiniMax M2.5 (high)": {
+      "gap": 5,
+      "minimum": 6,
+      "witness": [
+        "astropy__astropy-13033",
+        "django__django-11138",
+        "matplotlib__matplotlib-22871",
+        "psf__requests-2931",
+        "pylint-dev__pylint-4970",
+        "pytest-dev__pytest-6197"
+      ],
+      "worst_remaining_gap": -1
+    }
+  },
+  "parameters": {
+    "budget": 6,
+    "cap": 1,
+    "locks": true,
+    "lower": false,
+    "ties_fail": false
+  },
+  "protection": {
+    "count": 1,
+    "example": [
+      "astropy__astropy-13033",
+      "astropy__astropy-13977",
+      "astropy__astropy-14182",
+      "matplotlib__matplotlib-20826",
+      "mwaskom__seaborn-3069",
+      "psf__requests-2931",
+      "psf__requests-6028",
+      "pydata__xarray-3993",
+      "pylint-dev__pylint-4970",
+      "sphinx-doc__sphinx-10673"
+    ],
+    "mandatory": [
+      "astropy__astropy-13033",
+      "astropy__astropy-13977",
+      "astropy__astropy-14182",
+      "matplotlib__matplotlib-20826",
+      "mwaskom__seaborn-3069",
+      "psf__requests-2931",
+      "psf__requests-6028",
+      "pydata__xarray-3993",
+      "pylint-dev__pylint-4970",
+      "sphinx-doc__sphinx-10673"
+    ],
+    "minimum": 10,
+    "possible": [
+      "astropy__astropy-13033",
+      "astropy__astropy-13977",
+      "astropy__astropy-14182",
+      "matplotlib__matplotlib-20826",
+      "mwaskom__seaborn-3069",
+      "psf__requests-2931",
+      "psf__requests-6028",
+      "pydata__xarray-3993",
+      "pylint-dev__pylint-4970",
+      "sphinx-doc__sphinx-10673"
+    ],
+    "status": "exact"
+  },
+  "remaining_leaders": [
+    "Gemini 3 Flash (high)"
+  ],
+  "remaining_totals": {
+    "Claude 4.5 Haiku (high)": 332,
+    "Claude 4.5 Opus (high)": 378,
+    "Claude 4.5 Sonnet (high)": 354,
+    "Claude 4.6 Opus": 376,
+    "DeepSeek V3.2 (high)": 347,
+    "GLM 5 (high)": 360,
+    "GPT 5 mini": 280,
+    "GPT 5.2 (high)": 362,
+    "Gemini 3 Flash (high)": 379,
+    "Kimi K2.5 (high)": 352,
+    "MiniMax M2.5 (high)": 376
+  },
+  "rows": 500,
+  "scale": 1,
+  "sha256": "3f226179e5a6d5e01f3cb7983e6e17852ffc4058d6e9de8fe37cac760249e8d8",
+  "stable": false,
+  "status": "exact",
+  "totals": {
+    "Claude 4.5 Haiku (high)": 333,
+    "Claude 4.5 Opus (high)": 384,
+    "Claude 4.5 Sonnet (high)": 357,
+    "Claude 4.6 Opus": 378,
+    "DeepSeek V3.2 (high)": 350,
+    "GLM 5 (high)": 364,
+    "GPT 5 mini": 281,
+    "GPT 5.2 (high)": 364,
+    "Gemini 3 Flash (high)": 379,
+    "Kimi K2.5 (high)": 354,
+    "MiniMax M2.5 (high)": 379
+  },
+  "version": "0.3.0",
+  "witness": [
+    "astropy__astropy-13033",
+    "django__django-11433",
+    "matplotlib__matplotlib-20826",
+    "mwaskom__seaborn-3069",
+    "psf__requests-6028",
+    "pydata__xarray-3993"
+  ]
+}
