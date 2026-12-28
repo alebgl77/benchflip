@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a WorkBench Revisited replay for two selected comparisons and a sweep over all model pairs. The source archive stays upstream.
+- Added a six-task blind challenge, a reviewer command and a direct recount of all 480 eligible tables.
 - Added a synthetic six-task CLI check with a direct recount and included it in `validate.py`. Both outcomes start from the same public counts.
 - Documented `review --gate`, the packet fields, the replication procedure and the roadmap. Added issue forms and contributor guidance.
 - Identified the original code and synthetic examples as Apache-2.0. Declared SPDX package metadata and removed the data-bearing README from wheel metadata. Source builds now require setuptools 77.0.3 or later. Runtime dependencies are unchanged.
