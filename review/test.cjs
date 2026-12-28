@@ -1,4 +1,5 @@
 'use strict';
+require('./test_blind.cjs');
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const {js,html}=require('./build.cjs');
 const V=require('./check.cjs');
