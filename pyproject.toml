@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "one-ticket-audit"
+name = "benchflip"
 version = "0.3.0"
 requires-python = ">=3.10"
 description = "Exact deletion sensitivity and disclosure audits for fixed additive benchmarks"
@@ -11,7 +11,7 @@ readme = "README.md"
 dependencies = []
 
 [project.scripts]
-oneticket = "oneticket.__main__:main"
+benchflip = "benchflip.__main__:main"
 
 [tool.setuptools]
-packages = ["oneticket"]
+packages = ["benchflip"]

@@ -5,8 +5,8 @@ from pathlib import Path
 import random
 import json
 import platform
-from oneticket.engine import audit
-from oneticket.table import read, Table
+from benchflip.engine import audit
+from benchflip.table import read, Table
 
 ROOT=Path(__file__).resolve().parent
 

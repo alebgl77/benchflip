@@ -5,8 +5,8 @@ import hashlib
 import argparse
 import json
 
-from oneticket.joint import release, identify, observed
-from oneticket.table import from_rows, require
+from benchflip.joint import release, identify, observed
+from benchflip.table import from_rows, require
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT/"research"/"domain_counts.json"

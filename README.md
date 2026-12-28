@@ -1,12 +1,16 @@
-# One Ticket
+# BenchFlip
 
-**Can six disputed tasks change who leads?**
+**How many tasks would it take to overturn first place?**
+
+BenchFlip checks whether a rival can overtake the leader if disputed tasks are removed for everyone. Start with group totals. When the answer is uncertain, the tool tells you exactly what to ask.
+
+## Six tasks out of 500
 
 Claude 4.5 Opus solved 384 tasks. Gemini 3 Flash solved 379. Remove six tasks that only the first of the two solved and the score becomes **378 to 379**.
 
 There’s a catch. The same tasks must come out of every system’s score, and each must come from a different repository. Do six such tasks exist?
 
-[Download the offline demo](https://github.com/alebgl77/one-ticket/raw/refs/heads/main/review/One-Ticket-Review.html) · [Check the evidence](review/after.json) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
+[Download the offline demo](https://github.com/alebgl77/benchflip/raw/refs/heads/main/review/BenchFlip-Review.html) · [Check the evidence](review/after.json) · [Read the proof](review/METHOD.md) · [Run the tests](#reproduce-the-checks)
 
 ## One question settles this case
 
@@ -39,18 +43,25 @@ The first result is `undetermined`. The second is `vulnerable`. A third outcome,
 
 Use a complete binary CSV with a common task roster and columns `task,group,A,B,...`. Set the groups and omission budget before looking at outcomes. A 1 means a pass. The public review protocol allows at most one omission per group.
 
-Python 3.10+ runs the following commands with the standard library alone.
+From the repository root, install the command with Python 3.10+ in a virtual environment.
+
+~~~sh
+python -m pip install .
+benchflip review review/after.json --markdown
+~~~
+
+For a checkout with no installation, replace `benchflip` with `python -m benchflip`. The runtime uses only the standard library.
 
 ```sh
-python -m oneticket publish examples/verified.csv --budget 6 -o public.json
-python -m oneticket review public.json --markdown
-python -m oneticket answer examples/verified.csv public.json -o reviewed.json
-python -m oneticket reconcile examples/verified.csv reviewed.json
+benchflip publish examples/verified.csv --budget 6 -o public.json
+benchflip review public.json --markdown
+benchflip answer examples/verified.csv public.json -o reviewed.json
+benchflip reconcile examples/verified.csv reviewed.json
 ```
 
 `publish` writes a local file. Give the reviewer the JSON and keep the full CSV with the data owner. Repeat the answer step with the latest JSON until the verdict is settled. For a portable report, run `python review/card.py reviewed.json report.html`.
 
-To inspect both hypothetical tables, run `python -m oneticket twins review/before.json -o hypothetical.json`. For decimal scores, custom omission limits and protected tasks, see the [full-table auditor](Reference.md).
+To inspect both hypothetical tables, run `benchflip twins review/before.json -o hypothetical.json`. For decimal scores, custom omission limits and protected tasks, see the [full-table auditor](Reference.md).
 
 ## What could invalidate the conclusion?
 
@@ -67,7 +78,7 @@ python -B tests/check_deletions.py
 
 The first command rebuilds the demos and compares the Python and JavaScript checkers. The second enumerates legal omissions on 2,028 small tables with a unique leader. On Linux with Google Chrome on PATH, run `python -B tests/chrome.py screenshots` to check all three pages at 390, 820 and 1440 pixels.
 
-**Independent replication wanted.** Pick an unseen binary suite, fix the groups and budget, then compare the final public verdict against a separate exhaustive search on the full table. A single conflicting definite verdict is a bug. [Replication steps](review/REPLICATE.md) · [Related work and all 108 pair comparisons](review/POSITION.md) · [CI runs](https://github.com/alebgl77/one-ticket/actions/workflows/audit.yml)
+**Independent replication wanted.** Pick an unseen binary suite, fix the groups and budget, then compare the final public verdict against a separate exhaustive search on the full table. A single conflicting definite verdict is a bug. [Replication steps](review/REPLICATE.md) · [Related work and all 108 pair comparisons](review/POSITION.md) · [CI runs](https://github.com/alebgl77/benchflip/actions/workflows/audit.yml)
 
 ## Data credits
 

@@ -4,8 +4,8 @@ import json
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
-from oneticket.joint import identify, release
-from oneticket.table import read, require
+from benchflip.joint import identify, release
+from benchflip.table import read, require
 
 ROOT = Path(__file__).resolve().parent
 

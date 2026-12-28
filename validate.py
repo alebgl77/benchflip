@@ -8,8 +8,8 @@ import sys
 
 import repetition
 import sweep
-from oneticket.joint import identify, observed, release
-from oneticket.table import read, require
+from benchflip.joint import identify, observed, release
+from benchflip.table import read, require
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT/"research"
@@ -27,7 +27,7 @@ def archived(name):
 def main(ui):
     run([*PY,"-m","unittest","discover","-s","tests","-q"])
     run([*PY,"-m","unittest","discover","-s","classic","-q"])
-    run([*PY,"-m","oneticket","verify","examples/verified.csv","research/audit.json"])
+    run([*PY,"-m","benchflip","verify","examples/verified.csv","research/audit.json"])
     t = read(ROOT/"examples"/"verified.csv")
     require(release(t)==archived("triples.json"), "triple release mismatch")
     require(release(t,["django__django"])==archived("plus-one.json"),"extra disclosure mismatch")
@@ -49,8 +49,8 @@ def main(ui):
     require(len(header)==11 and [[str(v) for v in row] for row in rows]==body,
             "quartet sweep mismatch")
     if ui:
-        for folder, script, html in (("ui","test.cjs","One-Ticket-Audit.html"),
-                                     ("review","test.cjs","One-Ticket-Review.html"),
+        for folder, script, html in (("ui","test.cjs","BenchFlip-Audit.html"),
+                                     ("review","test.cjs","BenchFlip-Review.html"),
                                      ("classic","build.cjs","index.html")):
             path = ROOT/folder/html
             previous = path.read_bytes()
