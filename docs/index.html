@@ -25,7 +25,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #337dda;outline-offset:3p
 .kicker{margin:36px 0 7px;color:var(--green)}
 h1,h2,p{margin:0}
 h1{font-size:clamp(36px,4.2vw,58px);letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
-.lead{margin:13px 0 28px;color:var(--muted);max-width:790px;font-size:clamp(16px,1.5vw,19px)}
+#intro{margin:13px 0 28px;color:var(--muted);max-width:790px;font-size:clamp(16px,1.5vw,19px)}
 .lab{display:grid;grid-template-columns:1.3fr 1fr;border:1px solid var(--rule);border-radius:18px;background:white;box-shadow:0 5px 16px #163c4410;min-width:0}
 .panel,aside{padding:clamp(20px,2.7vw,34px);min-width:0}
 h2{font-size:21px;letter-spacing:-.035em;line-height:1.25}
@@ -92,7 +92,7 @@ aside{border-radius:0 0 17px 17px}
 }
 @media(max-width:520px){
 header{height:58px}.brand{font-size:18px}nav{gap:13px}nav a:first-child{display:none}
-.lead{margin:10px 0 18px;font-size:15px}
+#intro{margin:10px 0 18px;font-size:15px}
 .panel,aside{padding:17px}h2{font-size:18px}#groups{gap:9px;margin:12px 0}
 .group{font-size:11px;letter-spacing:0}.legend{gap:9px}
 .switch button{font-size:14px}.line{margin-top:12px;padding-top:12px}.score{margin:10px 0;gap:14px}
@@ -110,7 +110,7 @@ header{height:58px}.brand{font-size:18px}nav{gap:13px}nav a:first-child{display:
 <main>
 <p class="kicker" id="kicker"></p>
 <h1 id="title">Can B overtake A?</h1>
-<p class="lead" id="intro"></p>
+<p id="intro"></p>
 <noscript>Enable JavaScript to try the six tasks, or <a href="https://github.com/alebgl77/benchflip/blob/main/review/CHALLENGE.md">run the challenge on paper</a>.</noscript>
 <section class="lab" aria-labelledby="title">
 <div class="panel">
@@ -169,7 +169,7 @@ const words = {
     title:'B peut-il dépasser A ?',kicker:'Audit du classement   /   Six tâches fictives',
     intro:'A mène 4 à 3. Retirez les mêmes tâches aux deux systèmes, deux au maximum et une seule par groupe. Une égalité ne suffit pas. Un détail change tout.',
     question:'Dans le groupe 2, quelle tâche ont-ils réussie ?',same:'La même tâche',different:'Deux tâches différentes',
-    shared:'Tous deux ont réussi la tâche 03. A ne fait mieux que B que sur la tâche 01. Essayez de la retirer.',
+    shared:'Les deux ont réussi la tâche 03. Seule la tâche 01 donne un point à A sans en donner à B. Essayez de la retirer.',
     split:'A a réussi la tâche 03 et B la tâche 04. A a donc deux réussites exclusives dans deux groupes différents.',
     passA:'A réussit',passB:'B réussit',miss:'Échec',rule:'Sélectionnez une tâche pour la retirer aux deux systèmes. Sélectionnez-la à nouveau pour la rétablir.',
     now:'Score actuel',left:'tâches restantes',aheadA:'A devant',even:'égalités',aheadB:'B devant',tie:'Égalité',overtake:'B passe devant',
