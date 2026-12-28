@@ -16,6 +16,22 @@ def parser():
     cli = argparse.ArgumentParser(prog="benchflip", description="Exact audits of benchmark selection")
     cli.add_argument("--version", action="version", version=__version__)
     parts = cli.add_subparsers(dest="op", required=True)
+    for kind in ("lm", "inspect"):
+        sub = parts.add_parser("ingest-" + kind, help="Check aligned logs and create a review packet")
+        sub.add_argument("roster", type=Path, help="independent task,group CSV")
+        sub.add_argument("--budget", type=int, required=True)
+        sub.add_argument("--mode", choices=["totals", "ordered"], default="totals")
+        sub.add_argument("-o", "--output", type=Path, help="create a new packet")
+        if kind == "lm":
+            sub.add_argument("--run", nargs=3, action="append", required=True,
+                             metavar=("NAME", "SAMPLES_JSONL", "RESULTS_JSON"))
+            sub.add_argument("--task", required=True)
+            sub.add_argument("--metric", default="acc")
+            sub.add_argument("--filter", default="none")
+        else:
+            sub.add_argument("--run", nargs=2, action="append", required=True,
+                             metavar=("NAME", "LOG"))
+            sub.add_argument("--scorer", required=True)
     for name, title in (
         ("publish", "Create a local benchflip/1 file. No network activity"),
         ("review", "Check an aggregate file without task results"),
@@ -68,7 +84,12 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.op in ("review","twins"):
+        if args.op in ("ingest-lm", "ingest-inspect"):
+            from .ingest import from_logs
+            table = from_logs(args)
+            publish = verdict.complete if args.mode == "ordered" else verdict.publish
+            result = publish(table, args.budget)
+        elif args.op in ("review","twins"):
             packet = decode(args.input.read_text(encoding="utf-8-sig"))
             result = verdict.twins(packet) if args.op=="twins" else verdict.evaluate(packet)
         elif args.op == "identify":
