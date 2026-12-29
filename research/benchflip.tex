@@ -1,136 +1,212 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.8in,bottom=0.82in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
 \usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
-\definecolor{ink}{HTML}{13314A}
-\definecolor{accent}{HTML}{006862}
-\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
-pdftitle={When group totals settle a ranking but leave the number of reversals unknown},
+\definecolor{ink}{HTML}{142F37}
+\definecolor{teal}{HTML}{00665B}
+\definecolor{muted}{HTML}{415E62}
+\definecolor{light}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{839A9D}
+\definecolor{mist}{HTML}{CAD8D7}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal,
+pdftitle={How many task sets can reverse a benchmark ranking?},
 pdfauthor={Alexandre Beguel}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{2em}
-\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
-\newcommand{\sub}[1]{\par{\sffamily\bfseries\color{accent}#1}\par}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[1]{\par\medskip{\fontsize{19}{22}\selectfont\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
 \newcommand{\repo}[2]{\href{https://github.com/alebgl77/benchflip/#1}{#2}}
-\newcommand{\head}[1]{{\footnotesize\sffamily\color{accent}BENCHFLIP\hfill #1}\par
-\vspace{4pt}{\color{accent}\hrule height 0.7pt}\vspace{6pt}}
+\newcommand{\rev}{86d16f8d4e60f8215da487bd64ecb78c5ff2ef27}
+\newcommand{\src}[2]{\repo{blob/\rev/research/#1}{#2}}
+\newcommand{\paper}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[2]{\pdfbookmark[1]{#2}{pg#1}%
+{\footnotesize\sffamily\bfseries\color{teal}BENCHFLIP\hfill\color{muted}#2\hspace{13pt}\color{ink}#1\,/\,5\par}%
+\vspace{1pt}{\color{teal}\hrule height 0.9pt}\vspace{5pt}}
+\newcommand{\note}[1]{\par{\small\sffamily\color{muted}#1\par}}
+\newcommand{\tagged}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\highlight}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\bit}[1]{\makebox[14pt]{\textsf{#1}}}
+\newcommand{\markbit}[1]{\colorbox{light}{\makebox[9pt]{\textsf{\highlight{#1}}}}}
+\newcommand{\compact}{\setlength{\parskip}{3.8pt}\fontsize{10}{12.7}\selectfont}
+\pagestyle{empty}
+\raggedbottom
 \begin{document}
-\head{RESEARCH NOTE \quad / \quad 28 DECEMBER 2026}
-{\LARGE\bfseries\sffamily\color{ink}When group totals settle a ranking but leave\\[3pt]
-the number of reversals unknown\par}
-{\large Alexandre Beguel}\hfill
-\repo{tree/0f1ff8fd9e2c5f40101890731e3e5acbb735ce8b/research}{Code and primary results}
-
+\head{01}{RESEARCH NOTE}
+{\fontsize{26}{28}\selectfont\sffamily\bfseries\color{ink}How many task sets can reverse\\
+a benchmark ranking?\par}
+\vspace{4pt}
+{\sffamily Alexandre Beguel\hfill\small\href{https://alebgl77.github.io/benchflip/}{Interactive example}\quad
+\repo{tree/\rev/research}{Code and results}\par}
 \sub{Abstract}
-A benchmark owner can often publish pass counts by category more easily than a table of individual outcomes. We ask two questions about these counts. Can a challenger pass the leader after the same disputed items are removed for every system? How many minimum-size removal sets would do so? For fixed binary grades and at most one removal per group, we give sharp bounds on the second quantity and an exact query rule for the first. The number of reversing sets can remain unidentified even when their existence is certain. In a separate extension to nine agent benchmarks, 606 run pairs had a one-point gap. With ten mechanical groups and at most two removals, group counts settled 537 decisions. In 321 of those 537, the number of reversing sets still varied across compatible tables. None of the unique first-place decisions required a follow-up question. These findings describe archived runs under a specified removal policy.
+Benchmark publishers can release pass counts by group while withholding individual grades. Can a challenger overtake the leader if the same tasks are removed for both systems? How many minimum-size removal sets would reverse the order? For binary grades and at most one removal per group, we derive sharp bounds on the count and a worst-case query bound for deciding existence. We evaluate the decision rule on ten archived cohorts and a separate extension to nine agent benchmarks. In the extension, 606 pairs of runs differed by one point. With ten mechanical groups and at most two removals, group totals settled 537 of those comparisons. In an exploratory analysis, the number of reversing sets remained unknown for 321 of the 537. These frequencies describe overlapping pairs under a fixed policy. They do not estimate the probability of a ranking change.
 
-\sect{1 \quad The disclosure problem}
-Suppose two systems pass four and three out of six tasks. Each of three groups has two items. The pass totals in leader--challenger order are $(1,0),(1,1),(2,2)$. In group two, the systems could have passed the same item or different items. Only the latter arrangement admits a strict reversal by dropping two items from different groups. A single question about overlap distinguishes the cases.
-
-Now change the example to $(1,0),(1,0),(1,1),(0,1)$, with two items per group. The gap is still one. The first two groups guarantee a reversal, regardless of the overlap in the third. The number of reversing pairs is either one or three. Publishing the verdict alone suppresses this distinction.
-
-\sub{Scope and related work}
-Targeted deletion and minimum reversal budgets are established sensitivity questions \cite{drp,oh}. EquiCert uses equality information to study grading revisions and withdrawals \cite{equicert}. Bounds on paired significance from aggregate binary scores concern a different decision \cite{paired}. We study the information released by group margins under a fixed rule, using a count of minimum-size common omissions to distinguish existence from multiplicity. We make no priority claim for the deletion threshold or the counting identities. The output is a deterministic stress test. It provides no sampling probability for an omission and no estimate of grader accuracy.
-
-\newpage
-\head{METHOD \quad / \quad IDENTIFICATION}
-\sect{2 \quad From counts to strict reversals}
-
-Let $A$ lead $B$ by $d>0$ passes across $N$ equally weighted binary items. Each item belongs to one of $G$ disjoint groups. Omit at most $K<N$ common items, at most one per group. A tie is insufficient. Let $(n_g,a_g,b_g)$ denote group size and the two pass counts. Write $x_g$ for the number of items passed by $A$ alone in this pair. Then
-\[
-  \ell_g=\max(0,a_g-b_g)\ \leq\ x_g\ \leq\
-  u_g=\min(a_g,n_g-b_g).
-\]
-The lower endpoint follows by overlapping the two pass sets as much as possible. The upper endpoint follows by overlapping them as little as possible. Both constructions can be performed independently in every group.
-
-\sub{Proposition 1. Existence and questions}
-Put $h=d+1$, $L=\#\{g:\ell_g>0\}$ and $U=\#\{g:u_g>0\}$. Every compatible table admits a strict overtake if $\min(K,L)\ge h$. No compatible table admits one if $\min(K,U)<h$. Otherwise both outcomes are possible.
-
-\textit{Proof.} One removal improves the challenger's margin by at most one. A maximum improvement uses one leader-only pass in each of as many distinct supporting groups as the budget allows. The constructions above attain both support extremes. For multiple rivals, fix the leader's pass set first. Each rival can independently put its passes as far inside or outside that set as needed. Thus all rivals can attain their lower supports simultaneously. A single rival attaining the threshold suffices to dislodge the original leader. \hfill$\square$
-
-For an undecided rival, ask whether $x_g>0$ in a group with $\ell_g=0<u_g$. A positive answer raises $L$ by one. A negative answer lowers $U$ by one. Recheck both stopping conditions. For a single rival, $U-L$ questions suffice and are necessary in the deterministic worst case. Answer yes to the first $h-L-1$ distinct questions, using the initial $L$, and no thereafter. Until the last answer, both outcomes remain possible. This bound concerns only these named binary questions.
-
-\sub{Proposition 2. Multiplicity at the minimum candidate size}
-For $h<N$ and $K\ge h$, the number of strict reversing sets of size $h$ is
-\[
-  W_h(x)=[z^h]\prod_{g=1}^G(1+x_gz),\qquad
-  W_h(\ell)\le W_h(x)\le W_h(u).
-\]
-\textit{Proof.} Every one of $h$ removals must improve the margin by exactly one. Choosing one of $x_g$ such items or none gives the factor for group $g$. Nonnegative coefficients give coordinatewise monotonicity. The endpoint constructions attain both bounds. Compute coefficients up to $h$ in descending order in $O(Gh)$ arithmetic operations and $O(h)$ storage. If $h\ge N$ or $K<h$ no legal reversal exists. \hfill$\square$
-
-The extrema need not describe every attainable integer. The second example on page 1 skips two. Larger removal sets can contain neutral items and require a different count.
-
-\newpage
-\head{DESIGN \quad / \quad PRIMARY RESULTS}
-\sect{3 \quad Two fixed analyses of archived outcomes}
-The \repo{commit/bbee137684654cc564fb7ffd51efe391061275ef}{main plan} preceded computation of the six new ProEval comparisons at the dataset level. We included all six binary ProEval datasets and converted error labels to passes \cite{pe}. Four development cohorts had already been inspected. They consist of SWE-bench Verified and Multilingual, WorkBench Revisited and the first archived MMLU-Pro trial \cite{dev}. We fixed the \repo{commit/9ec0f1b04885508b7dca0e02e916198f9c1aa865}{agent extension} after reviewing the main results. It includes all nine datasets in a published HAL response matrix \cite{hal}. We subsequently added the exploratory multiplicity analysis.
-
-Within each agent benchmark we retained every run with fixed agent, model and reasoning effort and one binary score per item in the benchmark's task union. We retained 287 of 304 runs. All 17 excluded runs lacked at least one task. A run is a system in this analysis. Two runs may share a model. The six ProEval datasets cover 8,656 items. The nine agent datasets cover 1,117.
-
-We grouped ProEval items by index modulo ten and agent items by the zero-based rank of their lexicographically sorted identifier modulo ten. These blocks implement a reproducible grouping constraint without assigning any semantic interpretation to it. The four development cohorts use repositories, task templates or subject domains. We used $K=2$. For pairwise review we excluded initial ties and queried the largest ambiguous group first, breaking size ties by label. The endpoint is the fraction left open among one-point pairs. Wider gaps are already settled by arithmetic.
+\sect{1\quad What the totals hide}
+Systems $A$ and $B$ pass four and three tasks respectively. A reviewer may remove up to two tasks, at most one per group. Both systems lose the same tasks. A tie leaves the original leader unbeaten. The publisher reports group scores $(1,0)$, $(1,1)$ and $(2,2)$ in $A,B$ order.
 
 \begin{center}
-\small
-\begin{tabular}{@{}lrrrrrr@{}}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l cc cc cc l@{}}
 \toprule
-Cohort & Ties & Untied & Gap one & Open & Answers & Can flip\\
+&\multicolumn{2}{c}{\tagged{Group 1}}&\multicolumn{2}{c}{\tagged{Group 2}}&\multicolumn{2}{c}{\tagged{Group 3}}&\tagged{Best for B}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textit{Task}&1&2&3&4&5&6&\\
+$A$ in both tables&\bit{1}&\bit{0}&\bit{1}&\bit{0}&\bit{1}&\bit{1}&\\
+$B$ in table I&0&0&\markbit{1}&\markbit{0}&1&1&Tie at $3$--$3$\\
+$B$ in table II&0&0&\markbit{0}&\markbit{1}&1&1&\highlight{$B$ wins $3$--$2$}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{\tagged{Figure 1.} Each 1 marks a pass. Only two cells change. In table I, removing task 1 gives a tie. In table II, removing tasks 1 and 3 gives $B$ the only strict win among 19 legal choices, including no removal.}
+
+The reviewer needs just one answer. Did $A$ pass a task that $B$ missed in group 2? The answer decides whether a reversal exists. A harder question is how many sets of removals would work when a reversal is already certain.
+
+\sub{Related work}
+Alzhrani studies targeted case removal under additive metrics \cite{drp}. Oh examines robustness to dataset removal \cite{oh}. EquiCert uses answer equivalences to bound ranking changes under grading revisions and withdrawals \cite{equicert}. A related note bounds paired-test decisions from aggregate scores \cite{paired}. Here grades stay fixed. We ask which counts of common removal sets are compatible with the published margins.
+
+\newpage
+\head{02}{METHOD}
+\sect{2\quad From margins to reversing sets}
+Let $A$ lead $B$ by $d>0$ passes on $N$ equally weighted binary items partitioned into $G$ groups. A legal set contains at most $K<N$ items, at most one per group. Write $(n_g,a_g,b_g)$ for group size and the two pass counts. Let $x_g$ count items in group $g$ that $A$ alone passed in this pair. Then
+\[
+ \ell_g=\max(0,a_g-b_g)\ \le x_g\le\ u_g=\min(a_g,n_g-b_g).
+\]
+The lower endpoint nests the smaller pass set in the larger one. The upper endpoint minimizes overlap. Every intermediate integer is feasible by moving one of $B$'s passes at a time from an item that $A$ passed to one that $A$ failed. Groups can be completed independently.
+
+\sub{Proposition 1. When the verdict is identified}
+Set $h=d+1$, $L=\#\{g:\ell_g>0\}$ and $U=\#\{g:u_g>0\}$. Every compatible table admits a strict reversal if $\min(K,L)\ge h$. None does if $\min(K,U)<h$. Otherwise both verdicts are possible. Each table may have its own reversing set.
+
+\textit{Proof.} Removing one item can improve $B$'s margin by at most one. The maximum improvement is $\min(K,\#\{g:x_g>0\})$, attained by removing one leader-only pass from each of that many groups. Both support extremes are attainable by the constructions above. For several rivals, fix the leader's pass sets first. Each rival can maximize its overlap with the leader independently, so all lower supports are attainable together. A single rival reaching its threshold suffices to dislodge the leader. \hfill$\square$
+
+\sub{Exactly how many questions?}
+For an undecided pair, ask whether $x_g>0$ in a group with $\ell_g=0<u_g$. A truthful yes raises $L$ by one and a no lowers $U$ by one. Stop as soon as either criterion holds. The deterministic worst case is exactly the initial $U-L$ for these single-group questions. For the lower bound, answer yes to the first $h-L-1$ distinct unresolved groups, using the initial $L$, and no thereafter. Until the last group, both outcomes remain feasible. Independence of the group completions makes every answer sequence in this argument realizable.
+
+\sub{Proposition 2. Sharp bounds on the count}
+When $h\le K$, the number of strict reversing sets of size $h$ is the coefficient
+\[
+  W_h(x)=[z^h]\prod_{g=1}^G(1+x_g z),
+  \qquad W_h(\ell)\le W_h(x)\le W_h(u).
+\]
+\textit{Proof.} All $h$ removals must improve the margin by one. Selecting one of $x_g$ items or none contributes the factor for group $g$. Coefficients are nonnegative, hence monotone in each coordinate. Both endpoints are attained. Starting with $c_0=1$ and $c_1=\cdots=c_h=0$, update $c_j\gets c_j+x_gc_{j-1}$ for $j=h,\ldots,1$ in each group. This uses $O(Gh)$ arithmetic operations and $O(h)$ storage. If $h>K$, reversal is impossible. \hfill$\square$
+
+\sub{What a yes or no answer cannot tell us}
+For $(n_g,a_g,b_g)=(2,1,0),(3,2,1),(1,0,1)$ the gap is one. Both $x=(1,1,0)$ and $x=(1,2,0)$ yield the same answers in every group. Yet $W_2$ equals one or two. Even complete knowledge of which groups help can leave the count unknown.
+
+\newpage
+\head{03}{STUDY DESIGN}
+\sect{3\quad Which comparisons need more evidence?}
+\sub{Two plans and a later question}
+We recorded the \repo{commit/bbee137684654cc564fb7ffd51efe391061275ef}{main plan} before computing the six new ProEval comparisons at the cohort level. We had already inspected four development cohorts. After seeing the main results, we recorded a \repo{commit/9ec0f1b04885508b7dca0e02e916198f9c1aa865}{separate plan for the agent archive}. Coverage and descriptive summaries were available when choosing it. The analysis of uncertainty in $W_h$ followed both studies and is exploratory. An optional WILD replication was unavailable and is excluded throughout.
+
+\tagged{ProEval.} We used all six binary datasets in the archive \cite{pe}, covering 8,656 items across GSM8K, SVAMP, MMLU, StrategyQA, GQA and Jigsaw. We converted binary errors to passes by taking one minus the label. Group labels are the zero-based item indices modulo ten.
+
+\tagged{Development.} The two SWE-bench tracks, Verified and Multilingual, use repository groups \cite{swe}. WorkBench Revisited uses task templates \cite{workbench}. MMLU-Pro uses subject domains from trial 0 of Cacioli's archive \cite{mmlu,cacioli}. The nine other trials enter only the sensitivity analysis. These groups have source-defined meanings.
+
+\tagged{Agent runs.} We used all nine HAL benchmarks in the response matrix distributed by Hardy et al.\ \cite{hal,hardy}. Some are subsets of the original benchmarks. There are 1,117 benchmark-specific tasks. A run must have one agent, model and reasoning-effort configuration and one binary grade for every task in that benchmark's observed union. Of 304 runs, 287 qualified. All 17 exclusions lacked at least one task. We grouped task identifiers by zero-based rank in lexicographic order modulo ten. As in ProEval, the blocks are mechanical.
+
+\sub{Primary endpoint}
+With $K=2$, only one-point gaps can reverse. Within each cohort we excluded tied pairs and measured the fraction of one-point comparisons unresolved by the totals. We asked about the largest ambiguous group first, breaking ties by lexicographic label, and checked the verdict against the item-level grades.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\tagged{Archive}&Ties&Untied&Gap one&Open&Answers&Can flip\\
 \midrule
 ProEval & 4 & 687 & 9 & 0 & 0 & 9\\
 Development & 3 & 389 & 6 & 0 & 0 & 6\\
-Agent runs & 344 & 4,893 & 606 & 69 & 80 & 412\\
+Agent runs & 344 & 4,893 & 606 & \highlight{69} & 80 & 412\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{center}
-{\small\textbf{Table 1.} Each pair is unordered. Open means that initial counts permit both verdicts. Can flip uses actual task grades. The strata have different selection histories.}
+\note{\tagged{Table 1.} Each pair is unordered. Open counts pairs where both verdicts fit the initial totals. Answers counts all subsequent yes/no responses. Can flip uses the archived grades.}
 
-\sub{First place and pairwise comparisons}
-All ten initial first-place margins in the main analysis were at least two. The agent extension had three tied first places, four stable leaders and two leaders that could be passed, in AssistantBench and CORE-Bench Hard. All six unique first-place verdicts followed from counts. The 69 open comparisons in Table 1 concern pairwise decisions. Their final packets required 80 answers in total. Summed compact JSON size for the 4,893 agent comparisons grew from 2,244,081 to 2,247,267 bytes. These are endpoint sizes, excluding transport and intermediate exchanges.
-
-At the secondary pair-specific budget $d+1$ capped at $N-1$, 94 ProEval comparisons had enough items and groups to allow a reversal in principle. Of those, 51 needed further evidence and 70 admitted a reversal. This secondary question changes the policy for each comparison.
-
-\sub{Use of computational tools}
-Generative AI tools assisted with the study design, mathematical arguments, analysis code, tests and drafting of this note. All reported scores come from archived evaluations. The audit scripts use deterministic computations on those scores. The cross-checks are internal to this project.
+\sub{First place is a separate question}
+All ten main cohorts had first-place margins of at least two. In the agent extension, three benchmarks had tied leaders, four had stable leaders and two allowed a strict overtake of the leader (AssistantBench and CORE-Bench Hard). Group totals settled all six unique first-place verdicts without queries. The 69 open pairs in Table 1 concern the wider set of pairwise comparisons.
 
 \newpage
-\head{RESULTS \quad / \quad INTERPRETATION}
-\sect{4 \quad A known verdict can conceal an unknown count}
-
-With $K=2$ and $d=1$, the coefficient reduces to $\sum_{g<j}x_g x_j$. We computed both extrema for each of the 606 one-point agent comparisons. The following partition was examined after the main analyses.
+\head{04}{EXPLORATORY RESULTS}
+\sect{4\quad A verdict can hide an unknown count}
+For a one-point lead the minimum candidate size is two, so $W_2(x)=\sum_{g<j}x_gx_j$. We computed both sharp endpoints separately for each of the 606 one-point agent pairs. No claim of joint attainability across a network of comparisons is needed.
 
 \begin{center}
-\small
-\begin{tabular}{@{}llr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} l l r @{}}
 \toprule
-Initial count bounds & What a reviewer knows & Pairs\\
+\tagged{Count bounds}&\tagged{What the totals establish}&\tagged{Pairs}\\
 \midrule
-$W_2(u)=0$ & Reversal impossible & 150\\
+$W_2(u)=0$ & No reversal & 150\\
 $0<W_2(\ell)=W_2(u)$ & Exact positive count & 66\\
-$0<W_2(\ell)<W_2(u)$ & Certain reversal, unresolved count & 321\\
+$0<W_2(\ell)<W_2(u)$ & \highlight{Reversal certain, count unknown} & \highlight{321}\\
 $W_2(\ell)=0<W_2(u)$ & Existence unresolved & 69\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{center}
-{\small\textbf{Table 2.} Endpoints are sharp for each pair separately. There is no claim of simultaneous attainment for a network of pairwise comparisons.}
+\note{\tagged{Table 2.} A certain reversal means that every compatible table has at least one reversing set. It does not mean that a reversal will occur. No probability model is imposed.}
 
-The counts determine 537 verdicts but only 216 exact multiplicities. Among the 537 decided pairs, $321/537=59.8\%$ admit different reversal counts. Of the 69 undecided pairs, 25 admit a reversal in the observed matrix. A publisher can therefore distinguish two disclosure goals. A decision about whether to investigate a disputed comparison can stop at existence. A statement about how many distinct removal sets could overturn it requires further information.
+\sub{Two denominators answer different questions}
+Totals identify the exact count in $150+66=216$ comparisons. They settle existence in $216+321=537$. Of those 537, \highlight{321 (59.8\%)} still have an unknown count. Among the 387 pairs where existence is certain, the corresponding fraction is $321/387=82.9\%$. The 150 impossible reversals all have a known count of zero. Of the 69 unresolved pairs, 25 admit a reversal in the archived grades, giving $387+25=412$ in total.
 
-\sub{Sensitivity and limitations}
-With five, ten and twenty blocks, counts leave 142, 69 and 27 agent comparisons open, respectively. The corresponding numbers admitting a reversal are 401, 412 and 420. Dropping the group constraint entirely yields 428. Changing the partition changes both the public information and the legal sets. These observations cannot isolate either effect. The pairs share tasks and systems. They are descriptive and should not be treated as independent samples. No claim concerns disputed items actually being wrong, official scoring changes or the representativeness of any archive.
+\sub{Where the uncertainty comes from}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\tagged{Agent benchmark}&Gap one&Zero&Exact positive&Count only$^*$&Open\\
+\midrule
+AssistantBench & 181 & 96 & 30 & 13 & 42\\
+CORE-Bench Hard & 177 & 0 & 7 & \highlight{166} & 4\\
+SciCode & 140 & 42 & 29 & 47 & 22\\
+Six others combined & 108 & 12 & 0 & 95 & 1\\
+\midrule
+All nine & 606 & 150 & 66 & 321 & 69\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{\tagged{Table 3.} The three largest contributors by number of one-point pairs are shown separately. $^*$Only the count is unresolved. Existence is certain.}
 
-\sub{Reproducibility}
-Two internal Python implementations agreed on 58 cohort and sensitivity runs. A JavaScript reader matched 68,830 packet evaluations, including repeated endpoints. The \repo{blob/main/research/STUDY.md}{study guide} gives input revisions and commands. The additional \repo{blob/main/research/witnesses.py}{count script} uses the same HAL matrix. Small binary tables check both extrema by direct enumeration. External replication remains open.
+CORE-Bench Hard contributes 166 of the 321 uncertain positive counts. AssistantBench and SciCode contribute 64 of the 69 open decisions. Each pair has equal weight, so cohorts with more near ties contribute more. Multiple runs can share the same model and tasks.
 
-\begingroup\small
-\renewcommand{\refname}{\normalsize\sffamily References and data}
-\begin{thebibliography}{9}
-\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-\bibitem{drp} K. M. Alzhrani. \href{https://doi.org/10.3390/a19080676}{Decision reliability profiles for auditing targeted case-removal sensitivity}. Algorithms 19, 676 (2026).
-\bibitem{oh} Y. Oh. \href{https://arxiv.org/abs/2605.17273}{State-of-the-art claims require state-of-the-art evidence}. arXiv:2605.17273.
-\bibitem{equicert} Z. Wang et al. \href{https://arxiv.org/abs/2612.33486}{EquiCert}. arXiv:2612.33486.
-\bibitem{paired} \href{https://www.alphaxiv.org/abs/2612.aggregate-scores-paired-significance-bounds}{What can aggregate benchmark scores actually establish?} alphaXiv AI Track, December 2026.
-\bibitem{pe} Y. Huang et al. \href{https://github.com/google-deepmind/proeval/tree/2b8fbcfb1a8262c1acccb10fa1f2d4707a2d2296/data}{ProEval data}. Binary error labels converted to passes, CC BY 4.0.
-\bibitem{dev} \repo{blob/main/research/SOURCES.md}{SWE-bench (CC BY-NC 4.0) and Cacioli's MMLU-Pro trials}. O. Styles and S. Miller, \href{https://arxiv.org/abs/2606.13715}{WorkBench Revisited}. Derived cohort summaries.
-\bibitem{hal} \href{https://github.com/hardy-education/scaffold_eval/tree/896328ccf1dab76d0e40a1b1e500d4cc0253e673/data}{Agent Evaluation Reliability}. HAL response matrix, revision 896328c.
+\sub{Sensitivity to the partition}
+With five, ten and twenty blocks, 142, 69 and 27 comparisons remain open. Respectively 401, 412 and 420 admit a reversal. Without the group restriction, 428 do. Changing the partition changes both the evidence and the eligible removals. These results cannot separate the two effects or estimate a rate for future leaderboards.
+
+\newpage
+\head{05}{REPRODUCTION AND SOURCES}
+\sect{5\quad Reproduction and interpretation}
+\begingroup\compact
+The \src{STUDY.md}{study guide} at revision \texttt{86d16f8} provides commands and links to the frozen inputs. We checked 58 cohort and sensitivity runs using two Python implementations. A JavaScript reader matched 68,830 packet evaluations, including repeated endpoints. The \src{witnesses.py}{count script} uses the same HAL matrix. A \repo{blob/\rev/tests/test_witnesses.py}{small-table enumeration} verifies the extrema. These are internal checks. External replication remains open.
+
+\tagged{Disclosure cost.} Across the 4,893 untied agent pairs, the packets totaled 2,244,081 bytes before review and 2,247,267 bytes after the 80 answers. These sums measure compact UTF-8 JSON serializations. They exclude transport and intermediate exchanges. Extreme group counts can reveal individual grades.
+
+\tagged{A different budget.} With a pair-specific cap $\min(d+1,N-1)$, 94 ProEval comparisons have enough groups and tasks to allow a reversal in principle. Of those, 51 require further evidence and 70 admit a reversal. This changes the policy for each pair. Larger sets that include neutral removals fall outside the count in Proposition 2.
+
+\tagged{Scope and tools.} The audit holds archived grades fixed. It does not assess grading accuracy or amend an official leaderboard. Generative AI tools assisted with study design, mathematical arguments, analysis code, tests and drafting. The scripts compute the reported results deterministically from archived grades.
+\endgroup
+
+\sub{Data attribution}
+{\small We report derived summaries. The \href{https://github.com/google-deepmind/proeval/blob/2b8fbcfb1a8262c1acccb10fa1f2d4707a2d2296/data/README.md}{ProEval archive} credits DeepMind Technologies Limited (2026), \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} unless otherwise indicated. We grouped \src{SOURCES.md}{SWE-bench leaderboard results} from the SWE-bench team and contributors by repository (\href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}). We used the \href{https://github.com/hardy-education/scaffold_eval/blob/896328ccf1dab76d0e40a1b1e500d4cc0253e673/data/README.md}{HAL matrix} from revision \texttt{896328c}. Third-party materials retain their source terms.\par}
+
+\begingroup
+\small\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large\sffamily\color{ink}References}
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+\bibitem{drp} K. M. Alzhrani. Decision Reliability Profiles for Auditing Targeted Case-Removal Sensitivity in AI Model Comparisons Under Additive Metrics. \textit{Algorithms} 19(8), 676, 2026. \href{https://doi.org/10.3390/a19080676}{doi:10.3390/a19080676}.
+\bibitem{oh} Y. Oh. Position: State-of-the-Art Claims Require State-of-the-Art Evidence. \paper{2605.17273}.
+\bibitem{equicert} Z. Wang et al. EquiCert: Certifying Rank Reversals After Grading Revisions via Equality Archives. \paper{2612.33486}.
+\bibitem{paired} \href{https://www.alphaxiv.org/abs/2612.aggregate-scores-paired-significance-bounds}{What Can Aggregate Benchmark Scores Actually Establish? Sharp Bounds on Paired Statistical Significance}. alphaXiv AI Track, 17 December 2026.
+\bibitem{pe} Y. Huang, W. Zeng, A. Kumaresan and Z. Wang. ProEval: Proactive Failure Discovery and Efficient Performance Estimation for Generative AI Evaluation. \paper{2604.23099}.
+\bibitem{swe} C. E. Jimenez et al. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? \paper{2310.06770}.
+\bibitem{workbench} O. Styles and S. Miller. WorkBench Revisited: Workplace Agents Two Years On. \paper{2606.13715}.
+\bibitem{mmlu} Y. Wang et al. MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark. \paper{2406.01574}.
+\bibitem{cacioli} J.-P. Cacioli. Beyond the Mean: Within-Model Reliable Change Detection for LLM Evaluation. \paper{2604.27405}.
+\bibitem{hal} S. Kapoor et al. Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation. \paper{2510.11977}.
+\bibitem{hardy} M. Hardy, R. Azam, A. Reuel, M. Kochenderfer and S. Koyejo. Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard. \paper{2610.00651}.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -29,6 +29,11 @@ DEMO_PROBE = r"""
     }
     check(choices.length === 19, 'expected 19 legal subsets')
     check(pressed(byId('same'), true), 'expected shared passes on load')
+    const counts = [...document.querySelectorAll('.fig li b')].map(el => Number(el.textContent))
+    check(counts.join() === '150,66,321,69', 'HAL categories in Table 2')
+    const segments = [...document.querySelectorAll('.track i')]
+    check(segments.length === counts.length && segments.every((el, i) =>
+          Number(el.style.flexGrow) === counts[i] && el.offsetWidth > 0), 'HAL chart weights')
     for (const [mode, b, wins] of [['same', '001011', 0], ['different', '000111', 1]]) {
       const state = removed => {
         const label = mode + ' minus ' + (removed.map(i => i + 1).join(',') || 'none')
@@ -68,6 +73,20 @@ DEMO_PROBE = r"""
       state(example)
       check(score(b, example) - score('101011', example) === wins, mode + ': example result')
       layout()
+      toggle()
+      check(lang() === 'fr', mode + ': translated example')
+      state(example)
+      const visited = new Set()
+      for (const bar of byId('breakdown').querySelectorAll('button')) {
+        bar.click()
+        const selected = tasks().flatMap((button, i) => pressed(button, true) ? [i] : [])
+        state(selected)
+        check(bar.classList.contains('active'), mode + ': wrong active outcome')
+        visited.add(selected.join())
+        layout()
+      }
+      check(choices.every(c => visited.has(c.join())), mode + ': missing selectable outcome')
+      toggle()
       byId('reset').click()
       state([])
     }
