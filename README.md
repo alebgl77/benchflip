@@ -4,7 +4,7 @@
 
 **How many tasks would it take to overturn first place?**
 
-BenchFlip checks whether a rival can overtake the leader if the same disputed tasks are removed for everyone. Start with group totals. If the counts leave room for both outcomes, BenchFlip tells you which yes/no question to ask.
+BenchFlip checks whether a rival can overtake the leader if the same disputed tasks are removed for everyone. Start with group totals. If the counts leave room for both outcomes, BenchFlip tells you which yes/no question to ask. [See three identical leads with different verdicts](#three-identical-leads-on-commonsenseqa).
 
 [Try six tasks in your browser](https://alebgl77.github.io/benchflip/) · [Read the study](research/STUDY.md) · [Research note (PDF)](research/benchflip.pdf) · [Import lm-eval or Inspect logs](INTEGRATION.md#from-native-evaluation-logs)
 
@@ -34,6 +34,49 @@ The 132 pass counts guarantee a qualifying task in five repositories. As many as
 Flash won Django **185 to 182**. Those totals hide which tasks the two systems solved in common.
 
 Two hypothetical score tables agree on all 132 counts and differ in just **two of 5,500 cells**. In one, the leader cannot be overtaken under this rule. In the other, it can. Both tables can be generated locally. Neither is presented as the original run.
+
+## Three identical leads on CommonsenseQA
+
+On the 1,221 CommonsenseQA questions in [Kensho’s WILD archive](https://huggingface.co/datasets/kensho/WILD/blob/main/data.parquet), GPT-4.1 leads three rivals **1,038 to 1,037**. GPT-4.1 leads each rival 1,007 to 1,006 in `general`. All four score 31 out of 35 in `person`.
+
+Remove up to two questions for everyone, at most one per subtask. A rival can overtake GPT-4.1 only if both removals are questions GPT-4.1 answered correctly and the rival missed. The `general` scores guarantee at least one such question. That leaves one thing to check.
+
+**Did GPT-4.1 get any `person` question right that this rival missed?**
+
+| Rival | Qualifying `general` items | Qualifying `person` items | Ways to overtake |
+| --- | ---: | ---: | ---: |
+| Qwen1.5-32B-Chat | 71 | 1 | **71** |
+| Qwen2.5-72B-Instruct | 57 | 0 | **0** |
+| GLM-4-32B-0414 | 65 | 1 | **65** |
+
+Qwen2.5-72B-Instruct got exactly the same 31 questions right as GPT-4.1 in `person`. Its best possible result is a tie. We chose these comparisons after the audit. GPT-4.1 ranked third. The overall winner stays ahead.
+
+<details>
+<summary>Check the arithmetic and see all ten WILD benchmarks</summary>
+
+There are 1,186 questions in `general` and 35 in `person`. Allowing zero or one removal from each gives (1,186 + 1) × (35 + 1) = **42,732** possible sets per pair. Multiply the two middle columns to count strict overtakes. For example, each of the 71 qualifying questions in `general` pairs with the same question in `person` (item `4991874a5376a519`) against Qwen1.5-32B-Chat. The remaining scores are 1,036 to 1,037.
+
+Following the [analysis plan](research/PLAN-10.md#additional-source-if-accessible), we checked all ten WILD benchmarks with multiple subtasks separately. We kept 51,414 items and excluded 581 for everyone because at least one of the 65 models had a missing or repeated observation. Of 20,800 pair comparisons, 629 started tied and 19,699 had a lead of at least two points.
+
+| Benchmark | Items kept | One-point leads | Needed an answer | Reversible leads |
+| --- | ---: | ---: | ---: | ---: |
+| AIME | 60 | 430 | 34 | 29 |
+| BBEH | 4,511 | 6 | 0 | 6 |
+| BBH | 5,288 | 2 | 0 | 2 |
+| ChemBench | 1,747 | 3 | 0 | 3 |
+| CommonsenseQA | 1,221 | 15 | 15 | 5 |
+| Finance Fundamentals | 600 | 15 | 0 | 15 |
+| GSM-Symbolic | 7,500 | 0 | 0 | 0 |
+| MATH | 5,000 | 1 | 0 | 1 |
+| MMLU | 13,879 | 0 | 0 | 0 |
+| MMLU-Pro | 11,608 | 0 | 0 | 0 |
+| **Total** | **51,414** | **472** | **49** | **61** |
+
+Group totals settled 423 of the 472 one-point leads, including 27 that could reverse. One yes/no answer settled each of the remaining 49, including 34 that could reverse. We checked all 673,654 allowed removal sets across those 49 comparisons.
+
+AIME accounts for 430 of the 472 one-point leads. Without AIME, 15 of 42 needed an answer. The comparisons share models and questions. All nine unique winners kept first place under this rule. AIME started with a tie at the top.
+
+</details>
 
 ## Two one-point leads on WorkBench
 
