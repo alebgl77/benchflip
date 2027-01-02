@@ -31,6 +31,12 @@ The older analysis in the classic directory selects extreme cells in the first f
 
 See [exact source, processing and sensitivity analysis](../examples/MULTIVERSE.md) and the [upstream notice](../examples/LICENSE-multiverse.txt). The table comprises all 71 datasets in that file, including a flagged dataset. Removing it is an explicit secondary control. These are dataset-level accuracies. The aggregate mean used here differs from the official core selection.
 
+## Three archive recounts
+
+[Methods and attribution](recounts/README.md) · [Input paths, revisions and Git blob IDs](recounts/sources.json)
+
+The code reads Sierra Research’s four historical Airline files, the SWE-bench leaderboard above and SAWM’s four v3 LongMemEval grading files. The [derived results](recounts/results.json) include counts and question IDs. Source terms remain in effect. The original trajectories and saved answers stay upstream.
+
 ## What was checked
 
 The main validation command requires no network. It checks the packaged observations against the bundled evidence and independent oracles. Verification against newly downloaded upstream files is optional. Git blob identities refer to the byte representation before any newline normalization. A digest detects mismatched input within a trusted workflow. It does not validate the original scoring procedure or establish a causal explanation.

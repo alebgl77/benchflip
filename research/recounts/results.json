@@ -1,0 +1,356 @@
+{
+  "airline": {
+    "totals": {
+      "trials": 800,
+      "calls": 5829,
+      "attempts": 1008,
+      "errors": 114
+    },
+    "groups": {
+      "pass": {
+        "groups": 70,
+        "all": 64,
+        "writes": 7,
+        "non_error": 1,
+        "unordered": 0,
+        "nonempty": 29,
+        "nonempty_changed": 0
+      },
+      "fail": {
+        "groups": 55,
+        "all": 52,
+        "writes": 45,
+        "non_error": 45,
+        "unordered": 43,
+        "nonempty": 40,
+        "nonempty_changed": 30
+      },
+      "mixed": {
+        "groups": 75,
+        "all": 75,
+        "writes": 74,
+        "non_error": 73,
+        "unordered": 73,
+        "nonempty": 32,
+        "nonempty_changed": 31
+      }
+    },
+    "all_pass_write_changes": {
+      "claude-3-7-sonnet-20250219": {
+        "13": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "25": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "44": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "gpt-4.1-2025-04-14": {
+        "13": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "gpt-4.1-mini-2025-04-14": {
+        "13": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "25": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "o4-mini-2025-04-16": {
+        "13": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "verified": {
+    "2026-02-17": {
+      "baseline": {
+        "Claude 4.5 Opus (high)": 384,
+        "Gemini 3 Flash (high)": 379,
+        "MiniMax M2.5 (high)": 379,
+        "Claude 4.6 Opus": 378,
+        "GLM 5 (high)": 364,
+        "GPT 5.2 (high)": 364,
+        "Claude 4.5 Sonnet (high)": 357,
+        "Kimi K2.5 (high)": 354,
+        "DeepSeek V3.2 (high)": 350,
+        "Claude 4.5 Haiku (high)": 333,
+        "GPT 5 mini": 281
+      },
+      "excluding_all": {
+        "Claude 4.5 Opus (high)": 378,
+        "Gemini 3 Flash (high)": 372,
+        "MiniMax M2.5 (high)": 373,
+        "Claude 4.6 Opus": 370,
+        "GLM 5 (high)": 357,
+        "GPT 5.2 (high)": 358,
+        "Claude 4.5 Sonnet (high)": 350,
+        "Kimi K2.5 (high)": 348,
+        "DeepSeek V3.2 (high)": 343,
+        "Claude 4.5 Haiku (high)": 327,
+        "GPT 5 mini": 276
+      },
+      "subsets_by_lead": {
+        "5": 512
+      },
+      "strict_pairs": 53,
+      "reversals": 0,
+      "new_ties": 0,
+      "ties_broken": {
+        "GPT 5.2 (high) > GLM 5 (high)": 256,
+        "MiniMax M2.5 (high) > Gemini 3 Flash (high)": 256
+      },
+      "different_on": {
+        "Gemini 3 Flash (high) / MiniMax M2.5 (high)": [
+          "django__django-14404"
+        ],
+        "GLM 5 (high) / GPT 5.2 (high)": [
+          "django__django-13023"
+        ]
+      }
+    },
+    "2025-08-07": {
+      "baseline": {
+        "GPT 5 (2025-08-07) (medium)": 325,
+        "GPT 5 mini (2025-08-07) (medium)": 299,
+        "Kimi K2 Instruct": 219,
+        "GPT 5 nano (2025-08-07) (medium)": 174,
+        "gpt-oss-120b": 130
+      },
+      "excluding_all": {
+        "GPT 5 (2025-08-07) (medium)": 319,
+        "GPT 5 mini (2025-08-07) (medium)": 294,
+        "Kimi K2 Instruct": 215,
+        "GPT 5 nano (2025-08-07) (medium)": 171,
+        "gpt-oss-120b": 127
+      },
+      "subsets_by_lead": {
+        "26": 256,
+        "25": 256
+      },
+      "strict_pairs": 10,
+      "reversals": 0,
+      "new_ties": 0,
+      "ties_broken": {},
+      "different_on": {}
+    }
+  },
+  "memory": [
+    {
+      "scores": [
+        492,
+        491
+      ],
+      "gains": [
+        "6d550036",
+        "89941a94",
+        "9a707b81",
+        "gpt4_7bc6cf22"
+      ],
+      "losses": [
+        "09ba9854_abs",
+        "0a995998",
+        "gpt4_7fce9456"
+      ],
+      "pairs": 124750,
+      "ties": 1972,
+      "reversals": [
+        [
+          "6d550036",
+          "89941a94"
+        ],
+        [
+          "6d550036",
+          "9a707b81"
+        ],
+        [
+          "6d550036",
+          "gpt4_7bc6cf22"
+        ],
+        [
+          "89941a94",
+          "9a707b81"
+        ],
+        [
+          "89941a94",
+          "gpt4_7bc6cf22"
+        ],
+        [
+          "9a707b81",
+          "gpt4_7bc6cf22"
+        ]
+      ],
+      "without_duration_pair": [
+        490,
+        491
+      ],
+      "without_three_disputes": [
+        491,
+        489
+      ]
+    },
+    {
+      "scores": [
+        493,
+        492
+      ],
+      "gains": [
+        "6d550036",
+        "89941a94",
+        "9a707b81",
+        "gpt4_7bc6cf22"
+      ],
+      "losses": [
+        "09ba9854_abs",
+        "0a995998",
+        "a2f3aa27"
+      ],
+      "pairs": 124750,
+      "ties": 1972,
+      "reversals": [
+        [
+          "6d550036",
+          "89941a94"
+        ],
+        [
+          "6d550036",
+          "9a707b81"
+        ],
+        [
+          "6d550036",
+          "gpt4_7bc6cf22"
+        ],
+        [
+          "89941a94",
+          "9a707b81"
+        ],
+        [
+          "89941a94",
+          "gpt4_7bc6cf22"
+        ],
+        [
+          "9a707b81",
+          "gpt4_7bc6cf22"
+        ]
+      ],
+      "without_duration_pair": [
+        491,
+        492
+      ],
+      "without_three_disputes": [
+        492,
+        489
+      ]
+    }
+  ]
+}
