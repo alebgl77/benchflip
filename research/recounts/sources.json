@@ -1,0 +1,62 @@
+{
+  "airline": [
+    {
+      "repo": "sierra-research/tau2-bench",
+      "ref": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79",
+      "path": "data/tau2/results/final/claude-3-7-sonnet-20250219_airline_default_gpt-4.1-2025-04-14_4trials.json",
+      "sha": "aa5ff43544e0fb3bd49ce682ba9c0d7bad10e74a"
+    },
+    {
+      "repo": "sierra-research/tau2-bench",
+      "ref": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79",
+      "path": "data/tau2/results/final/gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json",
+      "sha": "f4847076cbf6e509098d22fbf26ff26a7f2b4603"
+    },
+    {
+      "repo": "sierra-research/tau2-bench",
+      "ref": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79",
+      "path": "data/tau2/results/final/gpt-4.1-mini-2025-04-14_airline_base_gpt-4.1-2025-04-14_4trials.json",
+      "sha": "cfd3fc81927dab2ed942251ee5b4066e6a78cb1c"
+    },
+    {
+      "repo": "sierra-research/tau2-bench",
+      "ref": "9826b62bc1ef4d00e70339c0d84a083d7e35ec79",
+      "path": "data/tau2/results/final/o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json",
+      "sha": "83f3a42988689f8dd1c02c2b4dd7119b2af438a8"
+    }
+  ],
+  "verified": [
+    {
+      "repo": "SWE-bench/swe-bench.github.io",
+      "ref": "3e09d1e57cdad5ac3aa2ff55bd38786d2e08ce4e",
+      "path": "data/leaderboards.json",
+      "sha": "1609701d2d73b0f785d28d247155886062d942f1"
+    }
+  ],
+  "memory": [
+    {
+      "repo": "SAWM-io/basira-longmemeval",
+      "ref": "b6c391b24e86ee104126491ef465e1ac07b51b19",
+      "path": "reponses/v3-rappel-profond-160_opus-5.5_juge-passe1.jsonl",
+      "sha": "b795f2b9da4a7fd664a9fc16e3cfc0166595aa90"
+    },
+    {
+      "repo": "SAWM-io/basira-longmemeval",
+      "ref": "b6c391b24e86ee104126491ef465e1ac07b51b19",
+      "path": "reponses/v3-rappel-profond-160_opus-5.5_juge-passe2.jsonl",
+      "sha": "876f4c8b74454d47b97833e00b3ed5b7b0db4322"
+    },
+    {
+      "repo": "SAWM-io/basira-longmemeval",
+      "ref": "b6c391b24e86ee104126491ef465e1ac07b51b19",
+      "path": "reponses/v3-rappel-profond_opus-5.5_juge-passe1.jsonl",
+      "sha": "27dd64fc35784ef78e12e7b961e49692b29d982c"
+    },
+    {
+      "repo": "SAWM-io/basira-longmemeval",
+      "ref": "b6c391b24e86ee104126491ef465e1ac07b51b19",
+      "path": "reponses/v3-rappel-profond_opus-5.5_juge-passe2.jsonl",
+      "sha": "5642579b377f8ef7468198e7cca80d37b05a4521"
+    }
+  ]
+}
