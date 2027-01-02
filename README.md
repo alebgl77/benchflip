@@ -35,6 +35,8 @@ Flash won Django **185 to 182**. Those totals hide which tasks the two systems s
 
 Two hypothetical score tables agree on all 132 counts and differ in just **two of 5,500 cells**. In one, the leader cannot be overtaken under this rule. In the other, it can. Both tables can be generated locally. Neither is presented as the original run.
 
+**What if reviewers flag specific tasks?** Restrict removals to the nine tasks in [SWE-bench #669](https://github.com/SWE-bench/SWE-bench/issues/669). Across all 512 subsets the lead stays at five. Two ties can break. [Recount the exclusions](research/recounts/README.md#swe-bench-verified) or check [Airline tool calls](research/recounts/README.md#airline) and [LongMemEval judgments](research/recounts/README.md#longmemeval).
+
 ## Three identical leads on CommonsenseQA
 
 On the 1,221 CommonsenseQA questions in [Kensho’s WILD archive](https://huggingface.co/datasets/kensho/WILD/blob/main/data.parquet), GPT-4.1 leads three rivals **1,038 to 1,037**. GPT-4.1 leads each rival 1,007 to 1,006 in `general`. All four score 31 out of 35 in `person`.
