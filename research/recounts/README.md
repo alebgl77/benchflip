@@ -2,7 +2,7 @@
 
 [Airline](#airline) · [SWE-bench Verified](#swe-bench-verified) · [LongMemEval](#longmemeval) · [Code](audit.py) · [Results and task IDs](results.json)
 
-These are exploratory recounts of public archives. The last two apply common exclusions to individual scores. The first compares actions behind identical rewards. No model or judge was rerun. These checks do not count as independent replications of BenchFlip.
+These are exploratory recounts of public archives. The last two apply common exclusions to individual scores. The first compares actions behind identical rewards. The recount script calls no models or judges. These checks do not count as independent replications of BenchFlip.
 
 From the repository root, with Python 3.10+ and no extra packages, choose a study or run all three.
 
@@ -59,7 +59,7 @@ Credit to the SWE-bench team and leaderboard contributors. The tables and derive
 
 On each pass, six of 124,750 two-question exclusions reverse the lead. These are all pairs of the same four gains. Another 1,972 exclusions produce ties. These counts do not estimate a probability.
 
-Two gains stand out. Both answers give 21 days for `9a707b81` and 12 days for `gpt4_7bc6cf22`, with matching dates within each pair. Both grading passes reject the 160 versions and accept the 320 versions. The texts differ. A controlled regrade could test whether the split repeats.
+Two gains stand out. Both answers give 21 days for `9a707b81` and 12 days for `gpt4_7bc6cf22`, with matching dates within each pair. Both grading passes reject the 160 versions and accept the 320 versions. The wording differs within each pair.
 
 | Scores in order 320 vs 160 | Pass 1 | Pass 2 |
 | --- | ---: | ---: |
@@ -68,3 +68,12 @@ Two gains stand out. Both answers give 21 days for `9a707b81` and 12 days for `g
 | Separately exclude three disputed items (497 left) | 491–489 | 492–489 |
 
 The duration pair was selected after reading the judgments. The other set comprises [#66](https://github.com/xiaowu0162/LongMemEval/issues/66), [#67](https://github.com/xiaowu0162/LongMemEval/issues/67) and [#70](https://github.com/xiaowu0162/LongMemEval/issues/70), the open December 2026 issues with “gold” in the title on 2 January 2027. Neither selection changes the published labels or establishes a grading error.
+
+On 2 January 2027, [SAWM reproduced the six reversals](https://github.com/xiaowu0162/LongMemEval/issues/61#issuecomment-8306457275) using the original labels. SAWM also graded each of the four saved answers ten more times with the original prompt and `gpt-4o-2024-08-06` at temperature 0.
+
+| [New judgments](https://github.com/SAWM-io/liquid-memory/blob/41bcd0a40a6b0fb929600398a81b9869bcbe7a95/evidence/2027-01-02/SAWM-BenchFlip-20270102.zip) | Accepted at 160 | Accepted at 320 |
+| --- | ---: | ---: |
+| `9a707b81` (21 days) | 0/10 | 10/10 |
+| `gpt4_7bc6cf22` (12 days) | 10/10 | 10/10 |
+
+Only the 21-day split persisted. The judge accepted the 12-day answer at 160 on all ten new passes after rejecting it on both original passes. The scores and exclusion counts above use the original judgments.
